@@ -61,7 +61,11 @@ python -m pytest -q
 python -m vk.evaluate
 ```
 
-The first command regenerates four gzip CSVs for 2024–2025. The seeded generator gives each of 96 vehicles one daily state. The ledger includes 11,747 completed rentals. Revenue accrues each occupied day. Expenses include a daily fleet allocation, turnover on pickup and service cost at work start. Canceled quotes have no rental charge. The generator excludes cancellation penalties, taxes and optional products. Rentals count distinct agreements touching the filter range. Utilization divides rented vehicle days by all vehicle days including service. Availability is a snapshot at the range end.
+The first command regenerates four gzip CSVs for 2024–2025 and creates two uncompressed local copies in `exports/` for use in spreadsheets. The seeded generator gives each of 96 vehicles one daily state. The ledger includes 11,747 completed rentals. The daily CSV is sorted by date and vehicle. Each vehicle-day has a unique record ID. Each rental keeps one reservation number and quoted daily rate across its occupied days. Synthetic rates vary with branch, vehicle class, pickup season, weekend demand, lead time and duration. Expenses include a vehicle-specific daily allocation, four cents per mile, turnover on pickup and service cost at work start.
+
+Under **Overview → View filtered records**, choose **Unique rentals** to download one row per completed rental or **Daily fleet** to include availability and service days. Filtered rental totals cover only the selected days, even when the original pickup or return date falls outside the range. Currency columns in the CSV retain cents. Rental expenses exclude available and service days. Use Daily fleet for the full operating cost.
+
+Canceled quotes have no rental charge. The generator excludes cancellation penalties, taxes and optional products. Rentals count distinct agreements touching the filter range. Utilization divides rented vehicle days by all vehicle days including service. Availability is a snapshot at the range end.
 
 The evaluation regenerates `evaluation/results.json` and `evaluation/report.md` using only the sample policies. All six configurations use the same 20 development cases. The app reads the selected configuration from the saved run. Local timings vary. Precision@4 and exact quote support answer different questions. The results do not establish production relevance or model accuracy.
 

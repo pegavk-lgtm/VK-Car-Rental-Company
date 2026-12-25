@@ -15,7 +15,14 @@ from dotenv import load_dotenv
 from vk import ROOT
 from vk.assistant import ask, contextualize
 from vk.corpus import ingest
-from vk.ledger import BRANCHES, load, summarize
+from vk.ledger import (
+    BRANCHES,
+    daily_records,
+    export_csv,
+    load,
+    summarize,
+    unique_rentals,
+)
 from vk.search import Index
 from vk.tracing import Monitor
 
@@ -31,8 +38,8 @@ ss.setdefault("session", str(uuid4()))
 ss.setdefault("history", [])
 
 
-@st.cache_data
-def ledger():
+@st.cache_data(max_entries=1)
+def ledger(revision):
     return load()
 
 
@@ -161,7 +168,12 @@ def overview():
         "VK  /  OPERATIONS",
         "Rental performance across the Chicago area",
     )
-    df = ledger()
+    df = ledger(
+        tuple(
+            (ROOT / "data" / f"{name}.csv.gz").stat().st_mtime_ns
+            for name in ("daily", "fleet", "reservations")
+        )
+    )
     a, b, c = st.columns([1.1, 1, 1])
     dates = a.date_input(
         "Reporting period",
@@ -186,11 +198,11 @@ def overview():
     end = dates[1].strftime("%b %d, %Y")
     tiles(
         [
-            ("Revenue", f"${k['revenue']:,}", "Rental charges"),
+            ("Revenue", f"${k['revenue']:,.0f}", "Rental charges"),
             ("Rentals", f"{k['rentals']:,}", "Active in period"),
             ("Utilization", f"{k['utilization']:.1%}", "Rented vehicle days"),
             ("Available", f"{k['available']} / {k['fleet']}", f"On {end}"),
-            ("Expenses", f"${k['expenses']:,}", "Operating costs"),
+            ("Expenses", f"${k['expenses']:,.0f}", "Operating costs"),
         ]
     )
     finance, fleet = st.columns([1.8, 1])
@@ -250,11 +262,43 @@ def overview():
             showarrow=False,
         )
         chart(fig)
-    with st.expander("View filtered daily records"):
-        st.dataframe(df, width="stretch", hide_index=True, height=260)
-        st.download_button(
-            "Download CSV", df.to_csv(index=False), "vk-fleet.csv", "text/csv"
-        )
+    with st.expander(
+        "View filtered records", key="records", on_change="rerun"
+    ) as panel:
+        if panel.open:
+            view_mode = st.segmented_control(
+                "Record type",
+                ["Unique rentals", "Daily fleet"],
+                default="Unique rentals",
+                key="record_type",
+            )
+            if view_mode == "Daily fleet":
+                rows = daily_records(df)
+                detail = "One row per vehicle per day. Multi-day rentals share a reservation number."
+                filename = "vk-fleet.csv"
+            else:
+                rows = unique_rentals(df)
+                detail = "One row per rental. Totals cover rented days within the selected dates."
+                filename = "vk-rentals.csv"
+            st.caption(f"{len(rows):,} records · {detail}")
+            st.dataframe(
+                rows,
+                hide_index=True,
+                height=320,
+                alt=detail,
+                column_config={
+                    key: st.column_config.NumberColumn(key.title(), format="dollar")
+                    for key in ("rate", "revenue", "expenses")
+                    if key in rows
+                },
+            )
+            st.download_button(
+                "Download CSV",
+                export_csv(rows),
+                filename,
+                "text/csv",
+                on_click="ignore",
+            )
     st.caption("Synthetic operating data · January 2024 through December 2025")
 
 
@@ -373,17 +417,17 @@ def evaluation():
         rows = rows[rows.correctness == 0]
     if rows.empty:
         st.success("All 20 outcomes matched for this configuration.")
-    for row in rows.itertuples():
-        if row.role == "staff" and not ss.staff:
+    for row in rows.to_dict(orient="records"):
+        if row["role"] == "staff" and not ss.staff:
             continue
-        with st.expander(("✓ " if row.correctness else "× ") + row.question):
-            st.text(row.answer)
-            st.write(row.diagnosis)
+        with st.expander(("✓ " if row["correctness"] else "× ") + row["question"]):
+            st.text(row["answer"])
+            st.write(row["diagnosis"])
             st.caption(
-                f"{row.ms} ms · Expected {row.status} · Sources {', '.join(row.sources) or 'none'}"
+                f"{row['ms']} ms · Expected {row['status']} · Sources {', '.join(row['sources']) or 'none'}"
             )
-            if row.usage:
-                st.json(row.usage)
+            if row["usage"]:
+                st.json(row["usage"])
     if not ss.staff:
         st.caption("Sign in for individual staff cases.")
 
