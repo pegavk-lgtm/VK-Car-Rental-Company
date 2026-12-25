@@ -2,9 +2,11 @@
 
 A Streamlit demonstration of fleet analytics and policy search for a fictional Chicago rental company. The data, staff procedures, rates and support details are synthetic.
 
+**[Project documentation](PROJECT_DOCUMENTATION.md)** · [Presenter guide](docs/VK-Car-Rental-Presenter-Guide.docx) · [Narrated walkthrough](docs/VK-Car-Rental-Walkthrough.mp4)
+
 ![Fleet dashboard](docs/overview.jpg)
 
-[Assistant](docs/assistant.jpg) · [Evaluation dashboard](docs/evaluation.jpg) · [Mobile](docs/mobile.jpg) · [Architecture and data flow](docs/PLAN.md) · [20-question report](evaluation/report.md) · [Video script](docs/DEMO.md)
+[Assistant](docs/assistant.jpg) · [Evaluation dashboard](docs/evaluation.jpg) · [Mobile](docs/mobile.jpg) · [Architecture and data flow](docs/PLAN.md) · [20-question report](evaluation/report.md) · [Demo chapters and script](docs/DEMO.md)
 
 ## Start locally
 
@@ -19,6 +21,30 @@ python -m venv .venv
 On Windows, double-click `start.cmd` for a configured installation or use it with uv on PATH. In a fresh shell activate the environment before running the module commands below. For macOS or Linux use `python3 -m venv .venv` and `source .venv/bin/activate`.
 
 Choose **Overview** to filter by date, location and class. Under **Ask VK**, try “What is the SUV daily rate and deposit?” Then ask “What about Economy?” Open the numbered evidence panels to check the source text. **Evaluation** reads the most recent saved benchmark. No paid request is needed to view the results.
+
+### Evaluate and compare configurations
+
+**Evaluation** opens the saved report. Selecting a configuration previews its scores. **Apply to Ask VK** switches this browser session to Manual for subsequent questions. Switching to Manual alone holds the current configuration. **Restore Recommended** returns to Automatic and resets the selector. Starting a new chat keeps this choice. Each answer retains the configuration that produced it.
+
+- **Performance** shows percentages for correctness, Mean Reciprocal Rank (MRR), Precision @4 and Recall @4. Hover over a bar or a table header, or use **Explore a metric** for definitions and a score interpretation. **Selected only** enlarges one configuration.
+- **Compare answers** runs two configurations for one question, location and access level without applying either or adding a chat message. Try the default SUV question against Prompt v1. The shared FAQ lookup may give identical answers. Timing covers answer processing, excluding index setup and rendering.
+- **Retrieval breakdown** shows the selected saved case, its expected pages, retrieved order, citations and missing references. Individual staff cases require staff access. Precision uses four slots for each of 15 evidence questions. Only 19 pages can count across those 60 slots, so this benchmark's maximum average Precision @4 is 31.67%.
+
+The local runtime uses the saved local recommendation. In hosted mode the hosted recommendation takes priority. Without a saved hosted run, Automatic uses Reranked on the standard Voyage 4 index. Switching the report between local and hosted scores never changes the runtime provider. Hosted Short chunks and Alternate embedding require their corresponding indexed namespaces. Each live hosted comparison can incur charges for both runs. Langfuse traces include configuration and feature metadata when tracing is enabled.
+
+### Ask VK FAQs
+
+Type up to 500 characters in the question box. **Rates**, **Pickup** and **Mileage** fill in editable examples. Send with the arrow or Enter. Shift+Enter inserts a line break.
+
+Pick a question from a topic card for an immediate answer. **Roadside help** links to breakdown, flat tire and lockout guidance. **Search FAQs** filters as you type. Choose **View all** on a card to see the full topic and **Clear filters** to return to the cards.
+
+In a conversation, open a numbered source to check the answer, choose a related question or type a follow-up. **Browse FAQs** opens the library in the same chat. **Edit last question** copies your last question into the box to revise and send again. **New chat** clears the current conversation, draft and filters while keeping your selected branch. Changing the rental location also starts a fresh chat.
+
+The [public FAQ library](data/policies/faqs.json) uses original, fictional VK guidance. The [Enterprise FAQs](https://www.enterprise.com/en/car-rental-faqs/us-general.html), [Budget FAQs](https://www.budget.com/en/customer-care/faqs/global/cars) and [Hertz support hub](https://www.hertz.com/supporthub/) informed the choice of topics. Review the sample terms before using them with customers.
+
+Add a row with a unique `question`, a `topic`, and an `aliases` list. Use `sources` for exact quotes from current customer policy pages, or `answer` for a standalone public FAQ. Set `location` for branch-specific guidance. Set `popular` to true for a featured question. Never put private data or internal instructions in this file.
+
+Ask VK checks the local FAQ library first in both modes. A matching entry returns its answer and numbered evidence without calling the model or vector providers. Missing, changed or staff-only quotes disqualify that entry. Other questions continue to policy retrieval. Editing the FAQ file requires no Pinecone sync. Run `python -m pytest -q` to check the catalog after editing.
 
 ## Settings and access
 
@@ -61,7 +87,11 @@ python -m pytest -q
 python -m vk.evaluate
 ```
 
-The first command regenerates four gzip CSVs for 2024–2025. The seeded generator gives each of 96 vehicles one daily state. The ledger includes 11,747 completed rentals. Revenue accrues each occupied day. Expenses include a daily fleet allocation, turnover on pickup and service cost at work start. Canceled quotes have no rental charge. The generator excludes cancellation penalties, taxes and optional products. Rentals count distinct agreements touching the filter range. Utilization divides rented vehicle days by all vehicle days including service. Availability is a snapshot at the range end.
+The first command uses the fixed fleet catalog to regenerate daily, reservation and maintenance records for January 1 through December 23, 2026. Final overnight rentals return on December 24. It creates two uncompressed copies in `exports/` for use in spreadsheets. The seeded generator gives each of 96 vehicles one daily state. The ledger includes 5,789 completed rentals. The daily CSV is sorted by date and vehicle. Each vehicle-day has a unique record ID. Each rental keeps one reservation number and quoted daily rate across its occupied days. Synthetic rates vary with branch, vehicle class, pickup season, weekend demand, lead time and duration. Expenses include a vehicle-specific daily allocation, four cents per mile, turnover on pickup and service cost at work start.
+
+Under **Overview → View filtered records**, choose **Unique rentals** to download one row per completed rental or **Daily fleet** to include availability and service days. Filtered rental totals cover only the selected days, even when the original pickup or return date falls outside the range. Currency columns in the CSV retain cents. Rental expenses exclude available and service days. Use Daily fleet for the full operating cost.
+
+Canceled quotes have no rental charge. The generator excludes cancellation penalties, taxes and optional products. Rentals count distinct agreements touching the filter range. Utilization divides rented vehicle days by all vehicle days including service. Availability is a snapshot at the range end.
 
 The evaluation regenerates `evaluation/results.json` and `evaluation/report.md` using only the sample policies. All six configurations use the same 20 development cases. The app reads the selected configuration from the saved run. Local timings vary. Precision@4 and exact quote support answer different questions. The results do not establish production relevance or model accuracy.
 

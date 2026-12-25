@@ -2,13 +2,29 @@
 developmentMode = false
 
 [theme]
-primaryColor = "#2159E8"
-backgroundColor = "#F6F8FC"
+base = "light"
+primaryColor = "#AE213B"
+backgroundColor = "#FBF8F1"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#172747"
+textColor = "#163D32"
+linkColor = "#076248"
+redColor = "#BC2745"
+redTextColor = "#A11A35"
+redBackgroundColor = "#FBE6E8"
+greenColor = "#096247"
+greenTextColor = "#07533D"
+greenBackgroundColor = "#E0F1E7"
+yellowColor = "#BA811B"
+yellowTextColor = "#775007"
+yellowBackgroundColor = "#FFF0CB"
+grayTextColor = "#495F54"
+dataframeHeaderBackgroundColor = "#E8F0E8"
+dataframeHeaderTextColor = "#144436"
+dataframeBorderColor = "#D9DFD4"
+chartCategoricalColors = ["#096247", "#BC2745", "#BF8420", "#518779", "#83223E", "#D59758"]
 font = "sans"
 baseRadius = "0.7rem"
-borderColor = "#E0E6F1"
+borderColor = "#DEDFD2"
 showWidgetBorder = true
 
 [server]

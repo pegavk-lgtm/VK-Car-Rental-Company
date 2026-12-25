@@ -4,7 +4,6 @@ import base64
 import hmac
 import json
 import os
-from datetime import date
 from uuid import uuid4
 
 import pandas as pd
@@ -13,16 +12,32 @@ import streamlit as st
 from dotenv import load_dotenv
 
 from vk import ROOT
-from vk.assistant import ask, contextualize
+from vk.assistant import contextualize
 from vk.corpus import ingest
-from vk.ledger import BRANCHES, load, summarize
-from vk.search import Index
-from vk.tracing import Monitor
+from vk.evaluation_ui import (
+    active_indicator,
+    breakdown,
+    compare_answers,
+    configuration_picker,
+    controls,
+    details,
+    performance,
+)
+from vk.experiments import answer, strategy
+from vk.faq import browse, load_faqs, match_faq, suggestions
+from vk.ledger import (
+    BRANCHES,
+    daily_records,
+    export_csv,
+    load,
+    summarize,
+    unique_rentals,
+)
 
 load_dotenv(ROOT / ".env")
 st.set_page_config(page_title="VK Car Rental Company", page_icon="🚙", layout="wide")
 ASSETS = ROOT / "assets"
-BLUE, TEAL, GOLD = "#2059e5", "#12a897", "#f5b545"
+EVERGREEN, CRANBERRY, GOLD = "#096247", "#BC2745", "#BF8420"
 hosted = os.getenv("VK_MODE") == "hosted"
 st.html("<style>" + (ASSETS / "style.css").read_text() + "</style>")
 ss = st.session_state
@@ -31,22 +46,21 @@ ss.setdefault("session", str(uuid4()))
 ss.setdefault("history", [])
 
 
-@st.cache_data
-def ledger():
+@st.cache_data(max_entries=1)
+def ledger(revision):
     return load()
-
-
-@st.cache_resource
-def build_index(hosted, model, chunks):
-    if hosted:
-        from vk.cloud import Cloud
-
-        return Index(chunks, "voyage-4", Cloud(chunks))
-    return Index(chunks, model)
 
 
 def reset():
     ss.history = []
+    ss.pop("comparison_result", None)
+    ss.pop("comparison_question", None)
+    ss.ask_vk_input = ""
+    ss.pop("failed_question", None)
+    ss.pop("focus_question", None)
+    ss.pop("show_answer", None)
+    ss.faq_topic = "All topics"
+    ss.faq_search = ""
     ss.session = str(uuid4())
 
 
@@ -73,7 +87,7 @@ def authenticate():
                     st.error("Sign-in failed.")
 
 
-left, mid, right = st.columns([3, 5, 1.45], vertical_alignment="center")
+left, mid, right = st.columns([3.15, 4.35, 1.95], vertical_alignment="center")
 
 
 def svg_image(raw, alt=""):
@@ -91,7 +105,7 @@ with mid:
     view = (
         st.segmented_control(
             "Navigation",
-            ["Overview", "Ask VK", "Evaluation"],
+            ["Overview", "Evaluation", "Ask VK"],
             default="Overview",
             key="nav",
             label_visibility="collapsed",
@@ -107,13 +121,21 @@ with right:
         authenticate()
 role = "staff" if ss.staff else "customer"
 results = json.loads((ROOT / "evaluation/results.json").read_text(encoding="utf8"))
-config = results["runs"][results["best"]]["config"]
+hosted_path = ROOT / "evaluation/hosted/results.json"
+hosted_results = (
+    json.loads(hosted_path.read_text(encoding="utf8")) if hosted_path.exists() else None
+)
+live_dataset = hosted_results if hosted and hosted_results else results
+# Until a hosted benchmark exists, retain the default Voyage 4 index.
+recommended = "Reranked" if hosted and not hosted_results else live_dataset["best"]
+if ss.get("manual_config") not in live_dataset["runs"]:
+    ss.manual_config = None
+active = ss.manual_config or recommended
 
 
 def hero(title, tag, subtitle):
-    image = base64.b64encode((ASSETS / "chicago.jpg").read_bytes()).decode()
-    st.html(f"""<style>.hero{{background-image:linear-gradient(90deg,#e8f1ff 30%,#e8f1ffed 36%,#e8f1ff00 58%),url(data:image/jpeg;base64,{image})}}
-    @media(max-width:640px){{.hero{{background-image:linear-gradient(180deg,#e8f1ff 44%,#e8f1ff00 68%),url(data:image/jpeg;base64,{image})}}}}</style>
+    image = base64.b64encode((ASSETS / "holiday.svg").read_bytes()).decode()
+    st.html(f"""<style>.hero{{background-image:url(data:image/svg+xml;base64,{image})}}</style>
     <div class="hero"><b>{tag}</b><h1>{title}</h1><p>{subtitle}</p></div>""")
 
 
@@ -131,7 +153,7 @@ def tiles(values):
         zip(st.columns(len(values)), values, strict=True)
     ):
         icon = svg_image(
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#255ae3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="{ICONS[i]}"/></svg>'
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{CRANBERRY}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="{ICONS[i]}"/></svg>'
         )
         col.html(
             f'<div class="tile">{icon}<label>{label}</label><strong>{value}</strong><small>{detail}</small></div>'
@@ -146,7 +168,7 @@ def chart(fig, height=285):
     fig.update_layout(
         height=height,
         margin=dict(l=12 if fig.data[0].type == "pie" else 58, r=10, t=10, b=12),
-        font=dict(family="Arial", color="#586988", size=12),
+        font=dict(family="Arial", color="#445D52", size=12),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         legend=dict(orientation="h", y=-0.14, x=0.5, xanchor="center"),
@@ -158,16 +180,22 @@ def chart(fig, height=285):
 def overview():
     hero(
         "Fleet overview",
-        "VK  /  OPERATIONS",
+        "VK  /  HOLIDAY EDITION",
         "Rental performance across the Chicago area",
     )
-    df = ledger()
+    df = ledger(
+        tuple(
+            (ROOT / "data" / f"{name}.csv.gz").stat().st_mtime_ns
+            for name in ("daily", "fleet", "reservations")
+        )
+    )
     a, b, c = st.columns([1.1, 1, 1])
+    first_day, last_day = df.date.min().date(), df.date.max().date()
     dates = a.date_input(
         "Reporting period",
-        (date(2025, 1, 1), date(2025, 12, 31)),
-        min_value=date(2024, 1, 1),
-        max_value=date(2025, 12, 31),
+        (first_day, last_day),
+        min_value=first_day,
+        max_value=last_day,
         format="MM/DD/YYYY",
     )
     branch = b.selectbox("Branch", ["All branches"] + BRANCHES)
@@ -186,11 +214,11 @@ def overview():
     end = dates[1].strftime("%b %d, %Y")
     tiles(
         [
-            ("Revenue", f"${k['revenue']:,}", "Rental charges"),
+            ("Revenue", f"${k['revenue']:,.0f}", "Rental charges"),
             ("Rentals", f"{k['rentals']:,}", "Active in period"),
             ("Utilization", f"{k['utilization']:.1%}", "Rented vehicle days"),
             ("Available", f"{k['available']} / {k['fleet']}", f"On {end}"),
-            ("Expenses", f"${k['expenses']:,}", "Operating costs"),
+            ("Expenses", f"${k['expenses']:,.0f}", "Operating costs"),
         ]
     )
     finance, fleet = st.columns([1.8, 1])
@@ -204,23 +232,25 @@ def overview():
             ["revenue", "expenses"]
         ].sum()
         fig = go.Figure()
-        for key, color in [("revenue", BLUE), ("expenses", TEAL)]:
+        for key, color in [("revenue", EVERGREEN), ("expenses", CRANBERRY)]:
             fig.add_scatter(
                 x=grouped.index,
                 y=grouped[key],
                 name=key.title(),
                 mode="lines+markers",
-                line=dict(width=3, color=color),
-                marker=dict(size=6),
+                line=dict(
+                    width=3, color=color, dash="solid" if key == "revenue" else "dash"
+                ),
+                marker=dict(size=7, symbol="circle" if key == "revenue" else "diamond"),
                 hovertemplate="$%{y:,.0f}",
                 fill="tozeroy" if key == "revenue" else None,
-                fillcolor="rgba(33,89,232,.06)",
+                fillcolor="rgba(9,98,71,.08)",
             )
         fig.update_yaxes(
-            gridcolor="#ebeff6", rangemode="tozero", tickprefix="$", tickformat="~s"
+            gridcolor="#E8E6DD", rangemode="tozero", tickprefix="$", tickformat="~s"
         )
         fig.update_xaxes(
-            showgrid=False, tickformat="%b %d" if short else "%b '%y", nticks=8
+            showgrid=False, tickformat="%b %d" if short else "%b %Y", nticks=8
         )
         chart(fig)
     with fleet.container(border=True, key="fleet"):
@@ -236,7 +266,8 @@ def overview():
                 hole=0.73,
                 sort=False,
                 marker=dict(
-                    colors=[BLUE, TEAL, GOLD], line=dict(color="white", width=3)
+                    colors=[EVERGREEN, GOLD, CRANBERRY],
+                    line=dict(color="white", width=3),
                 ),
                 textinfo="none",
                 hovertemplate="%{label} · %{value}<extra></extra>",
@@ -246,146 +277,429 @@ def overview():
             x=0.5,
             y=0.5,
             text=f"<b>{k['fleet']}</b><br><span style='font-size:13px'>Vehicles</span>",
-            font=dict(size=26, color="#112447"),
+            font=dict(size=26, color="#123E30"),
             showarrow=False,
         )
         chart(fig)
-    with st.expander("View filtered daily records"):
-        st.dataframe(df, width="stretch", hide_index=True, height=260)
-        st.download_button(
-            "Download CSV", df.to_csv(index=False), "vk-fleet.csv", "text/csv"
-        )
-    st.caption("Synthetic operating data · January 2024 through December 2025")
+    with st.expander(
+        "View filtered records", key="records", on_change="rerun"
+    ) as panel:
+        if panel.open:
+            view_mode = st.segmented_control(
+                "Record type",
+                ["Unique rentals", "Daily fleet"],
+                default="Unique rentals",
+                key="record_type",
+            )
+            if view_mode == "Daily fleet":
+                rows = daily_records(df)
+                detail = "One row per vehicle per day. Multi-day rentals share a reservation number."
+                filename = "vk-fleet.csv"
+            else:
+                rows = unique_rentals(df)
+                detail = "One row per rental. Totals cover rented days within the selected dates."
+                filename = "vk-rentals.csv"
+            st.caption(f"{len(rows):,} records · {detail}")
+            st.dataframe(
+                rows,
+                hide_index=True,
+                height=320,
+                alt=detail,
+                column_config={
+                    key: st.column_config.NumberColumn(key.title(), format="dollar")
+                    for key in ("rate", "revenue", "expenses")
+                    if key in rows
+                },
+            )
+            st.download_button(
+                "Download CSV",
+                export_csv(rows),
+                filename,
+                "text/csv",
+                on_click="ignore",
+            )
+    st.caption(
+        f"Synthetic operating data · {first_day:%b %d, %Y} through {last_day:%b %d, %Y}"
+    )
 
 
 def render_reply(reply):
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar=":material/auto_awesome:"):
+        st.markdown(":green[**Ask VK**]")
         st.write(reply.message.replace("$", "\\$"))
         for i, (p, _s) in enumerate(reply.evidence, 1):
-            with st.expander(f"[{i}] {p.title} · p. {p.page} · {p.section}"):
+            ref = f"FAQ {p.page}" if p.kind == "faq" else f"p. {p.page}"
+            with st.expander(f"[{i}] {p.title} · {ref}", icon=":material/description:"):
+                st.markdown(f"**{p.section}**")
                 st.text(p.body)
                 st.caption(f"{p.file} · Version {p.version} · {p.location}")
-        st.caption(
-            f"{reply.status.title()} · {reply.ms:,.1f} ms · {len(reply.retrieved)} passages reviewed"
+        details(reply)
+
+
+TOPIC_ICONS = {
+    "Getting started": "badge",
+    "Reservations": "calendar_month",
+    "Rates and payments": "credit_card",
+    "Vehicles and extras": "directions_car",
+    "Driving and mileage": "route",
+    "Protection and help": "health_and_safety",
+    "Returns and billing": "receipt_long",
+}
+
+
+def change_topic(topic="All topics"):
+    ss.faq_topic = topic
+    ss.faq_search = ""
+
+
+def faq_browser(items, branch):
+    visible = [i for i in items if branch == "All" or i.available(branch)]
+    topics = list(dict.fromkeys(i.topic for i in visible))
+    with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+        st.subheader("Frequently asked questions", anchor=False, width="stretch")
+        search = st.text_input(
+            "Search FAQs",
+            placeholder="Search FAQs",
+            key="faq_search",
+            icon=":material/search:",
+            type="search",
+            live=True,
+            max_chars=120,
+            label_visibility="collapsed",
+            width=280,
         )
+        topic = st.selectbox(
+            "FAQ topic",
+            ["All topics", *topics],
+            key="faq_topic",
+            label_visibility="collapsed",
+            icon=":material/tune:",
+            width=215,
+        )
+    questions = browse(visible, branch, topic, search)
+    if search.strip() or topic != "All topics":
+        with st.container(horizontal=True, vertical_alignment="center"):
+            n = len(questions)
+            st.markdown(
+                f"**{n} {'question' if n == 1 else 'questions'}** · {topic}",
+                width="stretch",
+            )
+            st.button(
+                "Clear filters",
+                icon=":material/close:",
+                on_click=change_topic,
+                type="tertiary",
+            )
+        if not questions:
+            st.info(
+                "No matching FAQs. Try a shorter phrase, clear the filters or ask your question in chat."
+            )
+        with st.container(border=bool(questions), gap="xxsmall"):
+            for question in questions:
+                if st.button(
+                    question,
+                    key=f"faq_{question}",
+                    icon=":material/arrow_forward:",
+                    type="tertiary",
+                ):
+                    return question
+        return None
+
+    # Keep the most useful questions visible without a nested scrolling list.
+    sections = []
+    popular = [i for i in visible if i.popular][:3]
+    roadside = [
+        item
+        for keyword in ("roadside assistance", "flat tire", "locked out")
+        if (item := match_faq(keyword, visible, branch))
+    ]
+    if popular:
+        sections.append(("Popular questions", "star", popular))
+    if roadside:
+        sections.append(("Roadside help", "car_repair", roadside))
+    shown = {i.question for i in popular + roadside}
+    for name in topics:
+        rows = [i for i in visible if i.topic == name]
+        rows.sort(key=lambda item: (item.question in shown, not item.popular))
+        sections.append((name, TOPIC_ICONS.get(name, "help"), rows))
+    grid = st.grid(columns="auto", min_column_width=380)
+    for name, icon, rows in sections:
+        card = grid.card(f":red[:material/{icon}:]  {name}", elevated=True)
+        if name in topics:
+            card.header_extras.button(
+                f":green[View all {len(rows)}]",
+                key=f"more_{name}",
+                on_click=change_topic,
+                args=(name,),
+                type="tertiary",
+                icon=":material/chevron_right:",
+                icon_position="right",
+            )
+        with card.container(gap="xxsmall"):
+            for item in rows[:3]:
+                question = item.question
+                if st.button(
+                    question,
+                    key=f"{'faq' if name in topics else 'featured'}_{question}",
+                    icon=":material/arrow_forward:",
+                    type="tertiary",
+                ):
+                    return question
+    return None
+
+
+def choose_branch():
+    return st.selectbox(
+        "Rental location",
+        ["All"] + BRANCHES,
+        key="ask_branch",
+        format_func=lambda name: "All locations" if name == "All" else name,
+        icon=":material/location_on:",
+        label_visibility="collapsed",
+        on_change=reset,
+        width=190,
+        persist_state="session",
+    )
+
+
+def follow_ups(items, branch):
+    last, reply = ss.history[-1]
+    asked = {q for q, _ in ss.history}
+    if reply.status == "answer":
+        current = match_faq(last, items, branch)
+        if current:
+            asked.add(current.question)
+        candidates = [
+            item
+            for item in items
+            if item.available(branch) and item.question not in asked
+        ]
+        if current:
+            candidates = [item for item in candidates if item.topic == current.topic]
+        ranked = suggestions(last, candidates, branch)
+        if current:
+            ranked.extend(
+                item.question for item in candidates if item.question not in ranked
+            )
+        label = "Related questions"
+    elif reply.status in {"refuse", "clarify"}:
+        ranked = suggestions(last, items, branch) or [
+            item.question for item in items if item.popular and item.available(branch)
+        ]
+        label = "Try one of these questions"
+    else:
+        return None
+    if ranked:
+        st.caption(label)
+        with st.container(horizontal=True, gap="xsmall"):
+            for question in ranked[:2]:
+                if st.button(
+                    question,
+                    key=f"suggest_{question}",
+                    icon=":material/arrow_forward:",
+                    icon_position="right",
+                ):
+                    return question
+    return None
+
+
+def start_chat():
+    reset()
+    ss.focus_question = True
+    st.toast("New chat started", icon=":material/chat_bubble_outline:")
+
+
+def write_draft(question):
+    # Streamlit populates the field without submitting this message.
+    ss.ask_vk_input = question
+    ss.focus_question = True
+    ss.pop("failed_question", None)
+
+
+def question_box():
+    chatting = bool(ss.history)
+    if failed := ss.pop("failed_question", None):
+        write_draft(failed)
+        st.warning(
+            "We couldn't load the answer. Your question is ready to edit or resend."
+        )
+    prompt = st.chat_input(
+        "Ask a follow-up or another rental question…"
+        if chatting
+        else "Ask a question, like “How much is the SUV deposit?”",
+        key="ask_vk_input",
+        max_chars=500,
+        height=68 if chatting else 82,
+        submit_mode="disable",
+    )
+    if ss.pop("focus_question", False):
+        # Only focus after a deliberate edit or reset. Streamlit has no chat
+        # autofocus option. This static script never embeds a user's message.
+        st.html(
+            """<script>
+        requestAnimationFrame(() => {
+          const box = document.querySelector(".st-key-ask_vk_input textarea");
+          if (!box) return;
+          box.focus({preventScroll: true});
+          box.setSelectionRange(box.value.length, box.value.length);
+          box.scrollIntoView({block: "center", behavior: "instant"});
+        });
+        </script>""",
+            unsafe_allow_javascript=True,
+        )
+    if chatting:
+        with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+            st.button(
+                "New chat",
+                icon=":material/add_comment:",
+                type="primary",
+                key="new_chat",
+                on_click=start_chat,
+                help="Clear this conversation and keep the rental location.",
+            )
+            st.button(
+                "Edit last question",
+                icon=":material/edit:",
+                key="edit_last",
+                on_click=write_draft,
+                args=(ss.history[-1][0],),
+                help="Copy your last question into the box to revise and send again.",
+            )
+    else:
+        with st.container(horizontal=True, vertical_alignment="center", gap="xsmall"):
+            for label, icon, question in (
+                ("Rates", "payments", "What is the SUV daily rate and deposit?"),
+                ("Pickup", "location_on", "Which documents do I need at pickup?"),
+                ("Mileage", "route", "Is mileage unlimited?"),
+            ):
+                st.button(
+                    label,
+                    key=f"draft_{label}",
+                    icon=f":material/{icon}:",
+                    on_click=write_draft,
+                    args=(question,),
+                    help="Load this example to edit before sending.",
+                )
+            st.caption("Enter to send · Shift + Enter for a new line", width="content")
+    return prompt.strip() if prompt else None
+
+
+def reveal_answer():
+    # A pinned composer takes up part of the viewport. Move the latest
+    # exchange into view once, without moving readers on later reruns.
+    st.html(
+        """<script>
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const turn = document.querySelector(".st-key-latest_turn");
+          const box = document.querySelector(".st-key-ask_vk_input");
+          if (!turn || !box) return;
+          const rect = turn.getBoundingClientRect();
+          if (rect.top < 0 || rect.bottom > box.getBoundingClientRect().top - 20) {
+            turn.scrollIntoView({block: "start", behavior: "instant"});
+          }
+        }));
+        </script>""",
+        unsafe_allow_javascript=True,
+    )
 
 
 def assistant():
-    hero("Ask VK", "POLICY ASSISTANT", "Find answers with quotes from VK documents.")
-    locations, clear = st.columns([3, 1], vertical_alignment="bottom")
-    branch = locations.selectbox("Policy location", ["All"] + BRANCHES, on_change=reset)
-    clear.button("New chat", icon=":material/add:", on_click=reset, width="stretch")
-    st.caption(
-        f"{role.title()} access · {'Hosted search' if hosted else 'Local search'} · Fictional policies for demonstration. Leave personal information out of questions."
-    )
+    try:
+        docs = tuple(ingest())
+        items = load_faqs(docs)
+    except (OSError, ValueError, KeyError):
+        st.error(
+            "Unable to load VK policies or FAQs. Check the document manifest and FAQ file."
+        )
+        return
     choice = None
     if not ss.history:
-        for col, example in zip(
-            st.columns(3),
-            [
-                "What is the SUV daily rate and deposit?",
-                "What does the CDW exclude?",
-                "How do I contact roadside assistance?",
-            ],
-            strict=True,
+        left, right = st.columns([1.24, 1], vertical_alignment="center", gap="medium")
+        with left:
+            with st.container(horizontal=True, vertical_alignment="center"):
+                st.badge("Ask VK", icon=":material/auto_awesome:", color="green")
+                active_indicator(active, ss.manual_config, hosted)
+            st.title("How can we :red[help?]", anchor=False)
+            typed = question_box()
+            with st.container(horizontal=True, vertical_alignment="center"):
+                branch = choose_branch()
+                st.caption("Demo policies · Keep personal details private.")
+        right.image(str(ASSETS / "ask-vk.svg"), alt="", width="stretch")
+        choice = faq_browser(items, branch)
+    else:
+        with st.container(horizontal=True, vertical_alignment="center"):
+            st.subheader(
+                "Ask VK", icon=":material/auto_awesome:", anchor=False, width="stretch"
+            )
+            active_indicator(active, ss.manual_config, hosted)
+            branch = choose_branch()
+        with st.expander(
+            "Browse FAQs", icon=":material/menu_book:", key=f"browse_{len(ss.history)}"
         ):
-            if col.button(example, width="stretch"):
-                choice = example
-    for question, reply in ss.history:
-        with st.chat_message("user"):
-            st.text(question)
-        render_reply(reply)
-    q = (
-        st.chat_input("Ask about pricing, mileage, insurance or pickup…", max_chars=500)
-        or choice
-    )
+            choice = faq_browser(items, branch)
+        st.caption(
+            "Demo policies · Keep personal details private. Changing location starts a new chat."
+        )
+        for i, (question, reply) in enumerate(ss.history):
+            with st.container(
+                key="latest_turn" if i == len(ss.history) - 1 else f"turn_{i}"
+            ):
+                with st.chat_message("user", avatar=":material/person:"):
+                    st.text(question)
+                render_reply(reply)
+        if not choice:
+            choice = follow_ups(items, branch)
+        with st.bottom.container(gap="xsmall"):
+            typed = question_box()
+        if ss.pop("show_answer", False):
+            reveal_answer()
+    q = choice or typed
     if q:
         with st.spinner("Checking policy documents…"):
             try:
-                docs = tuple(ingest())
-                index = build_index(hosted, config[3], docs)
-                reply = ask(
-                    index,
-                    contextualize(q, ss.history),
+                query = q if choice else contextualize(q, ss.history)
+                reply = answer(
+                    strategy(live_dataset, active, hosted),
+                    query,
                     role,
                     branch,
-                    mode="rerank" if hosted else config[0],
-                    monitor=Monitor.configured(ss.session),
+                    ss.session,
+                    docs,
                 )
             except Exception:
-                st.error(
-                    "The policy service is unavailable. Check the document manifest, index and provider configuration."
-                )
-                return
+                ss.failed_question = q
+                st.rerun()
         ss.history.append((q, reply))
+        ss.show_answer = True
         st.rerun()
 
 
 def evaluation():
-    title(
-        "Assistant evaluation",
-        "Measured results on 20 synthetic development questions, including 15 stress cases.",
-    )
-    dataset = results
-    hosted_path = ROOT / "evaluation/hosted/results.json"
-    if hosted_path.exists() and st.toggle("Show hosted run"):
-        dataset = json.loads(hosted_path.read_text(encoding="utf8"))
-    runs = dataset["runs"]
-    selection = st.selectbox(
-        "Configuration", list(runs), index=list(runs).index(dataset["best"])
-    )
-    run = runs[selection]
-    m = run["metrics"]
-    rows = pd.DataFrame(run["rows"])
-    tiles(
-        [
-            ("Correct", f"{rows.correctness.sum()} / 20", "Expected outcome"),
-            ("Failed", str(20 - rows.correctness.sum()), "Review cases below"),
-            ("Recall @4", f"{m['recall']:.1%}", "Reference pages"),
-            ("Mean latency", f"{m['ms']:.2f} ms", "Per question"),
-        ]
-    )
-    with st.container(border=True):
-        title("Configuration comparison", "Retrieval and answer quality")
-        fig = go.Figure()
-        for key, color, label in [
-            ("correctness", BLUE, "Correctness"),
-            ("mrr", TEAL, "MRR"),
-            ("precision", GOLD, "Precision @4"),
-        ]:
-            fig.add_bar(
-                name=label,
-                x=list(runs),
-                y=[v["metrics"][key] for v in runs.values()],
-                marker_color=color,
-            )
-        fig.update_yaxes(tickformat=".0%", range=[0, 1.06], gridcolor="#e2e9f4")
-        chart(fig, 315)
-    st.dataframe(
-        pd.DataFrame({k: v["metrics"] for k, v in runs.items()}).T.round(4),
-        width="stretch",
-    )
+    st.subheader("Assistant evaluation", icon=":material/ac_unit:", anchor=False)
     st.caption(
-        "Faithfulness measures exact quote support. Precision divides relevant pages by four results. Most questions require only one page."
+        "Preview a configuration, then apply it to Ask VK for this session. Automatic follows the recommendation.",
+        help="The saved benchmark uses 20 sample questions including 15 stress tests. The recommendation ranks correctness, recall, mean reciprocal rank, precision and then speed.",
     )
-    title("Question review")
-    if st.checkbox("Failed cases only"):
-        rows = rows[rows.correctness == 0]
-    if rows.empty:
-        st.success("All 20 outcomes matched for this configuration.")
-    for row in rows.itertuples():
-        if row.role == "staff" and not ss.staff:
-            continue
-        with st.expander(("✓ " if row.correctness else "× ") + row.question):
-            st.text(row.answer)
-            st.write(row.diagnosis)
-            st.caption(
-                f"{row.ms} ms · Expected {row.status} · Sources {', '.join(row.sources) or 'none'}"
-            )
-            if row.usage:
-                st.json(row.usage)
-    if not ss.staff:
-        st.caption("Sign in for individual staff cases.")
+    hosted_run = bool(hosted_results) and st.toggle("Show hosted run", value=hosted)
+    dataset = hosted_results if hosted_run else results
+    runs = dataset["runs"]
+    selection = configuration_picker(runs, dataset["best"], hosted_run)
+    if hosted and not hosted_results:
+        st.caption(
+            "No hosted benchmark is saved. The star marks the local recommendation. Automatic uses the standard hosted Reranked index."
+        )
+    controls(selection, active, recommended, hosted_run, hosted)
+    scores, compare, review = st.tabs(
+        ["Performance", "Compare answers", "Retrieval breakdown"], key="evaluation_tabs"
+    )
+    with scores:
+        performance(
+            runs[selection], runs, selection, [EVERGREEN, CRANBERRY, GOLD, "#427B85"]
+        )
+    with compare:
+        compare_answers(active, live_dataset, hosted, role)
+    with review:
+        breakdown(runs[selection], ss.staff)
 
 
-{"Overview": overview, "Ask VK": assistant, "Evaluation": evaluation}[view]()
+{"Overview": overview, "Evaluation": evaluation, "Ask VK": assistant}[view]()

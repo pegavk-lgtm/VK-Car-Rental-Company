@@ -1,0 +1,1256 @@
+[
+  {
+    "topic": "Getting started",
+    "question": "What do I need to rent a car?",
+    "aliases": [
+      "rental requirements",
+      "requirements to rent",
+      "what is required for renting a car",
+      "what are your rental policies",
+      "how can I rent a car",
+      "what are the requirements to rent a vehicle",
+      "what do I need to rent from VK",
+      "driver requirements",
+      "rental eligibility",
+      "who can rent a car",
+      "what is needed to rent a car",
+      "rent a car",
+      "what do I need to rent a vehicle",
+      "what do I need",
+      "what is needed to rent a vehicle",
+      "what do I need for a car rental",
+      "how do I qualify to rent",
+      "what are the eligibility criteria",
+      "what are the rules for renting a car",
+      "what is the process for renting a car",
+      "what do I need to rent a car from you",
+      "what do I need to rent a car from VK Car Rental Company"
+    ],
+    "sources": [
+      {
+        "id": "eligibility",
+        "page": 1,
+        "quote": "The minimum age to rent a VK vehicle is 21 years. Drivers aged 21 to 24 pay a young driver surcharge of $25 per day. The minimum age for a Premium vehicle is 25 years."
+      },
+      {
+        "id": "eligibility",
+        "page": 2,
+        "quote": "At pickup each driver must present a valid physical driver's license and the renter must bring a credit card in their own name. A photo of a license does not qualify."
+      }
+    ],
+    "popular": true
+  },
+  {
+    "topic": "Getting started",
+    "question": "How old do I have to be to rent a car?",
+    "aliases": [
+      "what is the minimum age to rent",
+      "age restrictions",
+      "age limit",
+      "age requirements",
+      "minimum rental age",
+      "age",
+      "how old should I be",
+      "can I rent a car at 18",
+      "can a 20 year old rent",
+      "how old do you need to be",
+      "how old do you have to be",
+      "how old do I need to be to rent a car",
+      "minimum age requirement",
+      "age requirements for renting",
+      "driver age",
+      "what is the age policy",
+      "how old to rent a car"
+    ],
+    "sources": [
+      {
+        "id": "eligibility",
+        "page": 1,
+        "quote": "The minimum age to rent a VK vehicle is 21 years. Drivers aged 21 to 24 pay a young driver surcharge of $25 per day. The minimum age for a Premium vehicle is 25 years."
+      }
+    ]
+  },
+  {
+    "topic": "Getting started",
+    "question": "Can I rent if I’m under 25?",
+    "aliases": [
+      "young driver fee",
+      "underage driver surcharge",
+      "under 25 fees",
+      "can a 21 year old rent",
+      "under 25",
+      "can I rent a car if I am under 25",
+      "can I rent a car under 21"
+    ],
+    "sources": [
+      {
+        "id": "eligibility",
+        "page": 1,
+        "quote": "The minimum age to rent a VK vehicle is 21 years. Drivers aged 21 to 24 pay a young driver surcharge of $25 per day. The minimum age for a Premium vehicle is 25 years."
+      }
+    ]
+  },
+  {
+    "topic": "Getting started",
+    "question": "Which documents do I need at pickup?",
+    "aliases": [
+      "what do I bring to pick up my car",
+      "documents required to rent a car",
+      "what documents are needed",
+      "what ID do I need",
+      "do I need my driver's license",
+      "can I use a photo of my license",
+      "can I use a digital license",
+      "pickup requirements",
+      "what should I bring",
+      "what paperwork do I need",
+      "what documents do I need to rent a car",
+      "what should I bring when I pick up my rental",
+      "do I need to bring my license",
+      "documents needed for pickup",
+      "what do I need for pickup",
+      "what are the required documents",
+      "what documents are required to pick up a rental car"
+    ],
+    "sources": [
+      {
+        "id": "eligibility",
+        "page": 2,
+        "quote": "At pickup each driver must present a valid physical driver's license and the renter must bring a credit card in their own name. A photo of a license does not qualify."
+      }
+    ]
+  },
+  {
+    "topic": "Getting started",
+    "question": "Can I add another driver?",
+    "aliases": [
+      "how do I add an additional driver to my rental",
+      "can my spouse drive",
+      "can my friend drive the rental car",
+      "can someone else drive",
+      "second driver",
+      "additional drivers",
+      "can my husband drive",
+      "can my wife drive",
+      "can two people drive the rental car",
+      "can I add a driver",
+      "can I add my wife as a driver",
+      "can I add my spouse",
+      "can another person drive the car",
+      "add a second driver",
+      "can my partner drive",
+      "can I add a friend as an additional driver",
+      "what is the additional driver policy"
+    ],
+    "sources": [
+      {
+        "id": "eligibility",
+        "page": 2,
+        "quote": "Additional drivers must attend pickup and sign the agreement before driving."
+      },
+      {
+        "id": "eligibility",
+        "page": 2,
+        "quote": "At pickup each driver must present a valid physical driver's license and the renter must bring a credit card in their own name."
+      }
+    ],
+    "popular": true
+  },
+  {
+    "topic": "Getting started",
+    "question": "Can I use an international driver’s license?",
+    "aliases": [
+      "international driving permit",
+      "foreign license",
+      "do I need an international drivers permit",
+      "international renters",
+      "can tourists rent a car",
+      "can I rent with a foreign drivers license",
+      "IDP"
+    ],
+    "answer": "VK accepts a valid physical license issued outside the US. Bring your passport and, if the license is not in English, an international driving permit with the original license. A permit alone is insufficient."
+  },
+  {
+    "topic": "Getting started",
+    "question": "Where are the rental locations?",
+    "aliases": [
+      "where are you located",
+      "locations",
+      "branches",
+      "where can I pick up a car",
+      "which airports do you serve",
+      "which locations are available",
+      "where are your branches",
+      "what are your locations",
+      "can I rent a car at O'Hare",
+      "can I rent at Midway",
+      "can I pick up my vehicle at the airport",
+      "airport locations",
+      "pickup locations",
+      "where are the pickup and drop off locations"
+    ],
+    "answer": "VK has three Chicago pickup locations, O’Hare, Midway and Downtown. Check your confirmation for the exact meeting point and counter hours."
+  },
+  {
+    "topic": "Getting started",
+    "question": "How do I make a reservation?",
+    "aliases": [
+      "how do I book a car",
+      "book a rental",
+      "can I reserve a vehicle online",
+      "how to rent a car online",
+      "make a booking",
+      "I want to book a car",
+      "how do I reserve a car",
+      "can you book a car for me",
+      "I need a rental car",
+      "can I book a car",
+      "how to book a car",
+      "how can I make a reservation online",
+      "how to make a reservation",
+      "how to reserve a car",
+      "how can I make a booking",
+      "what is the booking process",
+      "reservations"
+    ],
+    "answer": "Choose a VK branch, pickup and return dates, and vehicle class. Contact the branch to confirm availability and request a written quote. Save your confirmation number for changes. Ask VK cannot place a booking."
+  },
+  {
+    "topic": "Reservations",
+    "question": "How do I change my reservation?",
+    "aliases": [
+      "modify my booking",
+      "reschedule pickup",
+      "can I change my rental dates",
+      "how do I update my reservation",
+      "change pickup date",
+      "change reservation dates",
+      "manage booking"
+    ],
+    "sources": [
+      {
+        "id": "booking",
+        "page": 1,
+        "quote": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. Changing dates or vehicle class reprices the reservation at current rates. A confirmation email records the new pickup time."
+      }
+    ]
+  },
+  {
+    "topic": "Reservations",
+    "question": "How do I cancel a reservation?",
+    "aliases": [
+      "cancel my booking online",
+      "where do I cancel my booking",
+      "how can I cancel my booking",
+      "cancel reservation",
+      "can I cancel my rental",
+      "cancel my car reservation",
+      "I want to cancel my booking",
+      "how do I cancel my car rental reservation",
+      "how to cancel"
+    ],
+    "answer": "Open Manage Booking with the confirmation number and last name, choose Cancel and save the cancellation email. Contact the pickup branch if you cannot find the booking.",
+    "popular": true
+  },
+  {
+    "topic": "Reservations",
+    "question": "What is the cancellation policy?",
+    "aliases": [
+      "cancellation fees",
+      "what happens if I cancel",
+      "is cancellation free",
+      "cancellation policy",
+      "prepaid cancellation",
+      "what is the refund policy",
+      "will I get a refund if I cancel",
+      "cancellation charges",
+      "can I get a refund",
+      "what is your policy on cancellations",
+      "can I cancel for free",
+      "cancellation",
+      "what is the cancellation fee on a prepaid booking",
+      "what if I cancel my prepaid reservation",
+      "prepaid cancellation policy",
+      "can I cancel a prepaid reservation",
+      "can I get a refund if I cancel my booking",
+      "what is your cancellation and refund policy",
+      "how much is the cancellation fee",
+      "can I cancel a prepaid booking for free",
+      "what is your cancellation policy",
+      "what are the cancellation policies",
+      "what are your cancellation terms",
+      "what if I cancel my reservation",
+      "how much does it cost to cancel a reservation"
+    ],
+    "sources": [
+      {
+        "id": "booking",
+        "page": 2,
+        "quote": "Cancel a prepaid reservation at least 24 hours before pickup for a full refund. Cancel a prepaid reservation less than 24 hours before pickup for a $50 cancellation fee. A pay-at-counter reservation can be canceled free of charge before pickup."
+      }
+    ]
+  },
+  {
+    "topic": "Reservations",
+    "question": "What if I miss my pickup?",
+    "aliases": [
+      "no show",
+      "no show policy",
+      "what happens if I don't show up",
+      "what if I miss my reservation",
+      "no show fee"
+    ],
+    "sources": [
+      {
+        "id": "booking",
+        "page": 2,
+        "quote": "A prepaid no-show forfeits the first rental day."
+      }
+    ]
+  },
+  {
+    "topic": "Reservations",
+    "question": "What if my flight is delayed?",
+    "aliases": [
+      "flight delay",
+      "late flight",
+      "delayed flight",
+      "what happens to my rental reservation if my flight is delayed",
+      "late pickup",
+      "what if I am late to pick up the car"
+    ],
+    "answer": "Notify the airport branch as soon as you know your new arrival time. Give the counter your confirmation number and flight number so it can check whether your pickup can be held or rescheduled."
+  },
+  {
+    "topic": "Reservations",
+    "question": "Can I extend my rental?",
+    "aliases": [
+      "extension",
+      "can I keep the car longer",
+      "how do I extend my reservation",
+      "can I extend my rental beyond the original return date",
+      "extend rental period",
+      "rent for another day",
+      "how do I extend my car rental",
+      "extend my rental agreement",
+      "how can I extend the return date",
+      "how do I extend my rental period",
+      "can I extend my booking",
+      "how do I extend my car rental for another day",
+      "can I extend my rental by a day"
+    ],
+    "sources": [
+      {
+        "id": "pricing",
+        "page": 2,
+        "quote": "Contact the pickup branch before the scheduled return to request an extension."
+      }
+    ],
+    "popular": true
+  },
+  {
+    "topic": "Reservations",
+    "question": "Can I rent a car for a month?",
+    "aliases": [
+      "monthly rentals",
+      "long term car rental",
+      "can I rent for 30 days",
+      "weekly and monthly rentals",
+      "monthly rental rates"
+    ],
+    "answer": "VK offers monthly rental quotes through the pickup branch. Ask for the total rate, included mileage and return terms for your dates before confirming a long-term rental."
+  },
+  {
+    "topic": "Reservations",
+    "question": "Can I pick up in one place and return in another?",
+    "aliases": [
+      "can I rent a car one way",
+      "one-way rentals",
+      "can I return to a different location",
+      "can I change my return location",
+      "different drop off location",
+      "what is a drop charge",
+      "drop fee",
+      "can I drop off at a different branch",
+      "can I return the car at another location",
+      "one way rental fee",
+      "can I pick up at one location and drop off at another",
+      "can I drop the car off at a different location",
+      "can I return to another branch",
+      "can I pick up and return at different locations"
+    ],
+    "answer": "One-way rentals require approval from both VK branches. Choose the return branch before booking and check the quote for a drop fee. For a change after pickup, contact the renting branch before driving to a different return location."
+  },
+  {
+    "topic": "Rates and payments",
+    "question": "How much does it cost to rent a car?",
+    "aliases": [
+      "how much is a rental car",
+      "daily rates",
+      "what are your prices",
+      "how much is a car per day",
+      "price list",
+      "how much does a car cost per day",
+      "pricing",
+      "how much do you charge for a rental",
+      "what is the daily rental rate",
+      "what are your rental rates",
+      "how much is it to rent a car",
+      "car rental rates",
+      "how much do you charge per day",
+      "price",
+      "what are the rates for different car categories",
+      "how much does a car rental cost",
+      "rental cost",
+      "what does it cost to rent a car",
+      "what is the cost of renting a car",
+      "what are the daily rates for each car class",
+      "how much does a rental cost per day",
+      "how much does it cost to rent",
+      "how much to rent a car",
+      "how much does it cost to rent a car for one day",
+      "how much is a car rental",
+      "what is the rental price per day"
+    ],
+    "sources": [
+      {
+        "id": "pricing",
+        "page": 1,
+        "quote": "The Economy daily rate starts at $45 for a four-seat compact. The Standard daily rate starts at $59 for a five-seat sedan. The SUV daily rate starts at $85 for a five-seat crossover. The Premium daily rate starts at $119 for a luxury sedan. June, July, August and December carry a seasonal surcharge of $10 per day for all classes. Rates exclude taxes and optional coverage."
+      }
+    ]
+  },
+  {
+    "topic": "Rates and payments",
+    "question": "How much is the security deposit?",
+    "aliases": [
+      "how much is the deposit",
+      "deposit amount",
+      "what is your deposit policy",
+      "is there a deposit",
+      "do I need to pay a deposit",
+      "how much do you hold on my card",
+      "security deposit",
+      "how much is the hold",
+      "deposit",
+      "is my deposit refundable",
+      "do you require a security deposit",
+      "how much do I need for a deposit",
+      "is a deposit required",
+      "what is your security deposit policy",
+      "how much money do you hold",
+      "how much of a deposit do I need",
+      "do you take a deposit",
+      "how much is a deposit to rent a car"
+    ],
+    "sources": [
+      {
+        "id": "deposit",
+        "page": 1,
+        "quote": "The refundable security deposit is $200 for Economy and Standard rentals. The refundable security deposit is $350 for SUV and Premium rentals. VK places a credit card hold for the deposit plus estimated rental charges at pickup."
+      }
+    ],
+    "popular": true
+  },
+  {
+    "topic": "Rates and payments",
+    "question": "Can I rent with a debit card?",
+    "aliases": [
+      "can I pay with cash",
+      "payment methods",
+      "can I use a debit card",
+      "what forms of payment do you accept",
+      "do I need a credit card",
+      "cash or debit",
+      "do you accept debit cards",
+      "can I pay by debit card",
+      "can I rent without a credit card",
+      "payment options",
+      "what payment types are accepted",
+      "can I pay cash",
+      "can I use my debit card to rent a car",
+      "can I pay with a debit card",
+      "do you accept cash",
+      "do you take debit cards",
+      "can I rent with cash",
+      "can I rent a car using a debit card",
+      "do you accept credit cards",
+      "do you accept cash or debit cards",
+      "what payment methods do you accept",
+      "what are my payment options",
+      "can I use cash for the deposit",
+      "which payment methods are accepted",
+      "do you take cash",
+      "is a credit card required",
+      "can I pay with a credit card"
+    ],
+    "sources": [
+      {
+        "id": "deposit",
+        "page": 1,
+        "quote": "Cash and debit cards are not accepted for the deposit."
+      },
+      {
+        "id": "eligibility",
+        "page": 2,
+        "quote": "At pickup each driver must present a valid physical driver's license and the renter must bring a credit card in their own name."
+      }
+    ]
+  },
+  {
+    "topic": "Rates and payments",
+    "question": "When will I get my deposit back?",
+    "aliases": [
+      "how long does it take to get my deposit back",
+      "deposit refund",
+      "release hold",
+      "how long until my bank restores the deposit hold",
+      "how long is the security deposit held",
+      "when is the security deposit refunded",
+      "when do you release the hold",
+      "how long does a refund take for a deposit",
+      "deposit release",
+      "when do I get my security deposit back",
+      "when will the deposit be released",
+      "how long does it take to refund the deposit",
+      "how long does it take for the deposit to be returned",
+      "how long do you hold a deposit"
+    ],
+    "sources": [
+      {
+        "id": "deposit",
+        "page": 2,
+        "quote": "VK releases the deposit hold after the return inspection. The bank may take 3 to 7 business days to restore the available credit after the deposit is released. Contact the bank with the return receipt if the hold remains after seven business days."
+      }
+    ]
+  },
+  {
+    "topic": "Rates and payments",
+    "question": "Do you offer discounts or coupons?",
+    "aliases": [
+      "discounts",
+      "promo codes",
+      "special offers",
+      "coupons",
+      "promotions",
+      "do you have any discounts",
+      "can I use a coupon"
+    ],
+    "answer": "Ask the branch about available promotional rates before booking. Provide any discount code when requesting your quote and confirm the final price before paying."
+  },
+  {
+    "topic": "Rates and payments",
+    "question": "Are taxes and insurance included in the rate?",
+    "aliases": [
+      "are there additional taxes",
+      "does the price include insurance",
+      "are taxes included",
+      "does my rate include coverage",
+      "what insurance is included"
+    ],
+    "sources": [
+      {
+        "id": "pricing",
+        "page": 1,
+        "quote": "Rates exclude taxes and optional coverage."
+      }
+    ]
+  },
+  {
+    "topic": "Vehicles and extras",
+    "question": "What types of cars can I rent?",
+    "aliases": [
+      "what vehicles do you offer",
+      "what type of cars do you have",
+      "what types of vehicles do you offer",
+      "what kind of cars do you rent",
+      "vehicle categories",
+      "fleet",
+      "vehicle classes",
+      "what cars are available",
+      "available car types",
+      "what kind of vehicles are available",
+      "car options",
+      "what are the car types",
+      "what vehicle options do you offer",
+      "which cars do you have",
+      "what vehicles are available for rent",
+      "what car categories are available",
+      "car models",
+      "show me all cars",
+      "what cars can I choose from",
+      "do you have SUVs",
+      "what cars do you rent",
+      "what cars do you offer",
+      "what cars do you have",
+      "what kind of vehicles do you rent"
+    ],
+    "sources": [
+      {
+        "id": "pricing",
+        "page": 1,
+        "quote": "The Economy daily rate starts at $45 for a four-seat compact. The Standard daily rate starts at $59 for a five-seat sedan. The SUV daily rate starts at $85 for a five-seat crossover. The Premium daily rate starts at $119 for a luxury sedan."
+      },
+      {
+        "id": "pricing",
+        "page": 1,
+        "quote": "A reservation guarantees a vehicle class only."
+      }
+    ]
+  },
+  {
+    "topic": "Vehicles and extras",
+    "question": "Can I reserve a specific make or model?",
+    "aliases": [
+      "can I select a specific car",
+      "can I choose the exact car",
+      "guarantee a particular model",
+      "can I request a particular vehicle",
+      "can I book a specific model",
+      "can I pick my car",
+      "can I choose a specific make and model",
+      "can I choose a specific model",
+      "can I choose a specific car",
+      "can I choose the make and model of my rental car"
+    ],
+    "sources": [
+      {
+        "id": "pricing",
+        "page": 1,
+        "quote": "A reservation guarantees a vehicle class only."
+      }
+    ]
+  },
+  {
+    "topic": "Vehicles and extras",
+    "question": "Are four-wheel drive vehicles available?",
+    "aliases": [
+      "4wd",
+      "awd",
+      "four wheel drive",
+      "all wheel drive",
+      "do you have 4 wheel drive vehicles",
+      "do you have 4x4 cars"
+    ],
+    "answer": "Ask the branch to verify the drivetrain of the assigned vehicle before pickup. Booking an SUV alone does not guarantee four-wheel or all-wheel drive."
+  },
+  {
+    "topic": "Vehicles and extras",
+    "question": "Can I request an electric or hybrid vehicle?",
+    "aliases": [
+      "electric cars",
+      "EV rental",
+      "hybrid cars",
+      "low emission vehicles",
+      "do you offer hybrid and low emission vehicles",
+      "can I rent an EV"
+    ],
+    "answer": "VK does not offer a guaranteed electric or hybrid class. Ask the branch which powertrains are available for your dates before you reserve."
+  },
+  {
+    "topic": "Vehicles and extras",
+    "question": "Can I rent a child seat?",
+    "aliases": [
+      "child seats",
+      "car seat",
+      "baby seat",
+      "booster seat",
+      "do you provide car seats",
+      "infant seats",
+      "child safety seat",
+      "can I add a car seat",
+      "do you provide car seats for children",
+      "do you have child safety seats",
+      "child car seats",
+      "baby car seats",
+      "kids seats"
+    ],
+    "answer": "Request a child seat or booster when you book and confirm availability and the quoted price with the pickup branch. Tell the counter which seat type you need."
+  },
+  {
+    "topic": "Vehicles and extras",
+    "question": "Can I bring a pet?",
+    "aliases": [
+      "dog",
+      "pets",
+      "can I bring my dog",
+      "can I take my cat",
+      "can I take my dog",
+      "pet friendly",
+      "are pets allowed in rental cars",
+      "can I travel with a pet",
+      "are rental cars pet friendly",
+      "pet policy",
+      "do you permit pets in the rental car",
+      "are your cars pet friendly",
+      "pets allowed",
+      "are dogs allowed",
+      "is there a pet policy",
+      "can I bring a dog in my car",
+      "travel with pets"
+    ],
+    "answer": "VK welcomes pets in a suitable carrier. Remove pet hair and other debris before return. Contact the branch if the interior needs special cleaning.",
+    "popular": true
+  },
+  {
+    "topic": "Vehicles and extras",
+    "question": "Can I travel with a service animal?",
+    "aliases": [
+      "service dog",
+      "service animals",
+      "can I bring a service dog",
+      "assistance animals"
+    ],
+    "answer": "Service animals are welcome in VK vehicles. The pet carrier rule does not apply to service animals."
+  },
+  {
+    "topic": "Vehicles and extras",
+    "question": "Can I smoke or vape in the car?",
+    "aliases": [
+      "smoking policy",
+      "is smoking permitted in rental cars",
+      "can I smoke in a rental car",
+      "can I vape",
+      "smoking",
+      "vaping",
+      "can I smoke in the vehicle",
+      "can I smoke in my rental"
+    ],
+    "answer": "Smoking and vaping are prohibited in every VK vehicle. Report any smoke odor at pickup so the branch can record it before you leave."
+  },
+  {
+    "topic": "Driving and mileage",
+    "question": "Is mileage unlimited?",
+    "aliases": [
+      "mileage policy",
+      "how many miles can I drive",
+      "mileage limits",
+      "do you offer unlimited mileage",
+      "do you have unlimited miles",
+      "mileage restrictions",
+      "mileage",
+      "what is the mileage allowance",
+      "how many miles are included",
+      "can I get unlimited mileage",
+      "do you charge for extra miles",
+      "excess mileage fee",
+      "is there a mileage limit",
+      "how many miles are included per day",
+      "unlimited mileage policy",
+      "is there a limit on miles",
+      "how much is extra mileage",
+      "what is your mileage policy",
+      "mileage charges"
+    ],
+    "sources": [
+      {
+        "id": "mileage",
+        "page": 1,
+        "quote": "Economy and Standard rentals include unlimited mileage within the contiguous United States. SUV and Premium rentals include 200 miles per rental day. The excess mileage fee for SUV and Premium rentals is $0.30 per extra mile. Included miles are pooled across the entire agreement."
+      }
+    ]
+  },
+  {
+    "topic": "Driving and mileage",
+    "question": "Can I drive out of state?",
+    "aliases": [
+      "interstate travel",
+      "can I cross state lines",
+      "travel to another state",
+      "can I take the car out of state",
+      "can I drive to another state"
+    ],
+    "answer": "Travel between states within the contiguous US is allowed. Check the mileage allowance on your agreement and arrange any change of return branch in advance."
+  },
+  {
+    "topic": "Driving and mileage",
+    "question": "Can I drive to Canada or Mexico?",
+    "aliases": [
+      "can I drive to Canada",
+      "can I drive a rental car from the US to Canada",
+      "can I drive a rental car from the US to Mexico",
+      "can I take my car to Mexico",
+      "can I drive to Mexico",
+      "cross border rentals",
+      "international travel",
+      "can I cross the border",
+      "can I take the car across the border",
+      "can I drive my rental car across the border into Canada",
+      "can I drive to Canada from the US",
+      "can I take the rental out of the country",
+      "can I cross the Canadian border"
+    ],
+    "answer": "VK rentals from the Chicago branches must stay in the contiguous United States. Crossing into Canada or Mexico is not permitted."
+  },
+  {
+    "topic": "Driving and mileage",
+    "question": "Can I tow a trailer?",
+    "aliases": [
+      "can I tow with my rental car",
+      "towing a trailer",
+      "can I pull a trailer",
+      "tow a boat"
+    ],
+    "answer": "VK vehicles may not be used to tow trailers or other vehicles. Ask the branch about alternate arrangements before your trip."
+  },
+  {
+    "topic": "Driving and mileage",
+    "question": "Who pays for tolls and parking tickets?",
+    "aliases": [
+      "tolls",
+      "how do I pay tolls",
+      "traffic violations",
+      "parking fines",
+      "parking tickets",
+      "who is responsible for tolls",
+      "toll charges",
+      "unpaid tolls"
+    ],
+    "answer": "Renters are responsible for tolls, parking charges and tickets incurred during the rental. Keep payment receipts and contact the return branch if a charge appears twice."
+  },
+  {
+    "topic": "Protection and help",
+    "question": "Do I need to buy insurance?",
+    "aliases": [
+      "what insurance do you offer",
+      "insurance options",
+      "is insurance mandatory",
+      "do I need insurance to rent a car",
+      "is insurance required",
+      "what is the insurance policy",
+      "car rental insurance",
+      "do I have to buy insurance",
+      "insurance coverage",
+      "insurance",
+      "what insurance options do you offer",
+      "what insurance coverage is available",
+      "do I need to purchase insurance",
+      "what kind of insurance do you offer",
+      "do I need my own insurance",
+      "do you provide insurance",
+      "what protection plans do you offer",
+      "can I rent a car without insurance",
+      "what insurance do I need to rent a car"
+    ],
+    "answer": "VK offers optional collision damage waiver and supplemental liability protection. Review your own coverage and the written rental terms before choosing either option."
+  },
+  {
+    "topic": "Protection and help",
+    "question": "How much does insurance cost?",
+    "aliases": [
+      "cost of insurance",
+      "insurance rates",
+      "what do the collision waiver and liability insurance cost",
+      "how much is coverage",
+      "insurance fees",
+      "protection prices",
+      "how much is insurance",
+      "how much does it cost to add insurance"
+    ],
+    "sources": [
+      {
+        "id": "coverage",
+        "page": 1,
+        "quote": "The optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident."
+      },
+      {
+        "id": "coverage",
+        "page": 2,
+        "quote": "Optional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident."
+      }
+    ]
+  },
+  {
+    "topic": "Protection and help",
+    "question": "What does the collision damage waiver cover?",
+    "aliases": [
+      "what is CDW",
+      "damage waiver",
+      "collision coverage",
+      "what does the CDW exclude",
+      "what does CDW cover",
+      "what is not covered by the waiver",
+      "collision damage waiver"
+    ],
+    "sources": [
+      {
+        "id": "coverage",
+        "page": 1,
+        "quote": "The optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. The collision damage waiver excludes tires, glass and unauthorized drivers. A waiver is not liability insurance."
+      }
+    ]
+  },
+  {
+    "topic": "Protection and help",
+    "question": "What does liability insurance cover?",
+    "aliases": [
+      "supplemental liability insurance",
+      "liability coverage",
+      "third party protection"
+    ],
+    "sources": [
+      {
+        "id": "coverage",
+        "page": 2,
+        "quote": "Optional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. Liability insurance does not cover damage to the rental vehicle. Ask the branch for the complete coverage agreement before purchase."
+      }
+    ]
+  },
+  {
+    "topic": "Protection and help",
+    "question": "What if my rental car breaks down?",
+    "aliases": [
+      "how do I contact roadside assistance",
+      "roadside assistance",
+      "breakdown",
+      "my car won't start",
+      "my rental car broke down",
+      "what should I do if my rental car breaks down",
+      "roadside assistance number",
+      "I need roadside help",
+      "is towing included",
+      "my rental broke down",
+      "what happens if my car breaks down",
+      "what should I do in case of a breakdown",
+      "what if the car won't start",
+      "what number do I call for roadside assistance"
+    ],
+    "sources": [
+      {
+        "id": "roadside",
+        "page": 1,
+        "quote": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. Give the dispatcher your location and rental agreement number. Mechanical breakdown towing is included at no charge."
+      },
+      {
+        "id": "roadside",
+        "page": 1,
+        "quote": "Do not arrange third-party repairs without VK authorization."
+      }
+    ]
+  },
+  {
+    "topic": "Protection and help",
+    "question": "What if I lock my keys in the car?",
+    "aliases": [
+      "locked out",
+      "lockout fee",
+      "locked keys in car",
+      "what if I am locked out",
+      "I locked my keys inside"
+    ],
+    "sources": [
+      {
+        "id": "roadside",
+        "page": 1,
+        "quote": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day."
+      },
+      {
+        "id": "roadside",
+        "page": 1,
+        "quote": "A driver-caused lockout costs $65 per visit."
+      }
+    ]
+  },
+  {
+    "topic": "Protection and help",
+    "question": "What if I lose my keys?",
+    "aliases": [
+      "lost keys",
+      "lost car key",
+      "key replacement",
+      "I lost my rental keys",
+      "my keys are missing",
+      "what happens if I lose a key",
+      "lost key",
+      "key lost",
+      "I lost the car keys"
+    ],
+    "answer": "Contact the renting branch with your agreement number to arrange a replacement key. Ask for the replacement quote before authorizing the work."
+  },
+  {
+    "topic": "Protection and help",
+    "question": "How do I report an accident or new damage?",
+    "aliases": [
+      "accident",
+      "I had an accident",
+      "what if I get into an accident",
+      "what if I scratch the car",
+      "minor damage",
+      "damage claims",
+      "my rental car was damaged",
+      "what do I do after an accident",
+      "what should I do if I'm involved in an accident",
+      "what happens if I damage the car",
+      "what should I do if I have an accident",
+      "what happens if I get into a car accident",
+      "what happens if I am involved in a car accident",
+      "what should I do in case of an accident",
+      "what if I get in an accident",
+      "what to do in an accident",
+      "what if I have an accident in my rental car"
+    ],
+    "answer": "Report the incident to the VK branch as soon as you can. Provide the rental agreement number, incident time and any photos or report numbers. The branch will explain the next steps for the damage report."
+  },
+  {
+    "topic": "Protection and help",
+    "question": "What if I see damage at pickup?",
+    "aliases": [
+      "pre existing damage",
+      "scratch at pickup",
+      "dent before pickup",
+      "report existing damage"
+    ],
+    "answer": "Point out existing scratches or dents before leaving the branch. Ask for the vehicle condition report to be updated and keep a copy with your rental agreement."
+  },
+  {
+    "topic": "Protection and help",
+    "question": "What if the rental car is recalled?",
+    "aliases": [
+      "vehicle recall",
+      "my rental was recalled",
+      "recall notice"
+    ],
+    "answer": "Contact the renting branch with the vehicle ID and recall notice. Ask for instructions and a replacement vehicle before continuing the trip."
+  },
+  {
+    "topic": "Returns and billing",
+    "question": "Do I have to refill the gas tank?",
+    "aliases": [
+      "refueling policy",
+      "fuel policy",
+      "gas policy",
+      "how much is the refueling fee",
+      "do I need to refuel before return",
+      "can I return the car without gas",
+      "do I have to fill up the tank",
+      "fuel charges",
+      "do I need to refuel my rental car before returning it",
+      "return with full tank"
+    ],
+    "sources": [
+      {
+        "id": "pricing",
+        "page": 2,
+        "quote": "Return the car with a full fuel tank to avoid a refueling charge of $6 per gallon."
+      }
+    ]
+  },
+  {
+    "topic": "Returns and billing",
+    "question": "What happens if I return the car late?",
+    "aliases": [
+      "late return policy",
+      "is there a grace period",
+      "late fee",
+      "what if I'm late",
+      "late return fee",
+      "what happens if I miss the return time",
+      "late drop off",
+      "late return",
+      "grace period for late returns",
+      "what if I drop my car off late",
+      "what if I don't return my car on time"
+    ],
+    "sources": [
+      {
+        "id": "pricing",
+        "page": 2,
+        "quote": "A late return has a 30-minute grace period followed by a full extra rental day. Contact the pickup branch before the scheduled return to request an extension."
+      }
+    ]
+  },
+  {
+    "topic": "Returns and billing",
+    "question": "Can I return the car early?",
+    "aliases": [
+      "early return fee",
+      "early drop off",
+      "return early",
+      "can I return my rental car early and are there any fees",
+      "return before the due date"
+    ],
+    "answer": "You can return a vehicle early during branch hours. Ask for an updated total before changing your plans. Shortening a rental can change the applicable rate and a prepaid refund is not automatic."
+  },
+  {
+    "topic": "Returns and billing",
+    "question": "Where do I return a car after hours at O’Hare?",
+    "aliases": [
+      "after hours returns at ohare",
+      "after hours return at ORD",
+      "where is the key drop at O'Hare",
+      "return after closing at ohare",
+      "can I drop off after hours at ohare",
+      "after hours key drop at O'Hare",
+      "can I return a car after hours at O'Hare"
+    ],
+    "sources": [
+      {
+        "id": "ohare",
+        "page": 1,
+        "quote": "At O'Hare after-hours returns use the key drop box in garage B on level 2. Park in a marked VK return bay and keep a photo of the odometer. The inspection takes place when the branch reopens."
+      }
+    ],
+    "location": "O'Hare"
+  },
+  {
+    "topic": "Returns and billing",
+    "question": "How do I get a copy of my receipt?",
+    "aliases": [
+      "receipt",
+      "find my receipt",
+      "invoice",
+      "how do I get an invoice",
+      "can I get a rental receipt",
+      "where can I find my invoice",
+      "how can I get my receipt",
+      "can I get a copy of my rental agreement",
+      "print receipt",
+      "request a receipt"
+    ],
+    "answer": "Contact the return branch with your rental agreement number and return date. Ask for an itemized receipt to be sent to the email address on your agreement.",
+    "popular": true
+  },
+  {
+    "topic": "Returns and billing",
+    "question": "How do I dispute a charge?",
+    "aliases": [
+      "billing dispute",
+      "unexpected charge",
+      "incorrect fuel fee",
+      "charged twice",
+      "question about my bill",
+      "dispute toll charges",
+      "why was I charged extra",
+      "review charges"
+    ],
+    "answer": "Request an itemized statement from the return branch. Identify the disputed line, date and amount, and provide any fuel or toll receipts through the branch’s approved support channel."
+  },
+  {
+    "topic": "Returns and billing",
+    "question": "What if I left something in the car?",
+    "aliases": [
+      "lost and found",
+      "lost property",
+      "I forgot my phone in the car",
+      "left my wallet in the car",
+      "I left an item in the rental car",
+      "lost items",
+      "forgotten belongings",
+      "what should I do if I left something in my rental car",
+      "do you have a lost and found department",
+      "I left my phone in the car",
+      "left something behind",
+      "what do I do if I forgot something in the car"
+    ],
+    "answer": "Contact the return branch with your agreement number, return date and a description of the item. Ask the branch to check the vehicle and lost property log before arranging collection."
+  },
+  {
+    "topic": "Getting started",
+    "question": "How do I contact customer support?",
+    "aliases": [
+      "what is your phone number",
+      "customer service",
+      "contact VK",
+      "how do I contact you",
+      "can I speak to an agent",
+      "customer care",
+      "contact information",
+      "how do I reach customer service",
+      "support phone number",
+      "how can I contact VK car rental"
+    ],
+    "answer": "For booking or billing help, use the branch contact on your confirmation or return receipt. Have your agreement number ready. Ask VK cannot access your account or make changes for you."
+  },
+  {
+    "topic": "Getting started",
+    "question": "What are your opening hours?",
+    "aliases": [
+      "what are your hours",
+      "hours of operation",
+      "business hours",
+      "what time do you open",
+      "what time do you close",
+      "are you open on Sunday",
+      "are you open 24 hours",
+      "weekend hours",
+      "branch hours",
+      "hours"
+    ],
+    "answer": "Counter hours vary by branch and date. Check your confirmation for the pickup window or ask the branch to confirm its hours before you travel. After-hours key returns do not guarantee a staffed counter."
+  },
+  {
+    "topic": "Reservations",
+    "question": "How do I find my confirmation number?",
+    "aliases": [
+      "lost confirmation",
+      "find my reservation",
+      "where is my booking",
+      "how can I look up my reservation",
+      "I lost my booking number",
+      "I did not receive a confirmation email"
+    ],
+    "answer": "Look in the confirmation email sent when you booked. Check your spam folder, then contact the pickup branch if you still cannot locate it. Do not post your booking details in this chat."
+  },
+  {
+    "topic": "Reservations",
+    "question": "Can someone else pick up my rental?",
+    "aliases": [
+      "third party pickup",
+      "can I rent for someone else",
+      "can I book a car for someone else",
+      "can my spouse pick up my car",
+      "can someone else collect the car"
+    ],
+    "answer": "The named renter must attend pickup with their license and matching credit card. Contact the branch before pickup if you need to change the renter."
+  },
+  {
+    "topic": "Vehicles and extras",
+    "question": "How do I request an accessible vehicle?",
+    "aliases": [
+      "accessible vehicles",
+      "hand controls",
+      "wheelchair access",
+      "disabled renters",
+      "disability assistance",
+      "adaptive equipment"
+    ],
+    "answer": "Contact the pickup branch before booking to discuss hand controls or other accessibility needs. Ask the branch to confirm the equipment and pickup arrangements before you travel."
+  },
+  {
+    "topic": "Rates and payments",
+    "question": "Can I earn rewards or airline miles?",
+    "aliases": [
+      "loyalty program",
+      "reward points",
+      "earn miles",
+      "frequent flyer miles",
+      "can I earn rewards",
+      "booking with points"
+    ],
+    "answer": "The VK demo has no loyalty account or airline partnership. No points or frequent flyer miles are issued on a VK reservation."
+  },
+  {
+    "topic": "Protection and help",
+    "question": "What if the car has a flat tire?",
+    "aliases": [
+      "flat tire",
+      "puncture",
+      "spare tire",
+      "blown tire",
+      "what do I do if I get a flat tire"
+    ],
+    "answer": "Contact VK roadside assistance and give the dispatcher the vehicle location and agreement number. Ask the dispatcher about assistance before arranging a tire repair."
+  },
+  {
+    "topic": "Returns and billing",
+    "question": "How can I check charges after a rental?",
+    "aliases": [
+      "what is on my final bill",
+      "final charges",
+      "how do I view my charges",
+      "rental bill",
+      "explain my bill"
+    ],
+    "answer": "Request the final statement from the return branch. Compare the rental dates, agreed daily rate, optional products, fuel and other itemized charges against your signed agreement."
+  }
+]

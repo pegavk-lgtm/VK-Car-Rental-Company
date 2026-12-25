@@ -9,7 +9,7 @@ from vk.assistant import ask, choose
 from vk.cloud import Cloud
 from vk.corpus import ingest, windows
 from vk.evaluate import grade
-from vk.ledger import load, summarize
+from vk.ledger import daily_records, export_csv, load, summarize, unique_rentals
 from vk.search import Index
 
 
@@ -17,17 +17,59 @@ def test_ledger():
     df = load()
     bookings = pd.read_csv(DATA / "reservations.csv.gz")
     maintenance = pd.read_csv(DATA / "maintenance.csv.gz")
-    assert len(df) == 96 * 731 and not df.duplicated(["date", "vehicle"]).any()
+    dates = pd.date_range("2026-01-01", "2026-12-23")
+    assert pd.DatetimeIndex(df.date.unique()).equals(dates)
+    assert len(df) == 96 * len(dates) and not df.duplicated(["date", "vehicle"]).any()
+    assert df.record_id.eq(df.vehicle + "-" + df.date.dt.strftime("%Y%m%d")).all()
+    assert maintenance.start.str.startswith("2026-").all()
+    assert bookings.booked.ge("2026-01-01").all()
+    assert bookings.booked.le(bookings.pickup).all()
+    assert bookings.pickup.lt(bookings.returned).all()
+    assert bookings.returned.le("2026-12-24").all()
     assert df.state.eq("Service").sum() == maintenance.days.sum()
-    assert bookings.total.sum() == df.revenue.sum()
+    assert bookings.reservation.is_unique
+    assert df.record_id.is_unique and df.date.is_monotonic_increasing
+    assert df.groupby("date").vehicle.nunique().eq(96).all()
+    assert (df.state.eq("Rented") == df.reservation.notna()).all()
+    rented = df[df.state == "Rented"]
+    assert rented.customer.notna().all()
+    assert not rented.duplicated(["date", "customer"]).any()
+    assert rented.groupby("reservation").revenue.nunique().eq(1).all()
+    assert rented.revenue.nunique() > 100
+    assert df.loc[df.state != "Rented", "miles"].eq(0).all()
+    assert round(bookings.total.sum(), 2) == round(df.revenue.sum(), 2)
     assert summarize(df)["rentals"] == bookings.status.eq("Completed").sum()
     assert df[df.state != "Rented"].revenue.sum() == 0
     assert (
-        df.groupby("reservation").revenue.sum().sort_index()
+        df.groupby("reservation").revenue.sum().round(2).sort_index()
         == bookings[bookings.status == "Completed"]
         .set_index("reservation")
         .total.sort_index()
     ).all()
+
+
+def test_record_exports():
+    from io import StringIO
+
+    df = load()
+    records = unique_rentals(df)
+    assert records.reservation.is_unique
+    assert records.days.sum() == df.state.eq("Rented").sum()
+    assert (
+        (pd.to_datetime(records.returned) - pd.to_datetime(records.pickup))
+        .dt.days.eq(records.days)
+        .all()
+    )
+    frame = df[df.date.between("2026-01-02", "2026-01-03")]
+    daily = daily_records(frame)
+    assert daily.date.str.fullmatch(r"\d{4}-\d{2}-\d{2}").all()
+    assert len(daily) == 192 and daily.vehicle.head(96).is_unique
+    assert daily.loc[daily.state != "Rented", "reservation"].eq("").all()
+    grouped = pd.read_csv(StringIO(export_csv(unique_rentals(frame))))
+    assert grouped.reservation.is_unique and len(grouped) == frame.reservation.nunique()
+    assert grouped.days.max() == 2
+    assert round(grouped.revenue.sum(), 2) == summarize(frame)["revenue"]
+    assert unique_rentals(frame[frame.state == "Available"]).empty
 
 
 def test_ingestion(tmp_path):
@@ -176,8 +218,51 @@ def test_streamlit(monkeypatch):
     assert not app.exception
     app.selectbox[0].select("Midway").run()
     assert not app.exception
+    app.session_state["records"] = True
+    app.run()
+    assert not app.exception
+    table = app.dataframe[0].value
+    assert table.reservation.is_unique and table.branch.eq("Midway").all()
+    app.segmented_control(key="record_type").set_value("Daily fleet").run()
+    assert not app.exception
+    assert app.dataframe[0].value.record_id.is_unique
+    first, last = app.date_input[0].value
+    assert len(app.dataframe[0].value) == 32 * ((last - first).days + 1)
     app.segmented_control[0].set_value("Ask VK").run()
     app.chat_input[0].set_value("What is the SUV deposit?").run()
     assert not app.exception and len(app.chat_message) == 2
     app.segmented_control[0].set_value("Evaluation").run()
     assert not app.exception and app.checkbox
+
+
+def test_configuration_guide(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setenv("VK_MODE", "local")
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "")
+    data = json.loads((ROOT / "evaluation/results.json").read_text(encoding="utf8"))
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=25).run()
+    app.segmented_control(key="nav").set_value("Evaluation").run()
+    picker = app.selectbox(key="evaluation_local")
+    assert picker.value == data["best"]
+    labels = {
+        "Semantic": "Meaning-Based Search",
+        "Hybrid": "Smart Search — Keywords + Meaning",
+        "Reranked": "Relevance-Optimized Search",
+        "Short chunks": "Fine-Grained Document Search",
+        "Alternate embedding": "Alternative Text Matching",
+        "Prompt v1": "Basic Answer Generation",
+    }
+    descriptions = set()
+    assert [opt for opt in picker.options if "★" in opt] == [
+        f"{data['best']} ({labels[data['best']]})  ★"
+    ]
+    for name, label in labels.items():
+        picker = app.selectbox(key="evaluation_local")
+        assert any(option.startswith(f"{name} ({label})") for option in picker.options)
+        picker.select(name).run()
+        assert not app.exception and app.selectbox(key="evaluation_local").value == name
+        texts = [m.value for m in app.markdown]
+        badge = next(t for t in texts if f"Recommended · {data['best']}" in t)
+        descriptions.add(texts[texts.index(badge) + 1])
+    assert len(descriptions) == len(labels)
