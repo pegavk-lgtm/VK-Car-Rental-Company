@@ -25,6 +25,15 @@ def evaluation():
     return app
 
 
+def test_overview_reporting_period():
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=25).run()
+    assert not app.exception
+    assert [day.isoformat() for day in app.date_input[0].value] == [
+        "2026-01-01",
+        "2026-12-23",
+    ]
+
+
 def test_apply_restore_and_session_isolation():
     a = evaluation()
     a.selectbox(key="evaluation_local").select("Prompt v1").run()

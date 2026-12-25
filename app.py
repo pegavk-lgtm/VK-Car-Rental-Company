@@ -4,7 +4,6 @@ import base64
 import hmac
 import json
 import os
-from datetime import date
 from uuid import uuid4
 
 import pandas as pd
@@ -191,11 +190,12 @@ def overview():
         )
     )
     a, b, c = st.columns([1.1, 1, 1])
+    first_day, last_day = df.date.min().date(), df.date.max().date()
     dates = a.date_input(
         "Reporting period",
-        (date(2025, 1, 1), date(2025, 12, 31)),
-        min_value=date(2024, 1, 1),
-        max_value=date(2025, 12, 31),
+        (first_day, last_day),
+        min_value=first_day,
+        max_value=last_day,
         format="MM/DD/YYYY",
     )
     branch = b.selectbox("Branch", ["All branches"] + BRANCHES)
@@ -250,7 +250,7 @@ def overview():
             gridcolor="#E8E6DD", rangemode="tozero", tickprefix="$", tickformat="~s"
         )
         fig.update_xaxes(
-            showgrid=False, tickformat="%b %d" if short else "%b '%y", nticks=8
+            showgrid=False, tickformat="%b %d" if short else "%b %Y", nticks=8
         )
         chart(fig)
     with fleet.container(border=True, key="fleet"):
@@ -318,7 +318,9 @@ def overview():
                 "text/csv",
                 on_click="ignore",
             )
-    st.caption("Synthetic operating data · January 2024 through December 2025")
+    st.caption(
+        f"Synthetic operating data · {first_day:%b %d, %Y} through {last_day:%b %d, %Y}"
+    )
 
 
 def render_reply(reply):

@@ -17,7 +17,15 @@ def test_ledger():
     df = load()
     bookings = pd.read_csv(DATA / "reservations.csv.gz")
     maintenance = pd.read_csv(DATA / "maintenance.csv.gz")
-    assert len(df) == 96 * 731 and not df.duplicated(["date", "vehicle"]).any()
+    dates = pd.date_range("2026-01-01", "2026-12-23")
+    assert pd.DatetimeIndex(df.date.unique()).equals(dates)
+    assert len(df) == 96 * len(dates) and not df.duplicated(["date", "vehicle"]).any()
+    assert df.record_id.eq(df.vehicle + "-" + df.date.dt.strftime("%Y%m%d")).all()
+    assert maintenance.start.str.startswith("2026-").all()
+    assert bookings.booked.ge("2026-01-01").all()
+    assert bookings.booked.le(bookings.pickup).all()
+    assert bookings.pickup.lt(bookings.returned).all()
+    assert bookings.returned.le("2026-12-24").all()
     assert df.state.eq("Service").sum() == maintenance.days.sum()
     assert bookings.reservation.is_unique
     assert df.record_id.is_unique and df.date.is_monotonic_increasing
@@ -52,7 +60,7 @@ def test_record_exports():
         .dt.days.eq(records.days)
         .all()
     )
-    frame = df[df.date.between("2025-01-02", "2025-01-03")]
+    frame = df[df.date.between("2026-01-02", "2026-01-03")]
     daily = daily_records(frame)
     assert daily.date.str.fullmatch(r"\d{4}-\d{2}-\d{2}").all()
     assert len(daily) == 192 and daily.vehicle.head(96).is_unique
@@ -218,7 +226,8 @@ def test_streamlit(monkeypatch):
     app.segmented_control(key="record_type").set_value("Daily fleet").run()
     assert not app.exception
     assert app.dataframe[0].value.record_id.is_unique
-    assert len(app.dataframe[0].value) == 32 * 365
+    first, last = app.date_input[0].value
+    assert len(app.dataframe[0].value) == 32 * ((last - first).days + 1)
     app.segmented_control[0].set_value("Ask VK").run()
     app.chat_input[0].set_value("What is the SUV deposit?").run()
     assert not app.exception and len(app.chat_message) == 2

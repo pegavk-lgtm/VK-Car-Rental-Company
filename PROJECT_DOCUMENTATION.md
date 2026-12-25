@@ -12,13 +12,13 @@ VK helps a branch manager review fleet performance and a customer check rental t
 
 ## Executive summary and business problem
 
-A manager asks, “How often were our O’Hare SUVs rented in 2025?” A customer asks, “How much will I pay for an SUV?” Both questions involve the same vehicle class, but each needs a different source.
+A manager asks, “How often were our O’Hare SUVs rented in 2026?” A customer asks, “How much will I pay for an SUV?” Both questions involve the same vehicle class, but each needs a different source.
 
 - **Operations** needs a daily ledger. A four-day rental counts as one agreement and four rented vehicle days. Counting every row as a rental would inflate demand.
 - **Customer support** needs current policy text. A historical rental charge can differ from a published starting rate. The refundable deposit also has a different purpose from the daily charge.
 - **Quality review** needs to see where an answer went wrong. A search can find the correct pages while the final reply leaves out one of the requested amounts.
 
-The local demonstration makes these differences visible. In 2025, eight O’Hare SUVs recorded **542 rentals and 73.7% utilization**. The policy library quotes a starting rate of **$85 per day** and a **$350 refundable deposit**. The test report shows why checking both the retrieved pages and the final answer matters.
+The local demonstration makes these differences visible. In 2026, eight O’Hare SUVs recorded **495 rentals and 71.4% utilization**. The policy library quotes a starting rate of **$85 per day** and a **$350 refundable deposit**. The test report shows why checking both the retrieved pages and the final answer matters.
 
 ## Project objectives and use cases
 
@@ -34,19 +34,19 @@ The local demonstration makes these differences visible. In 2025, eight O’Hare
 
 ### Overview
 
-![Overview for 2025 showing fleet filters, five summary cards, monthly revenue and expenses, and vehicle status](docs/overview.jpg)
+![Overview for 2026 showing fleet filters, five summary cards, monthly revenue and expenses, and vehicle status](docs/overview.jpg)
 
-The default view covers 2025 across all three branches. Set **Reporting period** to January 1 through December 31, 2025, **Branch** to **O’Hare** and **Vehicle class** to **SUV** to reproduce this example.
+The default view covers all three branches through December 23, 2026. Set **Reporting period** to January 1 through December 23, 2026, **Branch** to **O’Hare** and **Vehicle class** to **SUV** to reproduce this example.
 
 | Card | Filtered result | How to interpret it |
 | --- | ---: | --- |
-| Revenue | $218,706 | Sum of daily rental charges inside the period, rounded for display. |
-| Rentals | 542 | Distinct reservation IDs with rented days in the period, including rentals that began earlier. |
-| Utilization | 73.7% | Rented vehicle days divided by all 2,920 vehicle days, including service days. |
-| Available | 1 of 8 | December 31 snapshot. Six SUVs were rented and one was in service. |
-| Expenses | $98,813 | Daily allocation, mileage, turnover and service costs, rounded for display. |
+| Revenue | $207,632 | Sum of daily rental charges inside the period, rounded for display. |
+| Rentals | 495 | Distinct reservation IDs with rented days in the period, including rentals that began earlier. |
+| Utilization | 71.4% | Rented vehicle days divided by all 2,856 vehicle days, including service days. |
+| Available | 1 of 8 | December 23 snapshot. Seven SUVs were rented and none were in service. |
+| Expenses | $96,945 | Daily allocation, mileage, turnover and service costs, rounded for display. |
 
-The line chart groups revenue and expenses by day for ranges up to 62 days and by month for longer ranges. Hover for totals. The ring chart uses the last selected date. A single vehicle available at year end can coexist with 73.7% utilization over the year.
+The line chart groups revenue and expenses by day for ranges up to 62 days and by month for longer ranges. Hover for totals. The ring chart uses the last selected date. One SUV was available on December 23 even though utilization over the period was 71.4%.
 
 Open **View filtered records** and choose the export that matches your question.
 
@@ -178,14 +178,14 @@ The demo uses **file-backed storage**. Python loads compressed CSV files into me
 
 ### Operating data
 
-The [data directory](data/) covers January 2024 through December 2025. O’Hare, Midway and Downtown each have 32 vehicles. The fleet includes Economy, Standard, SUV and Premium classes.
+The [data directory](data/) covers January 1 through December 23, 2026. The December 24 snapshot includes checkout dates for the last overnight rentals. The date picker takes its limits from the first and last days in the ledger. O’Hare, Midway and Downtown each have 32 vehicles. The fleet includes Economy, Standard, SUV and Premium classes.
 
 | File | Rows | Record structure |
 | --- | ---: | --- |
 | [fleet.csv.gz](data/fleet.csv.gz) | 96 | One vehicle. `vehicle`, `branch`, `category`, `model`, `daily_allocation`. |
-| [reservations.csv.gz](data/reservations.csv.gz) | 13,105 | One agreement or canceled quote. `reservation`, `vehicle`, `customer`, `booked`, `pickup`, `returned`, `rate`, `status`, `total`. |
-| [daily.csv.gz](data/daily.csv.gz) | 70,176 | One vehicle on one date. `record_id`, `date`, `vehicle`, `state`, optional `reservation`, `revenue`, `expenses`, `miles`. |
-| [maintenance.csv.gz](data/maintenance.csv.gz) | 1,417 | One service event. `vehicle`, `start`, `days`, `work`, `cost`. |
+| [reservations.csv.gz](data/reservations.csv.gz) | 6,455 | One agreement or canceled quote. `reservation`, `vehicle`, `customer`, `booked`, `pickup`, `returned`, `rate`, `status`, `total`. |
+| [daily.csv.gz](data/daily.csv.gz) | 34,272 | One vehicle on one date. `record_id`, `date`, `vehicle`, `state`, optional `reservation`, `revenue`, `expenses`, `miles`. |
+| [maintenance.csv.gz](data/maintenance.csv.gz) | 678 | One service event. `vehicle`, `start`, `days`, `work`, `cost`. |
 
 ```mermaid
 erDiagram
@@ -199,8 +199,8 @@ These are logical relationships between files. [vk/ledger.py](vk/ledger.py) join
 
 **Reconciliation checks**
 
-- 96 vehicles × 731 calendar days = **70,176 vehicle days**. Of these, 48,291 were rented, 19,071 available and 2,814 in service.
-- 11,747 completed rentals + 1,358 canceled quotes = **13,105 reservation records**. Canceled quotes have zero rental revenue.
+- 96 vehicles × 357 calendar days = **34,272 vehicle days**. Of these, 23,659 were rented, 9,273 available and 1,340 in service.
+- 5,789 completed rentals + 666 canceled quotes = **6,455 reservation records**. Canceled quotes have zero rental revenue.
 - The generator includes daily allocation, four cents per mile, pickup turnover and service expense at work start. Service costs already appear in daily expenses. Adding the maintenance file totals again would double-count them.
 - Historical quotes vary by class, branch, season, weekend demand, lead time and duration. The synthetic ledger excludes taxes, optional products and cancellation penalties.
 
@@ -296,7 +296,7 @@ Open [the local application](http://127.0.0.1:8501) or the address printed in th
 
 **Quick verification**
 
-1. In Overview, reset to all branches and classes for 2025. Expect **5,919 rentals**, **68.9% utilization** and **13 of 96** vehicles available on December 31.
+1. In Overview, reset to all branches and classes for 2026. Expect **5,789 rentals**, **69.0% utilization** and **23 of 96** vehicles available on December 23.
 2. In Evaluation, choose **Restore Recommended**. The included local run recommends **Alternate embedding**. Check that the saved score is 20/20.
 3. Ask the two-part SUV question, open both citations and confirm the $350 deposit and $85 starting daily rate. If either amount is missing, check the active setting and the retrieved pages.
 
@@ -342,7 +342,7 @@ Run from the repository root with the virtual environment active.
 | --- | --- |
 | `python -m pytest -q` | Run the [test suite](tests/) covering ledger consistency, document handling, FAQ answers, retrieval, access checks and configuration behavior. |
 | `python -m vk.evaluate` | Rebuild the local results and Markdown report from the sample policies. This replaces the saved benchmark files and may change the recommended configuration. |
-| `python -m vk.ledger` | Regenerate the four seeded sample datasets and create `exports/vk-rentals.csv` and `exports/vk-fleet.csv`. This replaces the generated data. |
+| `python -m vk.ledger` | Regenerate the three activity files from the fleet catalog and create `exports/vk-rentals.csv` and `exports/vk-fleet.csv`. This replaces the generated data. |
 | `python -m vk.evaluate --hosted` | Run the optional paid benchmark on sample policies. Writes to `evaluation/hosted/`. It is separate from the local results. |
 
 ### Troubleshooting

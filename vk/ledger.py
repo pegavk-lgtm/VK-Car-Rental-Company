@@ -9,15 +9,8 @@ from vk import DATA, ROOT
 
 RATES = {"Economy": 45, "Standard": 59, "SUV": 85, "Premium": 119}
 BRANCHES = ["O'Hare", "Midway", "Downtown"]
-START, STOP = date(2024, 1, 1), date(2026, 1, 1)
-
-
-MODELS = {
-    "Economy": ("Kia Rio", "Nissan Versa", "Mitsubishi Mirage", "Chevrolet Spark"),
-    "Standard": ("Honda Accord", "Toyota Camry", "Hyundai Sonata", "Kia K5"),
-    "SUV": ("Toyota RAV4", "Honda CR-V", "Mazda CX-5", "Ford Escape"),
-    "Premium": ("Lexus ES", "BMW 330i", "Audi A4", "Volvo S60"),
-}
+# Full reporting days only. A final overnight rental checks out on the snapshot date.
+START, STOP = date(2026, 1, 1), date(2026, 12, 24)
 
 
 def quote_cents(rng, category, branch, pickup, lead, days):
@@ -38,25 +31,14 @@ def quote_cents(rng, category, branch, pickup, lead, days):
 def generate():
     rng = random.Random(424)
     # A second seed lets prices and usage vary without moving existing bookings.
-    details = random.Random(202412)
-    fleet, bookings, service, daily = [], [], [], []
+    details = random.Random(202612)
+    bookings, service, daily = [], [], []
     occupied = set()
-    for i in range(96):
-        car = f"VK{i + 101}"
-        branch = BRANCHES[i % 3]
-        category = (
-            "Economy",
-            "Standard",
-            "SUV",
-            "Economy",
-            "Premium",
-            "SUV",
-            "Standard",
-            "Economy",
-        )[i % 8]
-        model = details.choice(MODELS[category])
-        allocation = 850 + 13 * RATES[category] + details.randint(0, 375)
-        fleet.append([car, branch, category, model, allocation / 100])
+    # The fleet catalog is stable when we refresh the reporting period.
+    fleet = pd.read_csv(DATA / "fleet.csv.gz")
+    for vehicle in fleet.itertuples(index=False):
+        car, branch, category = vehicle.vehicle, vehicle.branch, vehicle.category
+        allocation = round(vehicle.daily_allocation * 100)
         day = START
         while day < STOP:
             summer = day.month in (6, 7, 8, 12)
@@ -83,7 +65,7 @@ def generate():
                 canceled = rng.random() < 0.105
                 bid = f"R{len(bookings) + 10001}"
                 customer = rng.randint(1000, 8999)
-                lead = rng.randint(1, 52)
+                lead = rng.randint(0, min(52, (day - START).days))
                 rate = quote_cents(details, category, branch, day, lead, duration)
                 if not canceled:
                     # Repeat customers can return, but cannot have concurrent rentals.
@@ -131,7 +113,6 @@ def generate():
                 day += timedelta(days=1)
     DATA.mkdir(exist_ok=True)
     for name, rows, columns in [
-        ("fleet", fleet, "vehicle branch category model daily_allocation"),
         (
             "reservations",
             bookings,
