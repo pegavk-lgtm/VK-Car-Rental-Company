@@ -184,6 +184,9 @@ class Reply:
     trace_id: str = ""
     ms: float = 0
     usage: dict = field(default_factory=dict)
+    configuration: str = ""
+    route: str = ""
+    settings: str = ""
 
 
 def choose(query, passages, strict=True):
@@ -332,7 +335,7 @@ def respond(index, q, role, location, mode, prompt, kind):
         q = "minimum rental age"
     if kind is None:
         with step("find-public-faq", "retriever", input={"location": location}) as span:
-            faq = match_faq(q, load_faqs(index.docs), location)
+            faq = match_faq(q, load_faqs(index.faq_docs), location)
             if span:
                 span.update(
                     output={
@@ -343,7 +346,9 @@ def respond(index, q, role, location, mode, prompt, kind):
         if faq:
             evidence = list(faq.evidence)
             docs = list(dict.fromkeys(p for p, _ in evidence))
-            return cited_reply(docs, evidence)
+            reply = cited_reply(docs, evidence)
+            reply.route = "Public FAQ"
+            return reply
     if location == "All" and re.search(r"\b(?:o[' ]?hare|ord)\b", q):
         location = "O'Hare"
     words = set(terms(q)) - GENERIC
@@ -452,5 +457,11 @@ def ask(
         return index.cloud.account(run) if index.cloud else run()
 
     reply = traced(monitor, index, q, role, mode, prompt, execute)
+    if not reply.route:
+        reply.route = (
+            ("Hosted search" if index.cloud else "Local search")
+            if reply.retrieved
+            else "No search results"
+        )
     reply.ms = round((perf_counter() - start) * 1000, 3)
     return reply

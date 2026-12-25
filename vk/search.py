@@ -2,7 +2,7 @@
 
 import math
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from functools import lru_cache
 
 from vk.corpus import visible
@@ -69,7 +69,7 @@ def terms(text, domain=True):
 
 def embedding(text, model):
     # Sparse concept features and character trigrams preserve partial matches.
-    vector = Counter()
+    vector = defaultdict(float)
     for w in terms(text, model == "domain"):
         vector[w] += 1
         for i in range(len(w) - 2):
@@ -79,17 +79,17 @@ def embedding(text, model):
 
 
 def fuse(*rankings):
-    scores = Counter()
+    scores = defaultdict(float)
     for ranking in rankings:
         for i, p in enumerate(ranking[:20], 1):
             scores[p] += 1 / (60 + i)
-    return [p for p, _ in scores.most_common(20)]
+    return sorted(scores, key=scores.__getitem__, reverse=True)[:20]
 
 
 def bm25(q, docs):
     counts = {p: Counter(terms(p.text, False)) for p in docs}
     avg = sum(c.total() for c in counts.values()) / len(docs) or 1
-    scores = Counter()
+    scores = defaultdict(float)
     for t in set(terms(q, False)):
         df = sum(t in c for c in counts.values())
         idf = math.log(1 + (len(docs) - df + 0.5) / (df + 0.5))
@@ -98,7 +98,7 @@ def bm25(q, docs):
                 scores[p] += (
                     idf * c[t] * 2.5 / (c[t] + 1.5 * (0.25 + 0.75 * c.total() / avg))
                 )
-    return [p for p, _ in scores.most_common(20)]
+    return sorted(scores, key=scores.__getitem__, reverse=True)[:20]
 
 
 def sentences(p):
@@ -116,8 +116,10 @@ def relevance(q, p):
 
 
 class Index:
-    def __init__(self, docs, model="domain", cloud=None):
+    def __init__(self, docs, model="domain", cloud=None, *, faq_docs=None):
         self.docs = docs
+        # Short search chunks can split a verified multi-sentence FAQ quote.
+        self.faq_docs = docs if faq_docs is None else faq_docs
         self.cloud = cloud
         self.model = model
         self.vectors = {p: embedding(p.text, model) for p in docs}

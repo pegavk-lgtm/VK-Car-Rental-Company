@@ -4,16 +4,19 @@ import os
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass
 class Monitor:
-    client: object
+    client: Any
     session: str
     content: bool = False
+    configuration: str = ""
+    feature: str = "rental-assistant"
 
     @classmethod
-    def configured(cls, session):
+    def configured(cls, session, configuration="", feature="rental-assistant"):
         if os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY"):
             from langfuse import get_client
 
@@ -21,10 +24,12 @@ class Monitor:
                 get_client(),
                 session,
                 os.getenv("VK_TRACE_CONTENT", "false").lower() == "true",
+                configuration,
+                feature,
             )
 
 
-current = ContextVar("monitor", default=None)
+current: ContextVar[Monitor | None] = ContextVar("monitor", default=None)
 
 
 @contextmanager
@@ -54,7 +59,8 @@ def traced(monitor, index, q, role, mode, prompt, run):
         "retrieval": mode,
         "prompt": prompt,
         "embedding": index.model,
-        "feature": "rental-assistant",
+        "feature": monitor.feature,
+        "configuration": monitor.configuration or mode,
     }
     allow = monitor.content and role == "customer"
     try:

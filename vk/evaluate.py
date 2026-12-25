@@ -125,7 +125,7 @@ def report(runs, folder, hosted):
         "",
         "Correctness requires the expected action, reference phrases and exact set of pages. Faithfulness measures literal source support of emitted quotes. Citation accuracy measures the fraction of cited pages in the reference set per answered question. Neither proves the quote addresses the question. Refusal uses the three explicit refusal cases. Clarifications count toward correctness. Timings include query processing and exclude index setup. One pass per configuration may include warm caches.",
         "",
-        "Every configuration checks the same public FAQs before policy search. The end-to-end scores include FAQ matches. Only answers supported by the current policy chunks qualify for policy-backed FAQ matches.",
+        "Every configuration checks the same public FAQs before policy search. The end-to-end scores include FAQ matches. Policy-backed FAQs use the full policy passages so short search chunks do not split verified quotes.",
         "",
         "Each run stores the chunk size and overlap in approximate tokens. Local embedding variants use sparse domain concepts or character features. Local v1 selects one sentence and v2 checks multiple clauses. Hosted v1 and v2 additionally use different instructions. Short chunks deliberately force splits in these small policies.",
         "",
@@ -189,6 +189,7 @@ def evaluate(hosted=False):
     folder = DIR / "hosted" if hosted else DIR
     folder.mkdir(exist_ok=True)
     runs = {}
+    faq_docs = ingest(DIR.parent / "data/policies")
     for name, (mode, size, overlap, model, prompt) in CONFIGS.items():
         docs = ingest(DIR.parent / "data/policies", size, overlap)
         cloud = None
@@ -199,8 +200,10 @@ def evaluate(hosted=False):
             model = "voyage-4" if model == "domain" else "voyage-4-lite"
             cloud = Cloud(docs, model)
             setup = cloud.sync(docs)
-        idx = Index(docs, model, cloud)
-        monitor = Monitor.configured(str(uuid4())) if hosted else None
+        idx = Index(docs, model, cloud, faq_docs=faq_docs)
+        monitor = (
+            Monitor.configured(str(uuid4()), name, "benchmark") if hosted else None
+        )
         rows = [
             grade(
                 c,

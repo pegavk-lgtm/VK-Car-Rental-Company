@@ -4,18 +4,18 @@ Local CPU run. No external API calls or API charges. Each configuration used the
 
 | Configuration | Hit@4 | P@4 | Recall@4 | MRR | Correct | Faithful | Citations | Refusal | Mean ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Semantic | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 1.543 |
-| Hybrid | 100.00% | 31.67% | 100.00% | 96.67% | 100.00% | 100.00% | 100.00% | 100.00% | 0.682 |
-| Reranked | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0.840 |
-| Short chunks | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 1.554 |
-| Alternate embedding | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0.746 |
-| Prompt v1 | 100.00% | 31.67% | 100.00% | 100.00% | 75.00% | 100.00% | 88.24% | 33.33% | 0.804 |
+| Semantic | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 1.390 |
+| Hybrid | 100.00% | 31.67% | 100.00% | 96.67% | 100.00% | 100.00% | 100.00% | 100.00% | 0.740 |
+| Reranked | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0.727 |
+| Short chunks | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0.851 |
+| Alternate embedding | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0.713 |
+| Prompt v1 | 100.00% | 31.67% | 100.00% | 100.00% | 75.00% | 100.00% | 88.24% | 33.33% | 0.758 |
 
 Hit, precision, recall and reciprocal rank use 15 answerable cases and distinct document pages. Precision divides matched pages by four slots. Most questions have one relevant page, so a full list with that single page scores 25%. Hit rate alone cannot establish 90% retrieval relevance.
 
 Correctness requires the expected action, reference phrases and exact set of pages. Faithfulness measures literal source support of emitted quotes. Citation accuracy measures the fraction of cited pages in the reference set per answered question. Neither proves the quote addresses the question. Refusal uses the three explicit refusal cases. Clarifications count toward correctness. Timings include query processing and exclude index setup. One pass per configuration may include warm caches.
 
-Every configuration checks the same public FAQs before policy search. The end-to-end scores include FAQ matches. Only answers supported by the current policy chunks qualify for policy-backed FAQ matches.
+Every configuration checks the same public FAQs before policy search. The end-to-end scores include FAQ matches. Policy-backed FAQs use the full policy passages so short search chunks do not split verified quotes.
 
 Each run stores the chunk size and overlap in approximate tokens. Local embedding variants use sparse domain concepts or character features. Local v1 selects one sentence and v2 checks multiple clauses. Hosted v1 and v2 additionally use different instructions. Short chunks deliberately force splits in these small policies.
 

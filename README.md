@@ -20,6 +20,16 @@ On Windows, double-click `start.cmd` for a configured installation or use it wit
 
 Choose **Overview** to filter by date, location and class. Under **Ask VK**, try “What is the SUV daily rate and deposit?” Then ask “What about Economy?” Open the numbered evidence panels to check the source text. **Evaluation** reads the most recent saved benchmark. No paid request is needed to view the results.
 
+### Evaluate and compare configurations
+
+**Evaluation** opens the saved report. Selecting a configuration previews its scores. **Apply to Ask VK** switches this browser session to Manual for subsequent questions. Switching to Manual alone holds the current configuration. **Restore Recommended** returns to Automatic and resets the selector. Starting a new chat keeps this choice. Each answer retains the configuration that produced it.
+
+- **Performance** shows percentages for correctness, Mean Reciprocal Rank (MRR), Precision @4 and Recall @4. Hover over a bar or a table header, or use **Explore a metric** for definitions and a score interpretation. **Selected only** enlarges one configuration.
+- **Compare answers** runs two configurations for one question, location and access level without applying either or adding a chat message. Try the default SUV question against Prompt v1. The shared FAQ lookup may give identical answers. Timing covers answer processing, excluding index setup and rendering.
+- **Retrieval breakdown** shows the selected saved case, its expected pages, retrieved order, citations and missing references. Individual staff cases require staff access. Precision uses four slots for each of 15 evidence questions. Only 19 pages can count across those 60 slots, so this benchmark's maximum average Precision @4 is 31.67%.
+
+The local runtime uses the saved local recommendation. In hosted mode the hosted recommendation takes priority. Without a saved hosted run, Automatic uses Reranked on the standard Voyage 4 index. Switching the report between local and hosted scores never changes the runtime provider. Hosted Short chunks and Alternate embedding require their corresponding indexed namespaces. Each live hosted comparison can incur charges for both runs. Langfuse traces include configuration and feature metadata when tracing is enabled.
+
 ### Ask VK FAQs
 
 Type up to 500 characters in the question box. **Rates**, **Pickup** and **Mileage** fill in editable examples. Send with the arrow or Enter. Shift+Enter inserts a line break.

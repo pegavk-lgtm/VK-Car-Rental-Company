@@ -13,8 +13,18 @@ import streamlit as st
 from dotenv import load_dotenv
 
 from vk import ROOT
-from vk.assistant import ask, contextualize
+from vk.assistant import contextualize
 from vk.corpus import ingest
+from vk.evaluation_ui import (
+    active_indicator,
+    breakdown,
+    compare_answers,
+    configuration_picker,
+    controls,
+    details,
+    performance,
+)
+from vk.experiments import answer, strategy
 from vk.faq import browse, load_faqs, match_faq, suggestions
 from vk.ledger import (
     BRANCHES,
@@ -24,8 +34,6 @@ from vk.ledger import (
     summarize,
     unique_rentals,
 )
-from vk.search import Index
-from vk.tracing import Monitor
 
 load_dotenv(ROOT / ".env")
 st.set_page_config(page_title="VK Car Rental Company", page_icon="🚙", layout="wide")
@@ -44,17 +52,10 @@ def ledger(revision):
     return load()
 
 
-@st.cache_resource
-def build_index(hosted, model, chunks):
-    if hosted:
-        from vk.cloud import Cloud
-
-        return Index(chunks, "voyage-4", Cloud(chunks))
-    return Index(chunks, model)
-
-
 def reset():
     ss.history = []
+    ss.pop("comparison_result", None)
+    ss.pop("comparison_question", None)
     ss.ask_vk_input = ""
     ss.pop("failed_question", None)
     ss.pop("focus_question", None)
@@ -121,7 +122,16 @@ with right:
         authenticate()
 role = "staff" if ss.staff else "customer"
 results = json.loads((ROOT / "evaluation/results.json").read_text(encoding="utf8"))
-config = results["runs"][results["best"]]["config"]
+hosted_path = ROOT / "evaluation/hosted/results.json"
+hosted_results = (
+    json.loads(hosted_path.read_text(encoding="utf8")) if hosted_path.exists() else None
+)
+live_dataset = hosted_results if hosted and hosted_results else results
+# Until a hosted benchmark exists, retain the default Voyage 4 index.
+recommended = "Reranked" if hosted and not hosted_results else live_dataset["best"]
+if ss.get("manual_config") not in live_dataset["runs"]:
+    ss.manual_config = None
+active = ss.manual_config or recommended
 
 
 def hero(title, tag, subtitle):
@@ -139,20 +149,12 @@ ICONS = [
 ]
 
 
-QUALITY_ICONS = [
-    "M9 12l2 2 5-5M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
-    "M9 9l6 6m0-6-6 6M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
-    "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 12h.1",
-    "M10 2h4m-2 0v3m7 1 2-2M12 9v5l3 1M21 14a9 9 0 1 1-18 0 9 9 0 0 1 18 0",
-]
-
-
-def tiles(values, icons=ICONS):
+def tiles(values):
     for i, (col, (label, value, detail)) in enumerate(
         zip(st.columns(len(values)), values, strict=True)
     ):
         icon = svg_image(
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{CRANBERRY}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="{icons[i]}"/></svg>'
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{CRANBERRY}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="{ICONS[i]}"/></svg>'
         )
         col.html(
             f'<div class="tile">{icon}<label>{label}</label><strong>{value}</strong><small>{detail}</small></div>'
@@ -329,11 +331,7 @@ def render_reply(reply):
                 st.markdown(f"**{p.section}**")
                 st.text(p.body)
                 st.caption(f"{p.file} · Version {p.version} · {p.location}")
-        if ss.staff:
-            count = len(reply.retrieved)
-            st.caption(
-                f"{reply.status.title()} · {reply.ms:,.1f} ms · {count} {'passage' if count == 1 else 'passages'} reviewed"
-            )
+        details(reply)
 
 
 TOPIC_ICONS = {
@@ -616,7 +614,9 @@ def assistant():
     if not ss.history:
         left, right = st.columns([1.24, 1], vertical_alignment="center", gap="medium")
         with left:
-            st.badge("Ask VK", icon=":material/auto_awesome:", color="green")
+            with st.container(horizontal=True, vertical_alignment="center"):
+                st.badge("Ask VK", icon=":material/auto_awesome:", color="green")
+                active_indicator(active, ss.manual_config, hosted)
             st.title("How can we :red[help?]", anchor=False)
             typed = question_box()
             with st.container(horizontal=True, vertical_alignment="center"):
@@ -629,6 +629,7 @@ def assistant():
             st.subheader(
                 "Ask VK", icon=":material/auto_awesome:", anchor=False, width="stretch"
             )
+            active_indicator(active, ss.manual_config, hosted)
             branch = choose_branch()
         with st.expander(
             "Browse FAQs", icon=":material/menu_book:", key=f"browse_{len(ss.history)}"
@@ -654,17 +655,14 @@ def assistant():
     if q:
         with st.spinner("Checking policy documents…"):
             try:
-                # Public FAQ lookups work even when hosted credentials are unavailable.
                 query = q if choice else contextualize(q, ss.history)
-                use_cloud = hosted and match_faq(query, items, branch) is None
-                index = build_index(use_cloud, config[3], docs)
-                reply = ask(
-                    index,
+                reply = answer(
+                    strategy(live_dataset, active, hosted),
                     query,
                     role,
                     branch,
-                    mode="rerank" if use_cloud else config[0],
-                    monitor=Monitor.configured(ss.session),
+                    ss.session,
+                    docs,
                 )
             except Exception:
                 ss.failed_question = q
@@ -674,130 +672,32 @@ def assistant():
         st.rerun()
 
 
-CONFIGURATION_GUIDE = {
-    "Semantic": (
-        "Meaning-Based Search",
-        "Looks for passages with a similar meaning, so a question about a deposit can find a policy about a security hold.",
-    ),
-    "Hybrid": (
-        "Smart Search — Keywords + Meaning",
-        "Matches exact words like SUV and also looks for related terms like deposit and hold.",
-    ),
-    "Reranked": (
-        "Relevance-Optimized Search",
-        "Starts with hybrid search, then checks the matches again to put the most relevant passages first.",
-    ),
-    "Short chunks": (
-        "Fine-Grained Document Search",
-        "Searches smaller sections of each policy to isolate details such as a fee or a mileage limit.",
-    ),
-    "Alternate embedding": (
-        "Alternative Text Matching",
-        "Compares words and short letter patterns, so similar spellings can match even when the words are missing from VK’s synonym list.",
-    ),
-    "Prompt v1": (
-        "Basic Answer Generation",
-        "Uses an earlier approach that picks one sentence and can miss part of a question about both rates and deposits.",
-    ),
-}
-
-
-def configuration_picker(runs, best, hosted_run):
-    def option(name):
-        label = name
-        if name in CONFIGURATION_GUIDE:
-            label = f"{name} ({CONFIGURATION_GUIDE[name][0]})"
-        return f"{label}  ★" if name == best else label
-
-    with st.container(horizontal=True, vertical_alignment="center", gap="small"):
-        st.markdown("**Configuration**", width="content")
-        st.badge(f"Recommended · {best}", icon=":material/star:", color="green")
-    names = list(runs)
-    selected = st.selectbox(
-        "Configuration",
-        names,
-        index=names.index(best),
-        format_func=option,
-        label_visibility="collapsed",
-        key="evaluation_hosted" if hosted_run else "evaluation_local",
-    )
-    _, description = CONFIGURATION_GUIDE.get(
-        selected, (selected, "View the saved results for this configuration.")
-    )
-    if hosted_run and selected == "Alternate embedding":
-        description = "Uses Voyage 4 Lite to compare the meaning of questions and policy passages, with the same reranking step."
-    elif hosted_run and selected == "Prompt v1":
-        description = "Uses simpler instructions to select sentences, which can miss details in a question with several parts."
-    st.markdown(description)
-    return selected
-
-
 def evaluation():
     st.subheader("Assistant evaluation", icon=":material/ac_unit:", anchor=False)
     st.caption(
-        "Compare saved results for 20 sample questions, including 15 stress tests. Your selection only changes this report."
+        "Preview a configuration, then apply it to Ask VK for this session. Automatic follows the recommendation.",
+        help="The saved benchmark uses 20 sample questions including 15 stress tests. The recommendation ranks correctness, recall, mean reciprocal rank, precision and then speed.",
     )
-    dataset = results
-    hosted_path = ROOT / "evaluation/hosted/results.json"
-    hosted_run = hosted_path.exists() and st.toggle("Show hosted run")
-    if hosted_run:
-        dataset = json.loads(hosted_path.read_text(encoding="utf8"))
+    hosted_run = bool(hosted_results) and st.toggle("Show hosted run", value=hosted)
+    dataset = hosted_results if hosted_run else results
     runs = dataset["runs"]
     selection = configuration_picker(runs, dataset["best"], hosted_run)
-    run = runs[selection]
-    m = run["metrics"]
-    rows = pd.DataFrame(run["rows"])
-    tiles(
-        [
-            ("Correct", f"{rows.correctness.sum()} / 20", "Expected outcome"),
-            ("Failed", str(20 - rows.correctness.sum()), "Review cases below"),
-            ("Recall @4", f"{m['recall']:.1%}", "Reference pages"),
-            ("Mean latency", f"{m['ms']:.2f} ms", "Per question"),
-        ],
-        icons=QUALITY_ICONS,
+    if hosted and not hosted_results:
+        st.caption(
+            "No hosted benchmark is saved. The star marks the local recommendation. Automatic uses the standard hosted Reranked index."
+        )
+    controls(selection, active, recommended, hosted_run, hosted)
+    scores, compare, review = st.tabs(
+        ["Performance", "Compare answers", "Retrieval breakdown"], key="evaluation_tabs"
     )
-    with st.container(border=True, key="comparison"):
-        title("Configuration comparison", "Retrieval and answer quality")
-        fig = go.Figure()
-        for key, color, label in [
-            ("correctness", EVERGREEN, "Correctness"),
-            ("mrr", CRANBERRY, "MRR"),
-            ("precision", GOLD, "Precision @4"),
-        ]:
-            fig.add_bar(
-                name=label,
-                x=list(runs),
-                y=[v["metrics"][key] for v in runs.values()],
-                marker_color=color,
-                marker_pattern_shape="/" if key == "mrr" else "",
-            )
-        fig.update_yaxes(tickformat=".0%", range=[0, 1.06], gridcolor="#E8E6DD")
-        chart(fig, 315)
-    st.dataframe(
-        pd.DataFrame({k: v["metrics"] for k, v in runs.items()}).T.round(4),
-        width="stretch",
-    )
-    st.caption(
-        "Faithfulness measures exact quote support. Precision divides relevant pages by four results. Most questions require only one page."
-    )
-    title("Question review")
-    if st.checkbox("Failed cases only"):
-        rows = rows[rows.correctness == 0]
-    if rows.empty:
-        st.success("All 20 outcomes matched for this configuration.")
-    for row in rows.to_dict(orient="records"):
-        if row["role"] == "staff" and not ss.staff:
-            continue
-        with st.expander(("✓ " if row["correctness"] else "× ") + row["question"]):
-            st.text(row["answer"])
-            st.write(row["diagnosis"])
-            st.caption(
-                f"{row['ms']} ms · Expected {row['status']} · Sources {', '.join(row['sources']) or 'none'}"
-            )
-            if row["usage"]:
-                st.json(row["usage"])
-    if not ss.staff:
-        st.caption("Sign in for individual staff cases.")
+    with scores:
+        performance(
+            runs[selection], runs, selection, [EVERGREEN, CRANBERRY, GOLD, "#427B85"]
+        )
+    with compare:
+        compare_answers(active, live_dataset, hosted, role)
+    with review:
+        breakdown(runs[selection], ss.staff)
 
 
 {"Overview": overview, "Evaluation": evaluation, "Ask VK": assistant}[view]()
