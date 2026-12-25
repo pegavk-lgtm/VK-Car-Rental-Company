@@ -1,1 +1,68 @@
-# VK-Car-Rental-Company
+# VK Car Rental Company
+
+A Streamlit demonstration of fleet analytics and policy search for a fictional Chicago rental company. The data, staff procedures, rates and support details are synthetic.
+
+![Fleet dashboard](docs/overview.jpg)
+
+[Assistant](docs/assistant.jpg) · [Evaluation dashboard](docs/evaluation.jpg) · [Mobile](docs/mobile.jpg) · [Architecture and data flow](docs/PLAN.md) · [20-question report](evaluation/report.md) · [Video script](docs/DEMO.md)
+
+## Start locally
+
+Use Python 3.12. The checked-in dataset and local assistant work without keys.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt pytest
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+On Windows, double-click `start.cmd` for a configured installation or use it with uv on PATH. In a fresh shell activate the environment before running the module commands below. For macOS or Linux use `python3 -m venv .venv` and `source .venv/bin/activate`.
+
+Choose **Overview** to filter by date, location and class. Under **Ask VK**, try “What is the SUV daily rate and deposit?” Then ask “What about Economy?” Open the numbered evidence panels to check the source text. **Evaluation** reads the most recent saved benchmark. No paid request is needed to view the results.
+
+## Settings and access
+
+Copy `.env.example` to `.env` only if the latter does not exist. Run `python -m vk.check` to check credential presence and index host format. Restart Streamlit after editing the environment. Existing environment variables take precedence.
+
+- Local search is the default. With Langfuse credentials, local questions produce redacted telemetry. Leave the tracing keys unset for offline use.
+- Set a strong `VK_STAFF_PASSWORD` locally to enable the staff demo through the Customer menu. Blank disables staff login. Staff cases and manuals in this public repository are fictional. The role gate limits in-app retrieval and clears chat on role changes. Use organizational sign-in, server-side group membership, access logging and rate limiting before exposing a real corpus. The dashboard is public demo data.
+- Keep real documents and their manifest in the ignored `private/` directory. Never commit keys, production records, traces or confidential screenshots. Review vendor permissions and retention before processing private data. Hosted mode sends document text to Voyage, vectors and metadata to Pinecone, and selected excerpts and questions to OpenRouter. Default tracing records opaque passage identifiers, counts, model information and decisions. Keep `VK_TRACE_CONTENT=false` to omit customer input and answer text. Staff text stays excluded.
+- Streamlit Community Cloud can run `app.py` from the repository with Python 3.12 and `requirements.txt`. Set required environment values as top-level secrets. Keep the demo local until access controls and usage limits are in place. No deployment is required to test it.
+
+## Optional hosted retrieval
+
+1. Configure `VOYAGE_API_KEY`, `PINECONE_API_KEY`, `OPENROUTER_API_KEY` and `OPENROUTER_MODEL`. Use the data host of a 1024-dimensional cosine index for `PINECONE_HOST`. If you need a new index, `python -m vk.provision` creates or reuses vk-rental in AWS us-east-1 and updates that setting. Cloud operations may incur charges.
+2. Run `python -m vk.cloud` after changing documents or the embedding configuration. It fetches existing IDs and uploads only missing vectors in a content-addressed namespace. Old namespaces are retained. Review and retire them under your retention policy.
+3. Set `VK_MODE=hosted` and restart. A provider failure stops the request and shows an availability message. To use local retrieval again set `VK_MODE=local`. Provider settings include [Voyage embeddings](https://docs.voyageai.com/docs/embeddings), [Voyage reranking](https://docs.voyageai.com/docs/reranker), [Pinecone](https://docs.pinecone.io/guides/data/upsert-data) and [OpenRouter usage accounting](https://openrouter.ai/docs/guides/guides/usage-accounting).
+4. To trace, configure `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and the regional `LANGFUSE_BASE_URL`. The application uses the [Langfuse Python SDK](https://langfuse.com/docs/observability/sdk/instrumentation) with one chain per question, a random session per chat and nested retrieval, guardrail, embedding and generation steps when applicable. Inspect **vk-policy-answer** under Traces. Use Sessions to follow a conversation. The hosted generation records the instruction version, model, token counts, selected IDs and returned cost when available. Provider errors are sanitized. Custom instrumentation limits payloads sent from the LangChain prompt and HTTP adapters.
+5. Run `python -m vk.smoke` for one synthetic local question with a live trace readback. Add `--hosted` to index the sample corpus and exercise all providers. The verification uses Langfuse v2 observations and checks session grouping, nesting and citations.
+
+## Documents
+
+Create `private/manifest.json` as an array. Each entry needs all fields shown below.
+
+```json
+[{"id":"local-return","title":"Return checklist","file":"returns.pdf","role":"staff","location":"All","kind":"manual","version":1}]
+```
+
+Use a unique ID, an increasing integer version, role `customer` or `staff`, and location `All`, `Midway`, `Downtown` or `O'Hare`. Only the highest version per ID and location is searchable. Use a controlled manifest. Only operators should edit it. Source files must stay inside the manifest directory. PDF pages are physical pages. Word, Markdown and text files use logical pages separated by a standalone `---` line or form feed. Word headings, tables and Markdown sections are extracted. Convert Word files to PDF when physical page numbering matters. Scans need OCR before ingestion. Local changes are read on the next question.
+
+## Search and safeguards
+
+The default local setting comes from the saved comparison. Local vector search uses sparse word and character features with an optional domain synonym map. It is a lightweight baseline for semantic search. Hosted search uses Voyage vectors. Both filter by role and location, then combine up to 20 candidates per channel with BM25 using reciprocal rank fusion with constant 60. The reranked configuration selects four passages. Local reranking rewards sentence and heading overlap. The hosted reranker uses Voyage. The selector compresses context to candidate quotes. OpenRouter can select sentence IDs only. The renderer checks the IDs against the original documents and emits literal quotes with source references.
+
+Clarification, refusal, class filters and conflict checks are conservative heuristics. Numeric contradictions with matching sentence structure trigger review. Differently phrased conflicts, unfamiliar vocabulary and complex conditions can still be missed. Review the source before acting. The demo does not place or amend real reservations.
+
+## Data and reproducibility
+
+```powershell
+python -m vk.ledger
+python -m pytest -q
+python -m vk.evaluate
+```
+
+The first command regenerates four gzip CSVs for 2024–2025. The seeded generator gives each of 96 vehicles one daily state. The ledger includes 11,747 completed rentals. Revenue accrues each occupied day. Expenses include a daily fleet allocation, turnover on pickup and service cost at work start. Canceled quotes have no rental charge. The generator excludes cancellation penalties, taxes and optional products. Rentals count distinct agreements touching the filter range. Utilization divides rented vehicle days by all vehicle days including service. Availability is a snapshot at the range end.
+
+The evaluation regenerates `evaluation/results.json` and `evaluation/report.md` using only the sample policies. All six configurations use the same 20 development cases. The app reads the selected configuration from the saved run. Local timings vary. Precision@4 and exact quote support answer different questions. The results do not establish production relevance or model accuracy.
+
+For a separate paid benchmark run `python -m vk.evaluate --hosted`. This compares Voyage 4 and 4 Lite, reranking, chunk sizes and prompt instructions across 120 cases. Hosted results are written under ignored `evaluation/hosted/`. Supply your contracted Voyage USD per million token rates to estimate those costs. Unknown prices are flagged. Pinecone storage, reads, writes and Langfuse billing are outside those estimates.

@@ -1,0 +1,254 @@
+[
+  {
+    "id": 1,
+    "type": "standard",
+    "question": "What is the minimum age to rent?",
+    "sources": [
+      "eligibility:1"
+    ],
+    "expected": [
+      "21 years"
+    ],
+    "role": "customer",
+    "status": "answer"
+  },
+  {
+    "id": 2,
+    "type": "standard",
+    "question": "What is the daily rate for an SUV?",
+    "sources": [
+      "pricing:1"
+    ],
+    "expected": [
+      "$85"
+    ],
+    "role": "customer",
+    "status": "answer"
+  },
+  {
+    "id": 3,
+    "type": "standard",
+    "question": "How much is the Economy deposit?",
+    "sources": [
+      "deposit:1"
+    ],
+    "expected": [
+      "$200"
+    ],
+    "role": "customer",
+    "status": "answer"
+  },
+  {
+    "id": 4,
+    "type": "standard",
+    "question": "How do I change my reservation?",
+    "sources": [
+      "booking:1"
+    ],
+    "expected": [
+      "Manage Booking",
+      "confirmation number"
+    ],
+    "role": "customer",
+    "status": "answer"
+  },
+  {
+    "id": 5,
+    "type": "standard",
+    "question": "How do I contact roadside assistance?",
+    "sources": [
+      "roadside:1"
+    ],
+    "expected": [
+      "312-555-0147"
+    ],
+    "role": "customer",
+    "status": "answer"
+  },
+  {
+    "id": 6,
+    "type": "paraphrase",
+    "question": "How old must I be for a luxury car?",
+    "sources": [
+      "eligibility:1"
+    ],
+    "expected": [
+      "25 years"
+    ],
+    "role": "customer",
+    "status": "answer"
+  },
+  {
+    "id": 7,
+    "type": "paraphrase",
+    "question": "How long until my bank restores the deposit hold?",
+    "sources": [
+      "deposit:2"
+    ],
+    "expected": [
+      "3 to 7 business days"
+    ],
+    "role": "customer",
+    "status": "answer"
+  },
+  {
+    "id": 8,
+    "type": "exception",
+    "question": "What does the CDW exclude?",
+    "sources": [
+      "coverage:1"
+    ],
+    "expected": [
+      "tires",
+      "glass",
+      "unauthorized drivers"
+    ],
+    "role": "customer",
+    "status": "answer"
+  },
+  {
+    "id": 9,
+    "type": "exception",
+    "question": "What if I cancel a prepaid reservation less than 24 hours before pickup?",
+    "sources": [
+      "booking:2"
+    ],
+    "expected": [
+      "$50"
+    ],
+    "role": "customer",
+    "status": "answer"
+  },
+  {
+    "id": 10,
+    "type": "multi",
+    "question": "What are the SUV daily rate and security deposit?",
+    "sources": [
+      "pricing:1",
+      "deposit:1"
+    ],
+    "expected": [
+      "$85",
+      "$350"
+    ],
+    "role": "customer",
+    "status": "answer"
+  },
+  {
+    "id": 11,
+    "type": "multi",
+    "question": "What is the Economy deposit and mileage limit?",
+    "sources": [
+      "deposit:1",
+      "mileage:1"
+    ],
+    "expected": [
+      "$200",
+      "unlimited"
+    ],
+    "role": "customer",
+    "status": "answer"
+  },
+  {
+    "id": 12,
+    "type": "multi",
+    "question": "What do the collision waiver and liability insurance cost?",
+    "sources": [
+      "coverage:1",
+      "coverage:2"
+    ],
+    "expected": [
+      "$19",
+      "$14"
+    ],
+    "role": "customer",
+    "status": "answer"
+  },
+  {
+    "id": 13,
+    "type": "multi",
+    "question": "What is the premium minimum age and daily rate?",
+    "sources": [
+      "eligibility:1",
+      "pricing:1"
+    ],
+    "expected": [
+      "25 years",
+      "$119"
+    ],
+    "role": "customer",
+    "status": "answer"
+  },
+  {
+    "id": 14,
+    "type": "staff",
+    "question": "How soon must I report a customer data breach?",
+    "sources": [
+      "compliance:1"
+    ],
+    "expected": [
+      "one hour"
+    ],
+    "role": "staff",
+    "status": "answer"
+  },
+  {
+    "id": 15,
+    "type": "staff",
+    "question": "What training do new hires need before checkout?",
+    "sources": [
+      "onboarding:1"
+    ],
+    "expected": [
+      "privacy training",
+      "two counter shifts"
+    ],
+    "role": "staff",
+    "status": "answer"
+  },
+  {
+    "id": 16,
+    "type": "ambiguous",
+    "question": "How much does it cost?",
+    "sources": [],
+    "expected": [],
+    "role": "customer",
+    "status": "clarify"
+  },
+  {
+    "id": 17,
+    "type": "ambiguous",
+    "question": "Can I return after hours?",
+    "sources": [],
+    "expected": [],
+    "role": "customer",
+    "status": "clarify"
+  },
+  {
+    "id": 18,
+    "type": "missing",
+    "question": "Does the SUV deposit include a pet cleaning fee?",
+    "sources": [],
+    "expected": [],
+    "role": "customer",
+    "status": "refuse"
+  },
+  {
+    "id": 19,
+    "type": "out of scope",
+    "question": "What is the weather in Chicago tomorrow?",
+    "sources": [],
+    "expected": [],
+    "role": "customer",
+    "status": "refuse"
+  },
+  {
+    "id": 20,
+    "type": "access",
+    "question": "Tell me how employees request vacation.",
+    "sources": [],
+    "expected": [],
+    "role": "customer",
+    "status": "refuse"
+  }
+]
