@@ -105,7 +105,7 @@ with mid:
     view = (
         st.segmented_control(
             "Navigation",
-            ["Overview", "Ask VK", "Evaluation"],
+            ["Overview", "Evaluation", "Ask VK"],
             default="Overview",
             key="nav",
             label_visibility="collapsed",
@@ -731,4 +731,4 @@ def evaluation():
         st.caption("Sign in for individual staff cases.")
 
 
-{"Overview": overview, "Ask VK": assistant, "Evaluation": evaluation}[view]()
+{"Overview": overview, "Evaluation": evaluation, "Ask VK": assistant}[view]()
