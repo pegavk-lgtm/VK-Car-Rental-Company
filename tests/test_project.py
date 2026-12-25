@@ -224,3 +224,36 @@ def test_streamlit(monkeypatch):
     assert not app.exception and len(app.chat_message) == 2
     app.segmented_control[0].set_value("Evaluation").run()
     assert not app.exception and app.checkbox
+
+
+def test_configuration_guide(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setenv("VK_MODE", "local")
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "")
+    data = json.loads((ROOT / "evaluation/results.json").read_text(encoding="utf8"))
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=25).run()
+    app.segmented_control(key="nav").set_value("Evaluation").run()
+    picker = app.selectbox(key="evaluation_local")
+    assert picker.value == data["best"]
+    labels = {
+        "Semantic": "Meaning-Based Search",
+        "Hybrid": "Smart Search — Keywords + Meaning",
+        "Reranked": "Relevance-Optimized Search",
+        "Short chunks": "Fine-Grained Document Search",
+        "Alternate embedding": "Alternative Text Matching",
+        "Prompt v1": "Basic Answer Generation",
+    }
+    descriptions = set()
+    assert [opt for opt in picker.options if "★" in opt] == [
+        f"{data['best']} ({labels[data['best']]})  ★"
+    ]
+    for name, label in labels.items():
+        picker = app.selectbox(key="evaluation_local")
+        assert any(option.startswith(f"{name} ({label})") for option in picker.options)
+        picker.select(name).run()
+        assert not app.exception and app.selectbox(key="evaluation_local").value == name
+        texts = [m.value for m in app.markdown]
+        badge = next(t for t in texts if f"Recommended · {data['best']}" in t)
+        descriptions.add(texts[texts.index(badge) + 1])
+    assert len(descriptions) == len(labels)

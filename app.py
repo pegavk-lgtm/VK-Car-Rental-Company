@@ -674,19 +674,76 @@ def assistant():
         st.rerun()
 
 
+CONFIGURATION_GUIDE = {
+    "Semantic": (
+        "Meaning-Based Search",
+        "Looks for passages with a similar meaning, so a question about a deposit can find a policy about a security hold.",
+    ),
+    "Hybrid": (
+        "Smart Search — Keywords + Meaning",
+        "Matches exact words like SUV and also looks for related terms like deposit and hold.",
+    ),
+    "Reranked": (
+        "Relevance-Optimized Search",
+        "Starts with hybrid search, then checks the matches again to put the most relevant passages first.",
+    ),
+    "Short chunks": (
+        "Fine-Grained Document Search",
+        "Searches smaller sections of each policy to isolate details such as a fee or a mileage limit.",
+    ),
+    "Alternate embedding": (
+        "Alternative Text Matching",
+        "Compares words and short letter patterns, so similar spellings can match even when the words are missing from VK’s synonym list.",
+    ),
+    "Prompt v1": (
+        "Basic Answer Generation",
+        "Uses an earlier approach that picks one sentence and can miss part of a question about both rates and deposits.",
+    ),
+}
+
+
+def configuration_picker(runs, best, hosted_run):
+    def option(name):
+        label = name
+        if name in CONFIGURATION_GUIDE:
+            label = f"{name} ({CONFIGURATION_GUIDE[name][0]})"
+        return f"{label}  ★" if name == best else label
+
+    with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+        st.markdown("**Configuration**", width="content")
+        st.badge(f"Recommended · {best}", icon=":material/star:", color="green")
+    names = list(runs)
+    selected = st.selectbox(
+        "Configuration",
+        names,
+        index=names.index(best),
+        format_func=option,
+        label_visibility="collapsed",
+        key="evaluation_hosted" if hosted_run else "evaluation_local",
+    )
+    _, description = CONFIGURATION_GUIDE.get(
+        selected, (selected, "View the saved results for this configuration.")
+    )
+    if hosted_run and selected == "Alternate embedding":
+        description = "Uses Voyage 4 Lite to compare the meaning of questions and policy passages, with the same reranking step."
+    elif hosted_run and selected == "Prompt v1":
+        description = "Uses simpler instructions to select sentences, which can miss details in a question with several parts."
+    st.markdown(description)
+    return selected
+
+
 def evaluation():
     st.subheader("Assistant evaluation", icon=":material/ac_unit:", anchor=False)
     st.caption(
-        "Measured results on 20 synthetic development questions, including 15 stress cases."
+        "Compare saved results for 20 sample questions, including 15 stress tests. Your selection only changes this report."
     )
     dataset = results
     hosted_path = ROOT / "evaluation/hosted/results.json"
-    if hosted_path.exists() and st.toggle("Show hosted run"):
+    hosted_run = hosted_path.exists() and st.toggle("Show hosted run")
+    if hosted_run:
         dataset = json.loads(hosted_path.read_text(encoding="utf8"))
     runs = dataset["runs"]
-    selection = st.selectbox(
-        "Configuration", list(runs), index=list(runs).index(dataset["best"])
-    )
+    selection = configuration_picker(runs, dataset["best"], hosted_run)
     run = runs[selection]
     m = run["metrics"]
     rows = pd.DataFrame(run["rows"])
