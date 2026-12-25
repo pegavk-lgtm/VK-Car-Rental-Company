@@ -55,8 +55,12 @@ def build_index(hosted, model, chunks):
 
 def reset():
     ss.history = []
-    ss.pop("faq_topic", None)
-    ss.pop("faq_search", None)
+    ss.ask_vk_input = ""
+    ss.pop("failed_question", None)
+    ss.pop("focus_question", None)
+    ss.pop("show_answer", None)
+    ss.faq_topic = "All topics"
+    ss.faq_search = ""
     ss.session = str(uuid4())
 
 
@@ -489,6 +493,106 @@ def follow_ups(items, branch):
     return None
 
 
+def start_chat():
+    reset()
+    ss.focus_question = True
+    st.toast("New chat started", icon=":material/chat_bubble_outline:")
+
+
+def write_draft(question):
+    # Streamlit populates the field without submitting this message.
+    ss.ask_vk_input = question
+    ss.focus_question = True
+    ss.pop("failed_question", None)
+
+
+def question_box():
+    chatting = bool(ss.history)
+    if failed := ss.pop("failed_question", None):
+        write_draft(failed)
+        st.warning(
+            "We couldn't load the answer. Your question is ready to edit or resend."
+        )
+    prompt = st.chat_input(
+        "Ask a follow-up or another rental question…"
+        if chatting
+        else "Ask a question, like “How much is the SUV deposit?”",
+        key="ask_vk_input",
+        max_chars=500,
+        height=68 if chatting else 82,
+        submit_mode="disable",
+    )
+    if ss.pop("focus_question", False):
+        # Only focus after a deliberate edit or reset. Streamlit has no chat
+        # autofocus option. This static script never embeds a user's message.
+        st.html(
+            """<script>
+        requestAnimationFrame(() => {
+          const box = document.querySelector(".st-key-ask_vk_input textarea");
+          if (!box) return;
+          box.focus({preventScroll: true});
+          box.setSelectionRange(box.value.length, box.value.length);
+          box.scrollIntoView({block: "center", behavior: "instant"});
+        });
+        </script>""",
+            unsafe_allow_javascript=True,
+        )
+    if chatting:
+        with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+            st.button(
+                "New chat",
+                icon=":material/add_comment:",
+                type="primary",
+                key="new_chat",
+                on_click=start_chat,
+                help="Clear this conversation and keep the rental location.",
+            )
+            st.button(
+                "Edit last question",
+                icon=":material/edit:",
+                key="edit_last",
+                on_click=write_draft,
+                args=(ss.history[-1][0],),
+                help="Copy your last question into the box to revise and send again.",
+            )
+    else:
+        with st.container(horizontal=True, vertical_alignment="center", gap="xsmall"):
+            for label, icon, question in (
+                ("Rates", "payments", "What is the SUV daily rate and deposit?"),
+                ("Pickup", "location_on", "Which documents do I need at pickup?"),
+                ("Mileage", "route", "Is mileage unlimited?"),
+            ):
+                st.button(
+                    label,
+                    key=f"draft_{label}",
+                    icon=f":material/{icon}:",
+                    on_click=write_draft,
+                    args=(question,),
+                    help="Load this example to edit before sending.",
+                )
+            st.caption("Enter to send · Shift + Enter for a new line", width="content")
+    return prompt.strip() if prompt else None
+
+
+def reveal_answer():
+    # A pinned composer takes up part of the viewport. Move the latest
+    # exchange into view once, without moving readers on later reruns.
+    st.html(
+        """<script>
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const turn = document.querySelector(".st-key-latest_turn");
+          const box = document.querySelector(".st-key-ask_vk_input");
+          if (!turn || !box) return;
+          const rect = turn.getBoundingClientRect();
+          if (rect.top < 0 || rect.bottom > box.getBoundingClientRect().top - 20) {
+            turn.scrollIntoView({block: "start", behavior: "instant"});
+          }
+        }));
+        </script>""",
+        unsafe_allow_javascript=True,
+    )
+
+
 def assistant():
     try:
         docs = tuple(ingest())
@@ -504,12 +608,7 @@ def assistant():
         with left:
             st.badge("Ask VK", icon=":material/auto_awesome:", color="blue")
             st.title("How can we :blue[help?]", anchor=False)
-            st.write(
-                "Ask about your rental, from booking and pickup to returns and billing."
-            )
-            typed = st.chat_input(
-                "Ask a rental question…", max_chars=500, key="ask_vk_input"
-            )
+            typed = question_box()
             with st.container(horizontal=True, vertical_alignment="center"):
                 branch = choose_branch()
                 st.caption("Demo policies · Keep personal details private.")
@@ -521,7 +620,6 @@ def assistant():
                 "Ask VK", icon=":material/auto_awesome:", anchor=False, width="stretch"
             )
             branch = choose_branch()
-            st.button("New chat", icon=":material/add:", on_click=reset)
         with st.expander(
             "Browse FAQs", icon=":material/menu_book:", key=f"browse_{len(ss.history)}"
         ):
@@ -529,15 +627,19 @@ def assistant():
         st.caption(
             "Demo policies · Keep personal details private. Changing location starts a new chat."
         )
-        for question, reply in ss.history:
-            with st.chat_message("user", avatar=":material/person:"):
-                st.text(question)
-            render_reply(reply)
+        for i, (question, reply) in enumerate(ss.history):
+            with st.container(
+                key="latest_turn" if i == len(ss.history) - 1 else f"turn_{i}"
+            ):
+                with st.chat_message("user", avatar=":material/person:"):
+                    st.text(question)
+                render_reply(reply)
         if not choice:
             choice = follow_ups(items, branch)
-        typed = st.chat_input(
-            "Ask a follow-up or a new question…", max_chars=500, key="ask_vk_input"
-        )
+        with st.bottom.container(gap="xsmall"):
+            typed = question_box()
+        if ss.pop("show_answer", False):
+            reveal_answer()
     q = choice or typed
     if q:
         with st.spinner("Checking policy documents…"):
@@ -555,11 +657,10 @@ def assistant():
                     monitor=Monitor.configured(ss.session),
                 )
             except Exception:
-                st.error(
-                    "The policy service is unavailable. Check the document manifest, index and provider configuration."
-                )
-                return
+                ss.failed_question = q
+                st.rerun()
         ss.history.append((q, reply))
+        ss.show_answer = True
         st.rerun()
 
 

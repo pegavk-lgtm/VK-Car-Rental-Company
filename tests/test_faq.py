@@ -124,3 +124,29 @@ def test_ask_vk_topic_navigation_and_followups(monkeypatch):
     app.button(key="more_Returns and billing").click().run()
     assert not any("O’Hare" in b.label for b in app.button)
     assert app.selectbox(key="ask_branch").value == "Midway"
+
+
+def test_question_drafts_and_new_chat(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setenv("VK_MODE", "local")
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "")
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=25).run()
+    app.segmented_control[0].set_value("Ask VK").run()
+    app.selectbox(key="ask_branch").select("Midway").run()
+    app.text_input(key="faq_search").set_value("dog").run()
+    app.button(key="draft_Rates").click().run()
+    assert not app.exception and not app.session_state["history"]
+    app.chat_input[0].set_value("  How much is the SUV deposit?  ").run()
+    assert len(app.chat_message) == 2
+    assert app.session_state["history"][0][0] == "How much is the SUV deposit?"
+    session = app.session_state["session"]
+    app.button(key="edit_last").click().run()
+    assert len(app.chat_message) == 2
+    app.button(key="new_chat").click().run()
+    assert not app.exception and not app.chat_message
+    assert app.session_state["session"] != session
+    assert app.selectbox(key="ask_branch").value == "Midway"
+    assert app.text_input(key="faq_search").value == ""
+    app.chat_input[0].set_value("  ").run()
+    assert not app.session_state["history"]

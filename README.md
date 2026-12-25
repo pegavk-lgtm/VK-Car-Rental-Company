@@ -22,9 +22,11 @@ Choose **Overview** to filter by date, location and class. Under **Ask VK**, try
 
 ### Ask VK FAQs
 
-Type your question at the top of **Ask VK**, or pick a question from a topic card. **Roadside help** links straight to breakdown, flat tire and lockout guidance. **Search FAQs** filters as you type. Choose **View all** on a card to see the full topic and **Clear filters** to return to the cards.
+Type up to 500 characters in the question box. **Rates**, **Pickup** and **Mileage** fill in editable examples. Send with the arrow or Enter. Shift+Enter inserts a line break.
 
-In a conversation, open a numbered source to check the answer, choose a related question or type a follow-up. **Browse FAQs** lets you ask another question in the same chat. **New chat** clears the conversation and filters. Changing the rental location also starts a fresh chat.
+Pick a question from a topic card for an immediate answer. **Roadside help** links to breakdown, flat tire and lockout guidance. **Search FAQs** filters as you type. Choose **View all** on a card to see the full topic and **Clear filters** to return to the cards.
+
+In a conversation, open a numbered source to check the answer, choose a related question or type a follow-up. **Browse FAQs** opens the library in the same chat. **Edit last question** copies your last question into the box to revise and send again. **New chat** clears the current conversation, draft and filters while keeping your selected branch. Changing the rental location also starts a fresh chat.
 
 The [public FAQ library](data/policies/faqs.json) uses original, fictional VK guidance. The [Enterprise FAQs](https://www.enterprise.com/en/car-rental-faqs/us-general.html), [Budget FAQs](https://www.budget.com/en/customer-care/faqs/global/cars) and [Hertz support hub](https://www.hertz.com/supporthub/) informed the choice of topics. Review the sample terms before using them with customers.
 
