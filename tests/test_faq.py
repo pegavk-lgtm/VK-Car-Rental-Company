@@ -98,3 +98,29 @@ def test_browse_and_chat(monkeypatch):
     monkeypatch.setenv("VOYAGE_API_KEY", "")
     app.chat_input[0].set_value("Can I bring my dog?").run()
     assert not app.error and "carrier" in app.session_state["history"][-1][1].message
+
+
+def test_ask_vk_topic_navigation_and_followups(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setenv("VK_MODE", "local")
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "")
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=25).run()
+    app.segmented_control[0].set_value("Ask VK").run()
+    assert not app.exception
+    assert len([b for b in app.button if (b.key or "").startswith("featured_")]) == 6
+    app.button(key="more_Returns and billing").click().run()
+    assert app.selectbox(key="faq_topic").value == "Returns and billing"
+    app.text_input(key="faq_search").set_value("xxzzt").run()
+    assert any("No matching FAQs" in msg.value for msg in app.info)
+    next(b for b in app.button if b.label == "Clear filters").click().run()
+    app.button(key="featured_What if the car has a flat tire?").click().run()
+    assert not app.exception and len(app.chat_message) == 2
+    assert "roadside assistance" in app.session_state["history"][-1][1].message
+    next(b for b in app.button if (b.key or "").startswith("suggest_")).click().run()
+    assert not app.exception and len(app.chat_message) == 4
+    app.selectbox(key="ask_branch").select("Midway").run()
+    assert not app.exception and not app.session_state["history"]
+    app.button(key="more_Returns and billing").click().run()
+    assert not any("O’Hare" in b.label for b in app.button)
+    assert app.selectbox(key="ask_branch").value == "Midway"

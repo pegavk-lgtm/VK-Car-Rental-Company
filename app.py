@@ -306,65 +306,190 @@ def overview():
 
 
 def render_reply(reply):
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar=":material/auto_awesome:"):
+        st.markdown(":blue[**Ask VK**]")
         st.write(reply.message.replace("$", "\\$"))
         for i, (p, _s) in enumerate(reply.evidence, 1):
             ref = f"FAQ {p.page}" if p.kind == "faq" else f"p. {p.page}"
-            with st.expander(f"[{i}] {p.title} · {ref} · {p.section}"):
+            with st.expander(f"[{i}] {p.title} · {ref}", icon=":material/description:"):
+                st.markdown(f"**{p.section}**")
                 st.text(p.body)
                 st.caption(f"{p.file} · Version {p.version} · {p.location}")
-        count = len(reply.retrieved)
-        st.caption(
-            f"{reply.status.title()} · {reply.ms:,.1f} ms · {count} {'passage' if count == 1 else 'passages'} reviewed"
-        )
+        if ss.staff:
+            count = len(reply.retrieved)
+            st.caption(
+                f"{reply.status.title()} · {reply.ms:,.1f} ms · {count} {'passage' if count == 1 else 'passages'} reviewed"
+            )
+
+
+TOPIC_ICONS = {
+    "Getting started": "badge",
+    "Reservations": "calendar_month",
+    "Rates and payments": "credit_card",
+    "Vehicles and extras": "directions_car",
+    "Driving and mileage": "route",
+    "Protection and help": "health_and_safety",
+    "Returns and billing": "receipt_long",
+}
+
+
+def change_topic(topic="All topics"):
+    ss.faq_topic = topic
+    ss.faq_search = ""
 
 
 def faq_browser(items, branch):
-    topics = list(dict.fromkeys(item.topic for item in items))
-    left, right = st.columns([1, 2])
-    topic = left.selectbox("FAQ topic", ["All topics", *topics], key="faq_topic")
-    search = right.text_input(
-        "Search FAQs",
-        placeholder="Try pets, debit card or receipt",
-        key="faq_search",
-        icon=":material/search:",
-        max_chars=120,
-    )
-    questions = browse(items, branch, topic, search)
-    if not questions:
-        st.info(
-            "No matching FAQs in this topic. Try another topic or ask VK in the chat below."
+    visible = [i for i in items if branch == "All" or i.available(branch)]
+    topics = list(dict.fromkeys(i.topic for i in visible))
+    with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+        st.subheader("Frequently asked questions", anchor=False, width="stretch")
+        search = st.text_input(
+            "Search FAQs",
+            placeholder="Search FAQs",
+            key="faq_search",
+            icon=":material/search:",
+            type="search",
+            live=True,
+            max_chars=120,
+            label_visibility="collapsed",
+            width=280,
         )
-        return None
-    if topic == "All topics" and not search.strip():
-        # Lead with common questions across the rental journey.
-        popular = [item.question for item in items if item.popular]
-        questions.sort(key=lambda q: q not in popular)
-    with st.container(height=260, border=False):
-        cols = st.columns(2)
-        for i, question in enumerate(questions):
-            if cols[i % 2].button(
-                question,
-                key=f"faq_{question}",
-                icon=":material/arrow_forward:",
+        topic = st.selectbox(
+            "FAQ topic",
+            ["All topics", *topics],
+            key="faq_topic",
+            label_visibility="collapsed",
+            icon=":material/tune:",
+            width=215,
+        )
+    questions = browse(visible, branch, topic, search)
+    if search.strip() or topic != "All topics":
+        with st.container(horizontal=True, vertical_alignment="center"):
+            n = len(questions)
+            st.markdown(
+                f"**{n} {'question' if n == 1 else 'questions'}** · {topic}",
+                width="stretch",
+            )
+            st.button(
+                "Clear filters",
+                icon=":material/close:",
+                on_click=change_topic,
                 type="tertiary",
-            ):
-                return question
+            )
+        if not questions:
+            st.info(
+                "No matching FAQs. Try a shorter phrase, clear the filters or ask your question in chat."
+            )
+        with st.container(border=bool(questions), gap="xxsmall"):
+            for question in questions:
+                if st.button(
+                    question,
+                    key=f"faq_{question}",
+                    icon=":material/arrow_forward:",
+                    type="tertiary",
+                ):
+                    return question
+        return None
+
+    # Keep the most useful questions visible without a nested scrolling list.
+    sections = []
+    popular = [i for i in visible if i.popular][:3]
+    roadside = [
+        item
+        for keyword in ("roadside assistance", "flat tire", "locked out")
+        if (item := match_faq(keyword, visible, branch))
+    ]
+    if popular:
+        sections.append(("Popular questions", "star", popular))
+    if roadside:
+        sections.append(("Roadside help", "car_repair", roadside))
+    shown = {i.question for i in popular + roadside}
+    for name in topics:
+        rows = [i for i in visible if i.topic == name]
+        rows.sort(key=lambda item: (item.question in shown, not item.popular))
+        sections.append((name, TOPIC_ICONS.get(name, "help"), rows))
+    grid = st.grid(columns="auto", min_column_width=380)
+    for name, icon, rows in sections:
+        card = grid.card(f":blue[:material/{icon}:]  {name}", elevated=True)
+        if name in topics:
+            card.header_extras.button(
+                f":blue[View all {len(rows)}]",
+                key=f"more_{name}",
+                on_click=change_topic,
+                args=(name,),
+                type="tertiary",
+                icon=":material/chevron_right:",
+                icon_position="right",
+            )
+        with card.container(gap="xxsmall"):
+            for item in rows[:3]:
+                question = item.question
+                if st.button(
+                    question,
+                    key=f"{'faq' if name in topics else 'featured'}_{question}",
+                    icon=":material/arrow_forward:",
+                    type="tertiary",
+                ):
+                    return question
+    return None
+
+
+def choose_branch():
+    return st.selectbox(
+        "Rental location",
+        ["All"] + BRANCHES,
+        key="ask_branch",
+        format_func=lambda name: "All locations" if name == "All" else name,
+        icon=":material/location_on:",
+        label_visibility="collapsed",
+        on_change=reset,
+        width=190,
+        persist_state="session",
+    )
+
+
+def follow_ups(items, branch):
+    last, reply = ss.history[-1]
+    asked = {q for q, _ in ss.history}
+    if reply.status == "answer":
+        current = match_faq(last, items, branch)
+        if current:
+            asked.add(current.question)
+        candidates = [
+            item
+            for item in items
+            if item.available(branch) and item.question not in asked
+        ]
+        if current:
+            candidates = [item for item in candidates if item.topic == current.topic]
+        ranked = suggestions(last, candidates, branch)
+        if current:
+            ranked.extend(
+                item.question for item in candidates if item.question not in ranked
+            )
+        label = "Related questions"
+    elif reply.status in {"refuse", "clarify"}:
+        ranked = suggestions(last, items, branch) or [
+            item.question for item in items if item.popular and item.available(branch)
+        ]
+        label = "Try one of these questions"
+    else:
+        return None
+    if ranked:
+        st.caption(label)
+        with st.container(horizontal=True, gap="xsmall"):
+            for question in ranked[:2]:
+                if st.button(
+                    question,
+                    key=f"suggest_{question}",
+                    icon=":material/arrow_forward:",
+                    icon_position="right",
+                ):
+                    return question
     return None
 
 
 def assistant():
-    hero(
-        "Ask VK",
-        "POLICY ASSISTANT",
-        "Browse rental FAQs or ask a question to see the supporting VK policy.",
-    )
-    locations, clear = st.columns([3, 1], vertical_alignment="bottom")
-    branch = locations.selectbox("Policy location", ["All"] + BRANCHES, on_change=reset)
-    clear.button("New chat", icon=":material/add:", on_click=reset, width="stretch")
-    st.caption(
-        f"{role.title()} access · {'Hosted search' if hosted else 'Local search'} · Fictional policies for demonstration. Leave personal information out of questions."
-    )
     try:
         docs = tuple(ingest())
         items = load_faqs(docs)
@@ -373,44 +498,47 @@ def assistant():
             "Unable to load VK policies or FAQs. Check the document manifest and FAQ file."
         )
         return
-    count = sum(branch == "All" or item.available(branch) for item in items)
-    with st.expander(
-        f"Frequently asked questions ({count})",
-        expanded=not ss.history,
-        icon=":material/help:",
-    ):
+    choice = None
+    if not ss.history:
+        left, right = st.columns([1.24, 1], vertical_alignment="center", gap="medium")
+        with left:
+            st.badge("Ask VK", icon=":material/auto_awesome:", color="blue")
+            st.title("How can we :blue[help?]", anchor=False)
+            st.write(
+                "Ask about your rental, from booking and pickup to returns and billing."
+            )
+            typed = st.chat_input(
+                "Ask a rental question…", max_chars=500, key="ask_vk_input"
+            )
+            with st.container(horizontal=True, vertical_alignment="center"):
+                branch = choose_branch()
+                st.caption("Demo policies · Keep personal details private.")
+        right.image(str(ASSETS / "ask-vk.svg"), alt="", width="stretch")
         choice = faq_browser(items, branch)
-    for question, reply in ss.history:
-        with st.chat_message("user"):
-            st.text(question)
-        render_reply(reply)
-    if ss.history and ss.history[-1][1].status in {"refuse", "clarify"}:
-        recommended = (
-            suggestions(ss.history[-1][0], items, branch)
-            or [
-                item.question
-                for item in items
-                if item.popular and item.available(branch)
-            ][:3]
+    else:
+        with st.container(horizontal=True, vertical_alignment="center"):
+            st.subheader(
+                "Ask VK", icon=":material/auto_awesome:", anchor=False, width="stretch"
+            )
+            branch = choose_branch()
+            st.button("New chat", icon=":material/add:", on_click=reset)
+        with st.expander(
+            "Browse FAQs", icon=":material/menu_book:", key=f"browse_{len(ss.history)}"
+        ):
+            choice = faq_browser(items, branch)
+        st.caption(
+            "Demo policies · Keep personal details private. Changing location starts a new chat."
         )
-        if recommended:
-            st.caption("Try one of these questions")
-            for question in recommended:
-                if st.button(
-                    question,
-                    key=f"suggest_{question}",
-                    type="tertiary",
-                    icon=":material/arrow_forward:",
-                ):
-                    choice = question
-    q = (
-        st.chat_input(
-            "Ask about pricing, mileage, insurance or pickup…",
-            max_chars=500,
-            key="ask_vk_input",
+        for question, reply in ss.history:
+            with st.chat_message("user", avatar=":material/person:"):
+                st.text(question)
+            render_reply(reply)
+        if not choice:
+            choice = follow_ups(items, branch)
+        typed = st.chat_input(
+            "Ask a follow-up or a new question…", max_chars=500, key="ask_vk_input"
         )
-        or choice
-    )
+    q = choice or typed
     if q:
         with st.spinner("Checking policy documents…"):
             try:
