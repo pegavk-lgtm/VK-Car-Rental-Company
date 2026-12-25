@@ -2,9 +2,11 @@
 
 A Streamlit demonstration of fleet analytics and policy search for a fictional Chicago rental company. The data, staff procedures, rates and support details are synthetic.
 
+**[Project documentation](PROJECT_DOCUMENTATION.md)** · [Presenter guide](docs/VK-Car-Rental-Presenter-Guide.docx) · [Narrated walkthrough](docs/VK-Car-Rental-Walkthrough.mp4)
+
 ![Fleet dashboard](docs/overview.jpg)
 
-[Assistant](docs/assistant.jpg) · [Evaluation dashboard](docs/evaluation.jpg) · [Mobile](docs/mobile.jpg) · [Architecture and data flow](docs/PLAN.md) · [20-question report](evaluation/report.md) · [Video script](docs/DEMO.md)
+[Assistant](docs/assistant.jpg) · [Evaluation dashboard](docs/evaluation.jpg) · [Mobile](docs/mobile.jpg) · [Architecture and data flow](docs/PLAN.md) · [20-question report](evaluation/report.md) · [Demo chapters and script](docs/DEMO.md)
 
 ## Start locally
 
