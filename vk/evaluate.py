@@ -125,6 +125,8 @@ def report(runs, folder, hosted):
         "",
         "Correctness requires the expected action, reference phrases and exact set of pages. Faithfulness measures literal source support of emitted quotes. Citation accuracy measures the fraction of cited pages in the reference set per answered question. Neither proves the quote addresses the question. Refusal uses the three explicit refusal cases. Clarifications count toward correctness. Timings include query processing and exclude index setup. One pass per configuration may include warm caches.",
         "",
+        "Every configuration checks the same public FAQs before policy search. The end-to-end scores include FAQ matches. Only answers supported by the current policy chunks qualify for policy-backed FAQ matches.",
+        "",
         "Each run stores the chunk size and overlap in approximate tokens. Local embedding variants use sparse domain concepts or character features. Local v1 selects one sentence and v2 checks multiple clauses. Hosted v1 and v2 additionally use different instructions. Short chunks deliberately force splits in these small policies.",
         "",
         "## Selection",
@@ -174,7 +176,7 @@ def report(runs, folder, hosted):
             if not r["correctness"]:
                 lines.append(f"- {name} — {r['diagnosis']}")
         lines.append("")
-    (folder / "report.md").write_text("\n".join(lines), encoding="utf8")
+    (folder / "report.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf8")
     (folder / "results.json").write_text(
         json.dumps(dict(best=best, runs=runs), indent=2), encoding="utf8"
     )

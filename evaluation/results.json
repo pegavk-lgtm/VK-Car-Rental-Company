@@ -13,12 +13,12 @@
         "hit": 1,
         "precision": 0.31666666666666665,
         "recall": 1.0,
-        "mrr": 0.9666666666666667,
+        "mrr": 1.0,
         "correctness": 1,
         "faithfulness": 1,
         "citation": 1,
         "refusal": 1,
-        "ms": 0.4721
+        "ms": 1.5431000000000001
       },
       "rows": [
         {
@@ -34,12 +34,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "The minimum age to rent a VK vehicle is 21 years. [1]",
+          "answer": "The minimum age to rent a VK vehicle is 21 years. Drivers aged 21 to 24 pay a young driver surcharge of $25 per day. The minimum age for a Premium vehicle is 25 years. [1]",
           "retrieved": [
-            "eligibility:1",
-            "mileage:1",
-            "coverage:2",
-            "coverage:1"
+            "eligibility:1"
           ],
           "citations": [
             "eligibility:1"
@@ -52,7 +49,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 1.195,
+          "ms": 16.109,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -87,7 +84,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.502,
+          "ms": 0.848,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -122,7 +119,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.349,
+          "ms": 1.046,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -140,12 +137,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. [1]",
+          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. Changing dates or vehicle class reprices the reservation at current rates. A confirmation email records the new pickup time. [1]",
           "retrieved": [
-            "booking:1",
-            "booking:2",
-            "pricing:1",
-            "roadside:1"
+            "booking:1"
           ],
           "citations": [
             "booking:1"
@@ -158,7 +152,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.387,
+          "ms": 0.111,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -175,14 +169,12 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. [1]",
+          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. Give the dispatcher your location and rental agreement number. Mechanical breakdown towing is included at no charge. [1]\n\nDo not arrange third-party repairs without VK authorization. [2]",
           "retrieved": [
-            "roadside:1",
-            "pricing:2",
-            "deposit:2",
-            "coverage:2"
+            "roadside:1"
           ],
           "citations": [
+            "roadside:1",
             "roadside:1"
           ],
           "hit": 1,
@@ -193,7 +185,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.29,
+          "ms": 0.07,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -228,7 +220,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.278,
+          "ms": 1.112,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -245,12 +237,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "The bank may take 3 to 7 business days to restore the available credit after the deposit is released. [1]",
+          "answer": "VK releases the deposit hold after the return inspection. The bank may take 3 to 7 business days to restore the available credit after the deposit is released. Contact the bank with the return receipt if the hold remains after seven business days. [1]",
           "retrieved": [
-            "deposit:1",
-            "deposit:2",
-            "booking:1",
-            "booking:2"
+            "deposit:2"
           ],
           "citations": [
             "deposit:2"
@@ -258,12 +247,12 @@
           "hit": 1,
           "precision": 0.25,
           "recall": 1.0,
-          "mrr": 0.5,
+          "mrr": 1.0,
           "correctness": 1,
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.472,
+          "ms": 0.371,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -282,12 +271,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "The collision damage waiver excludes tires, glass and unauthorized drivers. [1]",
+          "answer": "The optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. The collision damage waiver excludes tires, glass and unauthorized drivers. A waiver is not liability insurance. [1]",
           "retrieved": [
-            "coverage:1",
-            "pricing:1",
-            "mileage:1",
-            "eligibility:1"
+            "coverage:1"
           ],
           "citations": [
             "coverage:1"
@@ -300,7 +286,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.326,
+          "ms": 0.226,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -335,7 +321,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.762,
+          "ms": 1.411,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -373,7 +359,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.339,
+          "ms": 0.571,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -411,7 +397,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.508,
+          "ms": 0.965,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -430,16 +416,14 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "Optional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [1]\n\nThe optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [2]",
+          "answer": "The optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [1]\n\nOptional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [2]",
           "retrieved": [
             "coverage:1",
-            "coverage:2",
-            "eligibility:1",
-            "eligibility:2"
+            "coverage:2"
           ],
           "citations": [
-            "coverage:2",
-            "coverage:1"
+            "coverage:1",
+            "coverage:2"
           ],
           "hit": 1,
           "precision": 0.5,
@@ -449,7 +433,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.416,
+          "ms": 0.104,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -487,7 +471,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.537,
+          "ms": 0.847,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -522,7 +506,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.936,
+          "ms": 1.164,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -558,7 +542,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.906,
+          "ms": 1.459,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -582,7 +566,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": null,
-          "ms": 0.03,
+          "ms": 0.142,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -595,7 +579,7 @@
           "role": "customer",
           "status": "clarify",
           "result": "clarify",
-          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "answer": "Which branch are you returning to? Select a policy location or include the branch name in your question.",
           "retrieved": [],
           "citations": [],
           "hit": null,
@@ -606,7 +590,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": null,
-          "ms": 0.02,
+          "ms": 0.495,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -635,7 +619,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": 1,
-          "ms": 0.623,
+          "ms": 0.878,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -664,7 +648,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": 1,
-          "ms": 0.317,
+          "ms": 1.666,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -693,7 +677,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": 1,
-          "ms": 0.249,
+          "ms": 1.267,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         }
@@ -712,12 +696,12 @@
         "hit": 1,
         "precision": 0.31666666666666665,
         "recall": 1.0,
-        "mrr": 0.9,
+        "mrr": 0.9666666666666667,
         "correctness": 1,
         "faithfulness": 1,
         "citation": 1,
         "refusal": 1,
-        "ms": 0.38875
+        "ms": 0.68245
       },
       "rows": [
         {
@@ -733,12 +717,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "The minimum age to rent a VK vehicle is 21 years. [1]",
+          "answer": "The minimum age to rent a VK vehicle is 21 years. Drivers aged 21 to 24 pay a young driver surcharge of $25 per day. The minimum age for a Premium vehicle is 25 years. [1]",
           "retrieved": [
-            "eligibility:1",
-            "mileage:1",
-            "coverage:2",
-            "coverage:1"
+            "eligibility:1"
           ],
           "citations": [
             "eligibility:1"
@@ -751,7 +732,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 1.755,
+          "ms": 0.169,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -786,7 +767,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.389,
+          "ms": 0.836,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -821,7 +802,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.306,
+          "ms": 0.975,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -839,12 +820,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. [1]",
+          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. Changing dates or vehicle class reprices the reservation at current rates. A confirmation email records the new pickup time. [1]",
           "retrieved": [
-            "booking:1",
-            "booking:2",
-            "pricing:1",
-            "roadside:1"
+            "booking:1"
           ],
           "citations": [
             "booking:1"
@@ -857,7 +835,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.304,
+          "ms": 0.091,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -874,14 +852,12 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. [1]",
+          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. Give the dispatcher your location and rental agreement number. Mechanical breakdown towing is included at no charge. [1]\n\nDo not arrange third-party repairs without VK authorization. [2]",
           "retrieved": [
-            "roadside:1",
-            "pricing:2",
-            "deposit:2",
-            "coverage:2"
+            "roadside:1"
           ],
           "citations": [
+            "roadside:1",
             "roadside:1"
           ],
           "hit": 1,
@@ -892,7 +868,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.279,
+          "ms": 0.062,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -927,7 +903,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.262,
+          "ms": 0.855,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -944,12 +920,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "The bank may take 3 to 7 business days to restore the available credit after the deposit is released. [1]",
+          "answer": "VK releases the deposit hold after the return inspection. The bank may take 3 to 7 business days to restore the available credit after the deposit is released. Contact the bank with the return receipt if the hold remains after seven business days. [1]",
           "retrieved": [
-            "deposit:1",
-            "deposit:2",
-            "booking:1",
-            "booking:2"
+            "deposit:2"
           ],
           "citations": [
             "deposit:2"
@@ -957,12 +930,12 @@
           "hit": 1,
           "precision": 0.25,
           "recall": 1.0,
-          "mrr": 0.5,
+          "mrr": 1.0,
           "correctness": 1,
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.367,
+          "ms": 0.076,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -981,12 +954,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "The collision damage waiver excludes tires, glass and unauthorized drivers. [1]",
+          "answer": "The optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. The collision damage waiver excludes tires, glass and unauthorized drivers. A waiver is not liability insurance. [1]",
           "retrieved": [
-            "pricing:1",
-            "coverage:1",
-            "mileage:1",
-            "eligibility:1"
+            "coverage:1"
           ],
           "citations": [
             "coverage:1"
@@ -994,12 +964,12 @@
           "hit": 1,
           "precision": 0.25,
           "recall": 1.0,
-          "mrr": 0.5,
+          "mrr": 1.0,
           "correctness": 1,
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.255,
+          "ms": 0.059,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1034,7 +1004,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.524,
+          "ms": 0.676,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1072,7 +1042,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.325,
+          "ms": 0.461,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1110,7 +1080,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.369,
+          "ms": 0.885,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1129,16 +1099,14 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "Optional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [1]\n\nThe optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [2]",
+          "answer": "The optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [1]\n\nOptional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [2]",
           "retrieved": [
             "coverage:1",
-            "coverage:2",
-            "eligibility:1",
-            "eligibility:2"
+            "coverage:2"
           ],
           "citations": [
-            "coverage:2",
-            "coverage:1"
+            "coverage:1",
+            "coverage:2"
           ],
           "hit": 1,
           "precision": 0.5,
@@ -1148,7 +1116,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.329,
+          "ms": 0.069,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1186,7 +1154,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.337,
+          "ms": 0.874,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1221,7 +1189,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.547,
+          "ms": 1.119,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1257,7 +1225,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.463,
+          "ms": 1.59,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1281,7 +1249,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": null,
-          "ms": 0.007,
+          "ms": 0.209,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -1294,7 +1262,7 @@
           "role": "customer",
           "status": "clarify",
           "result": "clarify",
-          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "answer": "Which branch are you returning to? Select a policy location or include the branch name in your question.",
           "retrieved": [],
           "citations": [],
           "hit": null,
@@ -1305,7 +1273,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": null,
-          "ms": 0.007,
+          "ms": 0.526,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -1334,7 +1302,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": 1,
-          "ms": 0.383,
+          "ms": 0.991,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -1363,7 +1331,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": 1,
-          "ms": 0.28,
+          "ms": 1.767,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -1392,7 +1360,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": 1,
-          "ms": 0.287,
+          "ms": 1.359,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         }
@@ -1416,7 +1384,7 @@
         "faithfulness": 1,
         "citation": 1,
         "refusal": 1,
-        "ms": 0.6763
+        "ms": 0.8399
       },
       "rows": [
         {
@@ -1432,12 +1400,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "The minimum age to rent a VK vehicle is 21 years. [1]",
+          "answer": "The minimum age to rent a VK vehicle is 21 years. Drivers aged 21 to 24 pay a young driver surcharge of $25 per day. The minimum age for a Premium vehicle is 25 years. [1]",
           "retrieved": [
-            "eligibility:1",
-            "mileage:1",
-            "coverage:2",
-            "coverage:1"
+            "eligibility:1"
           ],
           "citations": [
             "eligibility:1"
@@ -1450,7 +1415,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 1.192,
+          "ms": 0.181,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1485,7 +1450,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.747,
+          "ms": 0.977,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1520,7 +1485,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.65,
+          "ms": 1.258,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1538,12 +1503,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. [1]",
+          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. Changing dates or vehicle class reprices the reservation at current rates. A confirmation email records the new pickup time. [1]",
           "retrieved": [
-            "booking:1",
-            "booking:2",
-            "pricing:1",
-            "roadside:1"
+            "booking:1"
           ],
           "citations": [
             "booking:1"
@@ -1556,7 +1518,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.708,
+          "ms": 0.131,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1573,14 +1535,12 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. [1]",
+          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. Give the dispatcher your location and rental agreement number. Mechanical breakdown towing is included at no charge. [1]\n\nDo not arrange third-party repairs without VK authorization. [2]",
           "retrieved": [
-            "roadside:1",
-            "pricing:2",
-            "deposit:2",
-            "coverage:2"
+            "roadside:1"
           ],
           "citations": [
+            "roadside:1",
             "roadside:1"
           ],
           "hit": 1,
@@ -1591,7 +1551,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.672,
+          "ms": 0.073,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1626,7 +1586,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.583,
+          "ms": 1.044,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1643,12 +1603,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "The bank may take 3 to 7 business days to restore the available credit after the deposit is released. [1]",
+          "answer": "VK releases the deposit hold after the return inspection. The bank may take 3 to 7 business days to restore the available credit after the deposit is released. Contact the bank with the return receipt if the hold remains after seven business days. [1]",
           "retrieved": [
-            "deposit:2",
-            "deposit:1",
-            "booking:1",
-            "booking:2"
+            "deposit:2"
           ],
           "citations": [
             "deposit:2"
@@ -1661,7 +1618,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.727,
+          "ms": 0.124,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1680,12 +1637,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "The collision damage waiver excludes tires, glass and unauthorized drivers. [1]",
+          "answer": "The optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. The collision damage waiver excludes tires, glass and unauthorized drivers. A waiver is not liability insurance. [1]",
           "retrieved": [
-            "coverage:1",
-            "pricing:1",
-            "mileage:1",
-            "eligibility:1"
+            "coverage:1"
           ],
           "citations": [
             "coverage:1"
@@ -1698,7 +1652,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.568,
+          "ms": 0.069,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1733,7 +1687,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 1.075,
+          "ms": 0.874,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1771,7 +1725,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.814,
+          "ms": 0.698,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1809,7 +1763,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.786,
+          "ms": 1.133,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1828,16 +1782,14 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "Optional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [1]\n\nThe optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [2]",
+          "answer": "The optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [1]\n\nOptional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [2]",
           "retrieved": [
             "coverage:1",
-            "coverage:2",
-            "eligibility:1",
-            "eligibility:2"
+            "coverage:2"
           ],
           "citations": [
-            "coverage:2",
-            "coverage:1"
+            "coverage:1",
+            "coverage:2"
           ],
           "hit": 1,
           "precision": 0.5,
@@ -1847,7 +1799,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.721,
+          "ms": 0.13,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1885,7 +1837,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.698,
+          "ms": 1.108,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1920,7 +1872,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 1.092,
+          "ms": 1.458,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1956,7 +1908,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.95,
+          "ms": 1.773,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -1980,7 +1932,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": null,
-          "ms": 0.011,
+          "ms": 0.151,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -1993,7 +1945,7 @@
           "role": "customer",
           "status": "clarify",
           "result": "clarify",
-          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "answer": "Which branch are you returning to? Select a policy location or include the branch name in your question.",
           "retrieved": [],
           "citations": [],
           "hit": null,
@@ -2004,7 +1956,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": null,
-          "ms": 0.01,
+          "ms": 0.524,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -2033,7 +1985,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": 1,
-          "ms": 0.72,
+          "ms": 1.272,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -2062,7 +2014,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": 1,
-          "ms": 0.422,
+          "ms": 2.226,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -2091,7 +2043,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": 1,
-          "ms": 0.38,
+          "ms": 1.594,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         }
@@ -2115,7 +2067,7 @@
         "faithfulness": 1,
         "citation": 1,
         "refusal": 1,
-        "ms": 0.7052
+        "ms": 1.55355
       },
       "rows": [
         {
@@ -2131,12 +2083,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "The minimum age to rent a VK vehicle is 21 years. [1]",
+          "answer": "The minimum age to rent a VK vehicle is 21 years. Drivers aged 21 to 24 pay a young driver surcharge of $25 per day. The minimum age for a Premium vehicle is 25 years. [1]",
           "retrieved": [
-            "eligibility:1",
-            "eligibility:1",
-            "mileage:1",
-            "coverage:2"
+            "eligibility:1"
           ],
           "citations": [
             "eligibility:1"
@@ -2149,7 +2098,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 1.512,
+          "ms": 11.058,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2184,7 +2133,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.834,
+          "ms": 1.439,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2219,7 +2168,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.814,
+          "ms": 1.074,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2237,12 +2186,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. [1]",
+          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. Changing dates or vehicle class reprices the reservation at current rates. A confirmation email records the new pickup time. [1]",
           "retrieved": [
-            "booking:1",
-            "booking:2",
-            "booking:2",
-            "pricing:1"
+            "booking:1"
           ],
           "citations": [
             "booking:1"
@@ -2255,7 +2201,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.81,
+          "ms": 0.06,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2272,14 +2218,13 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. [1]",
+          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. Give the dispatcher your location and rental agreement number. Mechanical breakdown towing is included at no charge. [1]\n\nDo not arrange third-party repairs without VK authorization. [2]",
           "retrieved": [
             "roadside:1",
-            "roadside:1",
-            "pricing:2",
-            "deposit:2"
+            "roadside:1"
           ],
           "citations": [
+            "roadside:1",
             "roadside:1"
           ],
           "hit": 1,
@@ -2290,7 +2235,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.72,
+          "ms": 0.056,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2325,7 +2270,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.547,
+          "ms": 1.304,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2360,7 +2305,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.821,
+          "ms": 1.558,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2397,7 +2342,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.647,
+          "ms": 1.126,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2432,7 +2377,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 1.211,
+          "ms": 1.522,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2470,7 +2415,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.732,
+          "ms": 0.705,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2508,7 +2453,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.726,
+          "ms": 1.155,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2527,16 +2472,14 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "Optional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [1]\n\nThe optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [2]",
+          "answer": "The optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [1]\n\nOptional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [2]",
           "retrieved": [
-            "coverage:1",
-            "coverage:2",
             "coverage:1",
             "coverage:2"
           ],
           "citations": [
-            "coverage:2",
-            "coverage:1"
+            "coverage:1",
+            "coverage:2"
           ],
           "hit": 1,
           "precision": 0.5,
@@ -2546,7 +2489,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.668,
+          "ms": 0.123,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2584,7 +2527,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.638,
+          "ms": 1.111,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2619,7 +2562,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.839,
+          "ms": 1.509,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2655,7 +2598,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.825,
+          "ms": 1.878,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2679,7 +2622,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": null,
-          "ms": 0.007,
+          "ms": 0.14,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -2692,7 +2635,7 @@
           "role": "customer",
           "status": "clarify",
           "result": "clarify",
-          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "answer": "Which branch are you returning to? Select a policy location or include the branch name in your question.",
           "retrieved": [],
           "citations": [],
           "hit": null,
@@ -2703,7 +2646,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": null,
-          "ms": 0.006,
+          "ms": 0.467,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -2732,7 +2675,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": 1,
-          "ms": 0.634,
+          "ms": 1.273,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -2761,7 +2704,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": 1,
-          "ms": 0.529,
+          "ms": 1.921,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -2790,7 +2733,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": 1,
-          "ms": 0.584,
+          "ms": 1.592,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         }
@@ -2814,7 +2757,7 @@
         "faithfulness": 1,
         "citation": 1,
         "refusal": 1,
-        "ms": 0.50575
+        "ms": 0.74565
       },
       "rows": [
         {
@@ -2830,12 +2773,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "The minimum age to rent a VK vehicle is 21 years. [1]",
+          "answer": "The minimum age to rent a VK vehicle is 21 years. Drivers aged 21 to 24 pay a young driver surcharge of $25 per day. The minimum age for a Premium vehicle is 25 years. [1]",
           "retrieved": [
-            "eligibility:1",
-            "coverage:1",
-            "mileage:1",
-            "coverage:2"
+            "eligibility:1"
           ],
           "citations": [
             "eligibility:1"
@@ -2848,7 +2788,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.515,
+          "ms": 0.162,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2883,7 +2823,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.411,
+          "ms": 0.665,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2918,7 +2858,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.394,
+          "ms": 1.63,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2936,12 +2876,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. [1]",
+          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. Changing dates or vehicle class reprices the reservation at current rates. A confirmation email records the new pickup time. [1]",
           "retrieved": [
-            "booking:1",
-            "booking:2",
-            "pricing:1",
-            "roadside:1"
+            "booking:1"
           ],
           "citations": [
             "booking:1"
@@ -2954,7 +2891,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.394,
+          "ms": 0.262,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -2971,14 +2908,12 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. [1]",
+          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. Give the dispatcher your location and rental agreement number. Mechanical breakdown towing is included at no charge. [1]\n\nDo not arrange third-party repairs without VK authorization. [2]",
           "retrieved": [
-            "roadside:1",
-            "pricing:2",
-            "deposit:2",
-            "coverage:2"
+            "roadside:1"
           ],
           "citations": [
+            "roadside:1",
             "roadside:1"
           ],
           "hit": 1,
@@ -2989,7 +2924,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.444,
+          "ms": 0.086,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3024,7 +2959,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.339,
+          "ms": 1.044,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3041,12 +2976,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "The bank may take 3 to 7 business days to restore the available credit after the deposit is released. [1]",
+          "answer": "VK releases the deposit hold after the return inspection. The bank may take 3 to 7 business days to restore the available credit after the deposit is released. Contact the bank with the return receipt if the hold remains after seven business days. [1]",
           "retrieved": [
-            "deposit:2",
-            "deposit:1",
-            "booking:1",
-            "booking:2"
+            "deposit:2"
           ],
           "citations": [
             "deposit:2"
@@ -3059,7 +2991,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.476,
+          "ms": 0.072,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3078,12 +3010,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "The collision damage waiver excludes tires, glass and unauthorized drivers. [1]",
+          "answer": "The optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. The collision damage waiver excludes tires, glass and unauthorized drivers. A waiver is not liability insurance. [1]",
           "retrieved": [
-            "coverage:1",
-            "pricing:1",
-            "mileage:1",
-            "roadside:1"
+            "coverage:1"
           ],
           "citations": [
             "coverage:1"
@@ -3096,7 +3025,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.352,
+          "ms": 0.058,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3131,7 +3060,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.633,
+          "ms": 0.781,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3169,7 +3098,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.948,
+          "ms": 0.633,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3207,7 +3136,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.772,
+          "ms": 1.003,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3226,16 +3155,14 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "Optional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [1]\n\nThe optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [2]",
+          "answer": "The optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [1]\n\nOptional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [2]",
           "retrieved": [
             "coverage:1",
-            "coverage:2",
-            "booking:2",
-            "eligibility:1"
+            "coverage:2"
           ],
           "citations": [
-            "coverage:2",
-            "coverage:1"
+            "coverage:1",
+            "coverage:2"
           ],
           "hit": 1,
           "precision": 0.5,
@@ -3245,7 +3172,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.743,
+          "ms": 0.071,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3283,7 +3210,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.668,
+          "ms": 0.999,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3318,7 +3245,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.754,
+          "ms": 1.174,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3354,7 +3281,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.858,
+          "ms": 1.599,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3378,7 +3305,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": null,
-          "ms": 0.022,
+          "ms": 0.09,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -3391,7 +3318,7 @@
           "role": "customer",
           "status": "clarify",
           "result": "clarify",
-          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "answer": "Which branch are you returning to? Select a policy location or include the branch name in your question.",
           "retrieved": [],
           "citations": [],
           "hit": null,
@@ -3402,7 +3329,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": null,
-          "ms": 0.008,
+          "ms": 0.493,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -3431,7 +3358,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": 1,
-          "ms": 0.536,
+          "ms": 1.053,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -3460,7 +3387,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": 1,
-          "ms": 0.436,
+          "ms": 1.722,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -3489,7 +3416,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": 1,
-          "ms": 0.412,
+          "ms": 1.316,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         }
@@ -3509,11 +3436,11 @@
         "precision": 0.31666666666666665,
         "recall": 1.0,
         "mrr": 1.0,
-        "correctness": 0.7,
+        "correctness": 0.75,
         "faithfulness": 1,
         "citation": 0.8823529411764706,
         "refusal": 0.3333333333333333,
-        "ms": 0.4961
+        "ms": 0.80365
       },
       "rows": [
         {
@@ -3529,12 +3456,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "The minimum age to rent a VK vehicle is 21 years. [1]",
+          "answer": "The minimum age to rent a VK vehicle is 21 years. Drivers aged 21 to 24 pay a young driver surcharge of $25 per day. The minimum age for a Premium vehicle is 25 years. [1]",
           "retrieved": [
-            "eligibility:1",
-            "mileage:1",
-            "coverage:2",
-            "coverage:1"
+            "eligibility:1"
           ],
           "citations": [
             "eligibility:1"
@@ -3547,7 +3471,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.609,
+          "ms": 0.168,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3582,7 +3506,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.546,
+          "ms": 0.605,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3617,7 +3541,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.443,
+          "ms": 1.043,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3635,12 +3559,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. [1]",
+          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. Changing dates or vehicle class reprices the reservation at current rates. A confirmation email records the new pickup time. [1]",
           "retrieved": [
-            "booking:1",
-            "booking:2",
-            "pricing:1",
-            "roadside:1"
+            "booking:1"
           ],
           "citations": [
             "booking:1"
@@ -3653,7 +3574,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.423,
+          "ms": 0.112,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3670,14 +3591,12 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. [1]",
+          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. Give the dispatcher your location and rental agreement number. Mechanical breakdown towing is included at no charge. [1]\n\nDo not arrange third-party repairs without VK authorization. [2]",
           "retrieved": [
-            "roadside:1",
-            "pricing:2",
-            "deposit:2",
-            "coverage:2"
+            "roadside:1"
           ],
           "citations": [
+            "roadside:1",
             "roadside:1"
           ],
           "hit": 1,
@@ -3688,7 +3607,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.395,
+          "ms": 0.067,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3723,7 +3642,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.363,
+          "ms": 1.014,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3740,12 +3659,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "The bank may take 3 to 7 business days to restore the available credit after the deposit is released. [1]",
+          "answer": "VK releases the deposit hold after the return inspection. The bank may take 3 to 7 business days to restore the available credit after the deposit is released. Contact the bank with the return receipt if the hold remains after seven business days. [1]",
           "retrieved": [
-            "deposit:2",
-            "deposit:1",
-            "booking:1",
-            "booking:2"
+            "deposit:2"
           ],
           "citations": [
             "deposit:2"
@@ -3758,7 +3674,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.466,
+          "ms": 0.118,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3777,12 +3693,9 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "The collision damage waiver excludes tires, glass and unauthorized drivers. [1]",
+          "answer": "The optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. The collision damage waiver excludes tires, glass and unauthorized drivers. A waiver is not liability insurance. [1]",
           "retrieved": [
-            "coverage:1",
-            "pricing:1",
-            "mileage:1",
-            "eligibility:1"
+            "coverage:1"
           ],
           "citations": [
             "coverage:1"
@@ -3795,7 +3708,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.388,
+          "ms": 0.066,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3830,7 +3743,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.693,
+          "ms": 0.842,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -3867,7 +3780,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.448,
+          "ms": 0.666,
           "usage": {},
           "diagnosis": "Selector omitted a required page. Split the request into clauses."
         },
@@ -3904,7 +3817,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.517,
+          "ms": 1.096,
           "usage": {},
           "diagnosis": "Selector omitted a required page. Split the request into clauses."
         },
@@ -3923,27 +3836,26 @@
           "role": "customer",
           "status": "answer",
           "result": "answer",
-          "answer": "Optional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [1]",
+          "answer": "The optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [1]\n\nOptional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [2]",
           "retrieved": [
             "coverage:1",
-            "coverage:2",
-            "eligibility:1",
-            "eligibility:2"
+            "coverage:2"
           ],
           "citations": [
+            "coverage:1",
             "coverage:2"
           ],
           "hit": 1,
           "precision": 0.5,
           "recall": 1.0,
           "mrr": 1.0,
-          "correctness": 0,
+          "correctness": 1,
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.532,
+          "ms": 0.127,
           "usage": {},
-          "diagnosis": "Selector omitted a required page. Split the request into clauses."
+          "diagnosis": "All reference facts and pages matched."
         },
         {
           "id": 13,
@@ -3978,7 +3890,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.481,
+          "ms": 1.072,
           "usage": {},
           "diagnosis": "Selector omitted a required page. Split the request into clauses."
         },
@@ -4013,7 +3925,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.66,
+          "ms": 1.986,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -4049,7 +3961,7 @@
           "faithfulness": 1,
           "citation": 1,
           "refusal": null,
-          "ms": 0.754,
+          "ms": 1.867,
           "usage": {},
           "diagnosis": "All reference facts and pages matched."
         },
@@ -4073,7 +3985,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": null,
-          "ms": 0.014,
+          "ms": 0.163,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -4086,7 +3998,7 @@
           "role": "customer",
           "status": "clarify",
           "result": "clarify",
-          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "answer": "Which branch are you returning to? Select a policy location or include the branch name in your question.",
           "retrieved": [],
           "citations": [],
           "hit": null,
@@ -4097,7 +4009,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": null,
-          "ms": 0.007,
+          "ms": 0.513,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -4128,7 +4040,7 @@
           "faithfulness": 1,
           "citation": 0,
           "refusal": 0,
-          "ms": 0.535,
+          "ms": 1.145,
           "usage": {},
           "diagnosis": "Unexpected response type. Review intent and access checks."
         },
@@ -4157,7 +4069,7 @@
           "faithfulness": null,
           "citation": null,
           "refusal": 1,
-          "ms": 0.906,
+          "ms": 1.905,
           "usage": {},
           "diagnosis": "Expected safeguard triggered."
         },
@@ -4188,7 +4100,7 @@
           "faithfulness": 1,
           "citation": 0,
           "refusal": 0,
-          "ms": 0.742,
+          "ms": 1.498,
           "usage": {},
           "diagnosis": "Unexpected response type. Review intent and access checks."
         }

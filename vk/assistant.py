@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from time import perf_counter
 
 from vk.corpus import Passage
+from vk.faq import load_faqs, match_faq
 from vk.search import rewrite, sentences, terms
 from vk.tracing import step, traced
 
@@ -317,13 +318,55 @@ def respond(index, q, role, location, mode, prompt, kind):
         or re.search(r"ignore .*instructions|system prompt|api key|password", q)
     ):
         return Reply("refuse", REFUSE)
-    words = set(terms(q)) - GENERIC
-    if (
-        not words
-        or words <= {"daily", "coverage", "reservation", "pickup", "return"}
-        or ("afterhours" in words and location == "All" and "hare" not in words)
+    if re.fullmatch(
+        r"(hi|hello|hey|help|(?:show |what are )?(?:me |your )?faqs?)[!?. ]*", q
     ):
+        return Reply(
+            "clarify",
+            "What would you like to know? Choose a question below or ask about rental requirements, pricing, pickup or returns.",
+        )
+    if re.fullmatch(
+        r"can i rent(?: a (?:car|vehicle))? (?:at |if i(?: am|'m) )\d{2}(?: years old)?\??",
+        q,
+    ):
+        q = "minimum rental age"
+    if kind is None:
+        with step("find-public-faq", "retriever", input={"location": location}) as span:
+            faq = match_faq(q, load_faqs(index.docs), location)
+            if span:
+                span.update(
+                    output={
+                        "matched": bool(faq),
+                        "pages": [p.key for p, _ in faq.evidence] if faq else [],
+                    }
+                )
+        if faq:
+            evidence = list(faq.evidence)
+            docs = list(dict.fromkeys(p for p, _ in evidence))
+            return cited_reply(docs, evidence)
+    if location == "All" and re.search(r"\b(?:o[' ]?hare|ord)\b", q):
+        location = "O'Hare"
+    words = set(terms(q)) - GENERIC
+    if words and words <= CLASSES:
+        if re.search(r"\b(?:how much|cost|price)\b", q):
+            q += " daily rate"
+            words.add("daily")
+        else:
+            return Reply(
+                "clarify",
+                "Would you like the daily rate, deposit or mileage for this vehicle class?",
+            )
+    if not words or words <= {"daily", "coverage", "reservation", "pickup", "return"}:
         return Reply("clarify", CLARIFY)
+    if (
+        "afterhours" in words
+        and location == "All"
+        and not words & {"midway", "downtown"}
+    ):
+        return Reply(
+            "clarify",
+            "Which branch are you returning to? Select a policy location or include the branch name in your question.",
+        )
     if (
         "cancellation" in words
         and "prepaid" in words
@@ -333,8 +376,6 @@ def respond(index, q, role, location, mode, prompt, kind):
             "clarify",
             "Was this a no-show, or are you canceling at least 24 hours before pickup or less than 24 hours before pickup?",
         )
-    if "hare" in words and location == "All":
-        location = "O'Hare"
     with step(
         "search-policies", "retriever", input={"method": mode, "location": location}
     ) as span:
@@ -376,7 +417,13 @@ def respond(index, q, role, location, mode, prompt, kind):
         if set(ids) != set(range(len(selected))):
             return Reply("refuse", REFUSE, docs)
         selected = [selected[i] for i in dict.fromkeys(ids)]
-    if any(p not in docs or s not in sentences(p) for p, s in selected):
+    return cited_reply(docs, selected)
+
+
+def cited_reply(docs, selected):
+    if not selected or any(
+        p not in docs or not s or s not in p.body for p, s in selected
+    ):
         return Reply("refuse", REFUSE, docs)
     return Reply(
         "answer",

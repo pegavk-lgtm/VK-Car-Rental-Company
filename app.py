@@ -15,6 +15,7 @@ from dotenv import load_dotenv
 from vk import ROOT
 from vk.assistant import ask, contextualize
 from vk.corpus import ingest
+from vk.faq import browse, load_faqs, match_faq, suggestions
 from vk.ledger import (
     BRANCHES,
     daily_records,
@@ -54,6 +55,8 @@ def build_index(hosted, model, chunks):
 
 def reset():
     ss.history = []
+    ss.pop("faq_topic", None)
+    ss.pop("faq_search", None)
     ss.session = str(uuid4())
 
 
@@ -306,54 +309,121 @@ def render_reply(reply):
     with st.chat_message("assistant"):
         st.write(reply.message.replace("$", "\\$"))
         for i, (p, _s) in enumerate(reply.evidence, 1):
-            with st.expander(f"[{i}] {p.title} · p. {p.page} · {p.section}"):
+            ref = f"FAQ {p.page}" if p.kind == "faq" else f"p. {p.page}"
+            with st.expander(f"[{i}] {p.title} · {ref} · {p.section}"):
                 st.text(p.body)
                 st.caption(f"{p.file} · Version {p.version} · {p.location}")
+        count = len(reply.retrieved)
         st.caption(
-            f"{reply.status.title()} · {reply.ms:,.1f} ms · {len(reply.retrieved)} passages reviewed"
+            f"{reply.status.title()} · {reply.ms:,.1f} ms · {count} {'passage' if count == 1 else 'passages'} reviewed"
         )
 
 
+def faq_browser(items, branch):
+    topics = list(dict.fromkeys(item.topic for item in items))
+    left, right = st.columns([1, 2])
+    topic = left.selectbox("FAQ topic", ["All topics", *topics], key="faq_topic")
+    search = right.text_input(
+        "Search FAQs",
+        placeholder="Try pets, debit card or receipt",
+        key="faq_search",
+        icon=":material/search:",
+        max_chars=120,
+    )
+    questions = browse(items, branch, topic, search)
+    if not questions:
+        st.info(
+            "No matching FAQs in this topic. Try another topic or ask VK in the chat below."
+        )
+        return None
+    if topic == "All topics" and not search.strip():
+        # Lead with common questions across the rental journey.
+        popular = [item.question for item in items if item.popular]
+        questions.sort(key=lambda q: q not in popular)
+    with st.container(height=260, border=False):
+        cols = st.columns(2)
+        for i, question in enumerate(questions):
+            if cols[i % 2].button(
+                question,
+                key=f"faq_{question}",
+                icon=":material/arrow_forward:",
+                type="tertiary",
+            ):
+                return question
+    return None
+
+
 def assistant():
-    hero("Ask VK", "POLICY ASSISTANT", "Find answers with quotes from VK documents.")
+    hero(
+        "Ask VK",
+        "POLICY ASSISTANT",
+        "Browse rental FAQs or ask a question to see the supporting VK policy.",
+    )
     locations, clear = st.columns([3, 1], vertical_alignment="bottom")
     branch = locations.selectbox("Policy location", ["All"] + BRANCHES, on_change=reset)
     clear.button("New chat", icon=":material/add:", on_click=reset, width="stretch")
     st.caption(
         f"{role.title()} access · {'Hosted search' if hosted else 'Local search'} · Fictional policies for demonstration. Leave personal information out of questions."
     )
-    choice = None
-    if not ss.history:
-        for col, example in zip(
-            st.columns(3),
-            [
-                "What is the SUV daily rate and deposit?",
-                "What does the CDW exclude?",
-                "How do I contact roadside assistance?",
-            ],
-            strict=True,
-        ):
-            if col.button(example, width="stretch"):
-                choice = example
+    try:
+        docs = tuple(ingest())
+        items = load_faqs(docs)
+    except (OSError, ValueError, KeyError):
+        st.error(
+            "Unable to load VK policies or FAQs. Check the document manifest and FAQ file."
+        )
+        return
+    count = sum(branch == "All" or item.available(branch) for item in items)
+    with st.expander(
+        f"Frequently asked questions ({count})",
+        expanded=not ss.history,
+        icon=":material/help:",
+    ):
+        choice = faq_browser(items, branch)
     for question, reply in ss.history:
         with st.chat_message("user"):
             st.text(question)
         render_reply(reply)
+    if ss.history and ss.history[-1][1].status in {"refuse", "clarify"}:
+        recommended = (
+            suggestions(ss.history[-1][0], items, branch)
+            or [
+                item.question
+                for item in items
+                if item.popular and item.available(branch)
+            ][:3]
+        )
+        if recommended:
+            st.caption("Try one of these questions")
+            for question in recommended:
+                if st.button(
+                    question,
+                    key=f"suggest_{question}",
+                    type="tertiary",
+                    icon=":material/arrow_forward:",
+                ):
+                    choice = question
     q = (
-        st.chat_input("Ask about pricing, mileage, insurance or pickup…", max_chars=500)
+        st.chat_input(
+            "Ask about pricing, mileage, insurance or pickup…",
+            max_chars=500,
+            key="ask_vk_input",
+        )
         or choice
     )
     if q:
         with st.spinner("Checking policy documents…"):
             try:
-                docs = tuple(ingest())
-                index = build_index(hosted, config[3], docs)
+                # Public FAQ lookups work even when hosted credentials are unavailable.
+                query = q if choice else contextualize(q, ss.history)
+                use_cloud = hosted and match_faq(query, items, branch) is None
+                index = build_index(use_cloud, config[3], docs)
                 reply = ask(
                     index,
-                    contextualize(q, ss.history),
+                    query,
                     role,
                     branch,
-                    mode="rerank" if hosted else config[0],
+                    mode="rerank" if use_cloud else config[0],
                     monitor=Monitor.configured(ss.session),
                 )
             except Exception:

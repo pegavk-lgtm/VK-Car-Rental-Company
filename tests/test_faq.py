@@ -1,0 +1,100 @@
+"""Public FAQ answers, evidence, permissions and the Ask VK interface."""
+
+import json
+from dataclasses import replace
+
+import pytest
+
+from vk import ROOT
+from vk.assistant import ask
+from vk.corpus import ingest, visible
+from vk.faq import FILE, browse, load_faqs, match_faq
+from vk.search import Index
+
+
+@pytest.fixture(scope="module")
+def index():
+    return Index(ingest(), "character")
+
+
+def test_every_public_faq_and_alias(index):
+    rows = json.loads(FILE.read_text(encoding="utf8"))
+    items = load_faqs(index.docs)
+    assert len(items) == len(rows) >= 60
+    assert len({item.question for item in items}) == len(rows)
+    for item, row in zip(items, rows, strict=True):
+        for form in [item.question, *row["aliases"]]:
+            result = ask(index, form)
+            assert result.status == "answer", form
+            assert tuple(result.evidence) == item.evidence, form
+            assert all(
+                visible(p, "customer", item.location)
+                and quote in p.body
+                and quote in result.message
+                for p, quote in result.evidence
+            )
+            assert "[1]" in result.message
+
+
+@pytest.mark.parametrize(
+    ("question", "phrase"),
+    [
+        ("Can I rent if I'm 22?", "$25"),
+        ("How much does it cost to rent an SUV?", "$85"),
+        ("Are dogs allowed in the car?", "carrier"),
+        ("May I get my receipt?", "itemized receipt"),
+        ("What is your cancellation policy?", "24 hours"),
+        ("Can I add my wife as a driver?", "attend pickup"),
+        ("How can I extend the rental?", "extension"),
+        ("What if I am in an accident?", "incident"),
+        ("How do I get a reciept?", "itemized receipt"),
+    ],
+)
+def test_typed_questions(index, question, phrase):
+    reply = ask(index, question)
+    assert reply.status == "answer" and phrase in reply.message, reply.message
+
+
+def test_visibility_and_evidence(index):
+    items = load_faqs(index.docs)
+    ohare = next(item for item in items if item.location == "O'Hare")
+    assert not browse(items, "Midway", "All topics", "after hours")
+    assert ask(index, "Can I return after hours?").status == "clarify"
+    assert (
+        "garage B" in ask(index, "Can I return after hours?", location="O'Hare").message
+    )
+    assert "garage B" not in ask(index, ohare.question, location="Midway").message
+    assert ask(index, "Can I bring a dog?", kind="manual").status == "refuse"
+    assert ask(index, "How much is the pet cleaning fee?").status != "answer"
+    for change in ({"body": "Superseded."}, {"role": "staff"}):
+        revised = load_faqs(
+            [replace(p, **change) if p.id == "deposit" else p for p in index.docs]
+        )
+        assert match_faq("How much is the deposit?", revised, "All") is None
+
+
+def test_browse_and_chat(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setenv("VK_MODE", "local")
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "")
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=25).run()
+    app.segmented_control[0].set_value("Ask VK").run()
+    app.selectbox(key="faq_topic").select("Vehicles and extras").run()
+    app.text_input(key="faq_search").set_value("dog").run()
+    app.button(key="faq_Can I bring a pet?").click().run()
+    assert not app.exception and len(app.chat_message) == 2
+    assert "carrier" in app.session_state["history"][-1][1].message
+    app.chat_input[0].set_value("Where can I get a receipt?").run()
+    assert "itemized receipt" in app.session_state["history"][-1][1].message
+    app.chat_input[0].set_value("Can my dog drive to Mars?").run()
+    assert app.session_state["history"][-1][1].status == "refuse"
+    assert any((b.key or "").startswith("suggest_") for b in app.button)
+    next(b for b in app.button if b.label == "New chat").click().run()
+    assert not app.exception and not app.session_state["history"]
+    assert not app.text_input(key="faq_search").value
+    assert app.selectbox(key="faq_topic").value == "All topics"
+    monkeypatch.setenv("VK_MODE", "hosted")
+    monkeypatch.setenv("VOYAGE_API_KEY", "")
+    app.chat_input[0].set_value("Can I bring my dog?").run()
+    assert not app.error and "carrier" in app.session_state["history"][-1][1].message

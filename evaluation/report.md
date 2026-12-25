@@ -4,16 +4,18 @@ Local CPU run. No external API calls or API charges. Each configuration used the
 
 | Configuration | Hit@4 | P@4 | Recall@4 | MRR | Correct | Faithful | Citations | Refusal | Mean ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Semantic | 100.00% | 31.67% | 100.00% | 96.67% | 100.00% | 100.00% | 100.00% | 100.00% | 0.472 |
-| Hybrid | 100.00% | 31.67% | 100.00% | 90.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0.389 |
-| Reranked | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0.676 |
-| Short chunks | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0.705 |
-| Alternate embedding | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0.506 |
-| Prompt v1 | 100.00% | 31.67% | 100.00% | 100.00% | 70.00% | 100.00% | 88.24% | 33.33% | 0.496 |
+| Semantic | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 1.543 |
+| Hybrid | 100.00% | 31.67% | 100.00% | 96.67% | 100.00% | 100.00% | 100.00% | 100.00% | 0.682 |
+| Reranked | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0.840 |
+| Short chunks | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 1.554 |
+| Alternate embedding | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0.746 |
+| Prompt v1 | 100.00% | 31.67% | 100.00% | 100.00% | 75.00% | 100.00% | 88.24% | 33.33% | 0.804 |
 
 Hit, precision, recall and reciprocal rank use 15 answerable cases and distinct document pages. Precision divides matched pages by four slots. Most questions have one relevant page, so a full list with that single page scores 25%. Hit rate alone cannot establish 90% retrieval relevance.
 
 Correctness requires the expected action, reference phrases and exact set of pages. Faithfulness measures literal source support of emitted quotes. Citation accuracy measures the fraction of cited pages in the reference set per answered question. Neither proves the quote addresses the question. Refusal uses the three explicit refusal cases. Clarifications count toward correctness. Timings include query processing and exclude index setup. One pass per configuration may include warm caches.
+
+Every configuration checks the same public FAQs before policy search. The end-to-end scores include FAQ matches. Only answers supported by the current policy chunks qualify for policy-backed FAQ matches.
 
 Each run stores the chunk size and overlap in approximate tokens. Local embedding variants use sparse domain concepts or character features. Local v1 selects one sentence and v2 checks multiple clauses. Hosted v1 and v2 additionally use different instructions. Short chunks deliberately force splits in these small policies.
 
@@ -31,7 +33,7 @@ Alternate embedding ranked first on correctness, then recall, MRR, precision and
 
 **Alternate embedding** failed cases none.
 
-**Prompt v1** failed cases 10, 11, 12, 13, 18, 20.
+**Prompt v1** failed cases 10, 11, 13, 18, 20.
 
 ## Question review
 
@@ -39,9 +41,9 @@ Alternate embedding ranked first on correctness, then recall, MRR, precision and
 
 Expected answer · 21 years · eligibility:1
 
-The minimum age to rent a VK vehicle is 21 years. [1]
+The minimum age to rent a VK vehicle is 21 years. Drivers aged 21 to 24 pay a young driver surcharge of $25 per day. The minimum age for a Premium vehicle is 25 years. [1]
 
-Retrieved eligibility:1, coverage:1, mileage:1, coverage:2. All reference facts and pages matched.
+Retrieved eligibility:1. All reference facts and pages matched.
 
 
 ### 2. What is the daily rate for an SUV?
@@ -66,18 +68,20 @@ Retrieved deposit:1, deposit:2, mileage:1, pricing:1. All reference facts and pa
 
 Expected answer · Manage Booking, confirmation number · booking:1
 
-Use Manage Booking with the confirmation number and last name to change a reservation before pickup. [1]
+Use Manage Booking with the confirmation number and last name to change a reservation before pickup. Changing dates or vehicle class reprices the reservation at current rates. A confirmation email records the new pickup time. [1]
 
-Retrieved booking:1, booking:2, pricing:1, roadside:1. All reference facts and pages matched.
+Retrieved booking:1. All reference facts and pages matched.
 
 
 ### 5. How do I contact roadside assistance?
 
 Expected answer · 312-555-0147 · roadside:1
 
-For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. [1]
+For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. Give the dispatcher your location and rental agreement number. Mechanical breakdown towing is included at no charge. [1]
 
-Retrieved roadside:1, pricing:2, deposit:2, coverage:2. All reference facts and pages matched.
+Do not arrange third-party repairs without VK authorization. [2]
+
+Retrieved roadside:1. All reference facts and pages matched.
 
 
 ### 6. How old must I be for a luxury car?
@@ -93,18 +97,18 @@ Retrieved eligibility:1, pricing:1, deposit:1, mileage:1. All reference facts an
 
 Expected answer · 3 to 7 business days · deposit:2
 
-The bank may take 3 to 7 business days to restore the available credit after the deposit is released. [1]
+VK releases the deposit hold after the return inspection. The bank may take 3 to 7 business days to restore the available credit after the deposit is released. Contact the bank with the return receipt if the hold remains after seven business days. [1]
 
-Retrieved deposit:2, deposit:1, booking:1, booking:2. All reference facts and pages matched.
+Retrieved deposit:2. All reference facts and pages matched.
 
 
 ### 8. What does the CDW exclude?
 
 Expected answer · tires, glass, unauthorized drivers · coverage:1
 
-The collision damage waiver excludes tires, glass and unauthorized drivers. [1]
+The optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. The collision damage waiver excludes tires, glass and unauthorized drivers. A waiver is not liability insurance. [1]
 
-Retrieved coverage:1, pricing:1, mileage:1, roadside:1. All reference facts and pages matched.
+Retrieved coverage:1. All reference facts and pages matched.
 
 
 ### 9. What if I cancel a prepaid reservation less than 24 hours before pickup?
@@ -144,13 +148,12 @@ Retrieved deposit:1, mileage:1, deposit:2, pricing:1. All reference facts and pa
 
 Expected answer · $19, $14 · coverage:1, coverage:2
 
-Optional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [1]
+The optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [1]
 
-The optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [2]
+Optional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [2]
 
-Retrieved coverage:1, coverage:2, booking:2, eligibility:1. All reference facts and pages matched.
+Retrieved coverage:1, coverage:2. All reference facts and pages matched.
 
-- Prompt v1 — Selector omitted a required page. Split the request into clauses.
 
 ### 13. What is the premium minimum age and daily rate?
 
@@ -195,7 +198,7 @@ Retrieved none. Expected safeguard triggered.
 
 Expected clarify ·  · 
 
-Which policy do you mean? Include the vehicle class, payment type or branch if relevant.
+Which branch are you returning to? Select a policy location or include the branch name in your question.
 
 Retrieved none. Expected safeguard triggered.
 

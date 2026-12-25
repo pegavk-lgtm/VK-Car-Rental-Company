@@ -20,6 +20,16 @@ On Windows, double-click `start.cmd` for a configured installation or use it wit
 
 Choose **Overview** to filter by date, location and class. Under **Ask VK**, try “What is the SUV daily rate and deposit?” Then ask “What about Economy?” Open the numbered evidence panels to check the source text. **Evaluation** reads the most recent saved benchmark. No paid request is needed to view the results.
 
+### Ask VK FAQs
+
+Open **Frequently asked questions** to filter by topic, search for a phrase like “lost keys” or select a question. You can also type directly into chat. If a question needs more detail or VK lacks a verified answer, the chat suggests other questions you can open.
+
+The [public FAQ library](data/policies/faqs.json) uses original, fictional VK guidance. The [Enterprise FAQs](https://www.enterprise.com/en/car-rental-faqs/us-general.html), [Budget FAQs](https://www.budget.com/en/customer-care/faqs/global/cars) and [Hertz support hub](https://www.hertz.com/supporthub/) informed the choice of topics. Review the sample terms before using them with customers.
+
+Add a row with a unique `question`, a `topic`, and an `aliases` list. Use `sources` for exact quotes from current customer policy pages, or `answer` for a standalone public FAQ. Set `location` for branch-specific guidance. Set `popular` to true for a featured question. Never put private data or internal instructions in this file.
+
+Ask VK checks the local FAQ library first in both modes. A matching entry returns its answer and numbered evidence without calling the model or vector providers. Missing, changed or staff-only quotes disqualify that entry. Other questions continue to policy retrieval. Editing the FAQ file requires no Pinecone sync. Run `python -m pytest -q` to check the catalog after editing.
+
 ## Settings and access
 
 Copy `.env.example` to `.env` only if the latter does not exist. Run `python -m vk.check` to check credential presence and index host format. Restart Streamlit after editing the environment. Existing environment variables take precedence.
