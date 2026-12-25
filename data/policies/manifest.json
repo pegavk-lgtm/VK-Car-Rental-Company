@@ -1,0 +1,110 @@
+[
+  {
+    "id": "eligibility",
+    "title": "Driver eligibility",
+    "role": "customer",
+    "file": "eligibility.md",
+    "version": 1,
+    "location": "All",
+    "kind": "policy"
+  },
+  {
+    "id": "pricing",
+    "title": "Rates and vehicle classes",
+    "role": "customer",
+    "file": "pricing.md",
+    "version": 1,
+    "location": "All",
+    "kind": "policy"
+  },
+  {
+    "id": "deposit",
+    "title": "Payment and deposits",
+    "role": "customer",
+    "file": "deposit.md",
+    "version": 1,
+    "location": "All",
+    "kind": "policy"
+  },
+  {
+    "id": "mileage",
+    "title": "Mileage limits",
+    "role": "customer",
+    "file": "mileage.md",
+    "version": 1,
+    "location": "All",
+    "kind": "policy"
+  },
+  {
+    "id": "coverage",
+    "title": "Optional protection",
+    "role": "customer",
+    "file": "coverage.md",
+    "version": 1,
+    "location": "All",
+    "kind": "policy"
+  },
+  {
+    "id": "booking",
+    "title": "Reservations and cancellations",
+    "role": "customer",
+    "file": "booking.md",
+    "version": 1,
+    "location": "All",
+    "kind": "policy"
+  },
+  {
+    "id": "roadside",
+    "title": "Roadside assistance",
+    "role": "customer",
+    "file": "roadside.md",
+    "version": 1,
+    "location": "All",
+    "kind": "policy"
+  },
+  {
+    "id": "onboarding",
+    "title": "Employee onboarding",
+    "role": "staff",
+    "file": "onboarding.md",
+    "version": 1,
+    "location": "All",
+    "kind": "manual"
+  },
+  {
+    "id": "hr",
+    "title": "People handbook",
+    "role": "staff",
+    "file": "hr.md",
+    "version": 1,
+    "location": "All",
+    "kind": "manual"
+  },
+  {
+    "id": "compliance",
+    "title": "Data compliance manual",
+    "role": "staff",
+    "file": "compliance.md",
+    "version": 1,
+    "location": "All",
+    "kind": "manual"
+  },
+  {
+    "id": "operations",
+    "title": "Rental operations manual",
+    "role": "staff",
+    "file": "operations.md",
+    "version": 1,
+    "location": "All",
+    "kind": "manual"
+  },
+  {
+    "id": "ohare",
+    "title": "Airport return instructions",
+    "role": "customer",
+    "file": "ohare.md",
+    "version": 1,
+    "location": "O'Hare",
+    "kind": "policy"
+  }
+]

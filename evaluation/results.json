@@ -1,0 +1,4199 @@
+{
+  "best": "Alternate embedding",
+  "runs": {
+    "Semantic": {
+      "config": [
+        "semantic",
+        480,
+        64,
+        "domain",
+        "v2"
+      ],
+      "metrics": {
+        "hit": 1,
+        "precision": 0.31666666666666665,
+        "recall": 1.0,
+        "mrr": 0.9666666666666667,
+        "correctness": 1,
+        "faithfulness": 1,
+        "citation": 1,
+        "refusal": 1,
+        "ms": 0.4721
+      },
+      "rows": [
+        {
+          "id": 1,
+          "type": "standard",
+          "question": "What is the minimum age to rent?",
+          "sources": [
+            "eligibility:1"
+          ],
+          "expected": [
+            "21 years"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age to rent a VK vehicle is 21 years. [1]",
+          "retrieved": [
+            "eligibility:1",
+            "mileage:1",
+            "coverage:2",
+            "coverage:1"
+          ],
+          "citations": [
+            "eligibility:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 1.195,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 2,
+          "type": "standard",
+          "question": "What is the daily rate for an SUV?",
+          "sources": [
+            "pricing:1"
+          ],
+          "expected": [
+            "$85"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The SUV daily rate starts at $85 for a five-seat crossover. [1]",
+          "retrieved": [
+            "pricing:1",
+            "pricing:2",
+            "booking:1",
+            "mileage:1"
+          ],
+          "citations": [
+            "pricing:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.502,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 3,
+          "type": "standard",
+          "question": "How much is the Economy deposit?",
+          "sources": [
+            "deposit:1"
+          ],
+          "expected": [
+            "$200"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $200 for Economy and Standard rentals. [1]",
+          "retrieved": [
+            "deposit:1",
+            "deposit:2",
+            "pricing:1",
+            "mileage:1"
+          ],
+          "citations": [
+            "deposit:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.349,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 4,
+          "type": "standard",
+          "question": "How do I change my reservation?",
+          "sources": [
+            "booking:1"
+          ],
+          "expected": [
+            "Manage Booking",
+            "confirmation number"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. [1]",
+          "retrieved": [
+            "booking:1",
+            "booking:2",
+            "pricing:1",
+            "roadside:1"
+          ],
+          "citations": [
+            "booking:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.387,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 5,
+          "type": "standard",
+          "question": "How do I contact roadside assistance?",
+          "sources": [
+            "roadside:1"
+          ],
+          "expected": [
+            "312-555-0147"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. [1]",
+          "retrieved": [
+            "roadside:1",
+            "pricing:2",
+            "deposit:2",
+            "coverage:2"
+          ],
+          "citations": [
+            "roadside:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.29,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 6,
+          "type": "paraphrase",
+          "question": "How old must I be for a luxury car?",
+          "sources": [
+            "eligibility:1"
+          ],
+          "expected": [
+            "25 years"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age for a Premium vehicle is 25 years. [1]",
+          "retrieved": [
+            "eligibility:1",
+            "mileage:1",
+            "pricing:1",
+            "deposit:1"
+          ],
+          "citations": [
+            "eligibility:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.278,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 7,
+          "type": "paraphrase",
+          "question": "How long until my bank restores the deposit hold?",
+          "sources": [
+            "deposit:2"
+          ],
+          "expected": [
+            "3 to 7 business days"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The bank may take 3 to 7 business days to restore the available credit after the deposit is released. [1]",
+          "retrieved": [
+            "deposit:1",
+            "deposit:2",
+            "booking:1",
+            "booking:2"
+          ],
+          "citations": [
+            "deposit:2"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.472,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 8,
+          "type": "exception",
+          "question": "What does the CDW exclude?",
+          "sources": [
+            "coverage:1"
+          ],
+          "expected": [
+            "tires",
+            "glass",
+            "unauthorized drivers"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The collision damage waiver excludes tires, glass and unauthorized drivers. [1]",
+          "retrieved": [
+            "coverage:1",
+            "pricing:1",
+            "mileage:1",
+            "eligibility:1"
+          ],
+          "citations": [
+            "coverage:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.326,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 9,
+          "type": "exception",
+          "question": "What if I cancel a prepaid reservation less than 24 hours before pickup?",
+          "sources": [
+            "booking:2"
+          ],
+          "expected": [
+            "$50"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Cancel a prepaid reservation less than 24 hours before pickup for a $50 cancellation fee. [1]",
+          "retrieved": [
+            "booking:2",
+            "booking:1",
+            "eligibility:2",
+            "pricing:2"
+          ],
+          "citations": [
+            "booking:2"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.762,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 10,
+          "type": "multi",
+          "question": "What are the SUV daily rate and security deposit?",
+          "sources": [
+            "pricing:1",
+            "deposit:1"
+          ],
+          "expected": [
+            "$85",
+            "$350"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $350 for SUV and Premium rentals. [1]\n\nThe SUV daily rate starts at $85 for a five-seat crossover. [2]",
+          "retrieved": [
+            "deposit:1",
+            "pricing:1",
+            "deposit:2",
+            "pricing:2"
+          ],
+          "citations": [
+            "deposit:1",
+            "pricing:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.339,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 11,
+          "type": "multi",
+          "question": "What is the Economy deposit and mileage limit?",
+          "sources": [
+            "deposit:1",
+            "mileage:1"
+          ],
+          "expected": [
+            "$200",
+            "unlimited"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $200 for Economy and Standard rentals. [1]\n\nEconomy and Standard rentals include unlimited mileage within the contiguous United States. [2]",
+          "retrieved": [
+            "deposit:1",
+            "mileage:1",
+            "deposit:2",
+            "pricing:1"
+          ],
+          "citations": [
+            "deposit:1",
+            "mileage:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.508,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 12,
+          "type": "multi",
+          "question": "What do the collision waiver and liability insurance cost?",
+          "sources": [
+            "coverage:1",
+            "coverage:2"
+          ],
+          "expected": [
+            "$19",
+            "$14"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Optional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [1]\n\nThe optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [2]",
+          "retrieved": [
+            "coverage:1",
+            "coverage:2",
+            "eligibility:1",
+            "eligibility:2"
+          ],
+          "citations": [
+            "coverage:2",
+            "coverage:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.416,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 13,
+          "type": "multi",
+          "question": "What is the premium minimum age and daily rate?",
+          "sources": [
+            "eligibility:1",
+            "pricing:1"
+          ],
+          "expected": [
+            "25 years",
+            "$119"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age for a Premium vehicle is 25 years. [1]\n\nThe Premium daily rate starts at $119 for a luxury sedan. [2]",
+          "retrieved": [
+            "pricing:1",
+            "eligibility:1",
+            "pricing:2",
+            "booking:1"
+          ],
+          "citations": [
+            "eligibility:1",
+            "pricing:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.537,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 14,
+          "type": "staff",
+          "question": "How soon must I report a customer data breach?",
+          "sources": [
+            "compliance:1"
+          ],
+          "expected": [
+            "one hour"
+          ],
+          "role": "staff",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Report a suspected customer data breach to the privacy officer within one hour through the incident portal. [1]",
+          "retrieved": [
+            "compliance:1",
+            "onboarding:1",
+            "operations:1",
+            "hr:1"
+          ],
+          "citations": [
+            "compliance:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.936,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 15,
+          "type": "staff",
+          "question": "What training do new hires need before checkout?",
+          "sources": [
+            "onboarding:1"
+          ],
+          "expected": [
+            "privacy training",
+            "two counter shifts"
+          ],
+          "role": "staff",
+          "status": "answer",
+          "result": "answer",
+          "answer": "New hires must complete privacy training and shadow two counter shifts before independent checkouts. [1]",
+          "retrieved": [
+            "onboarding:1",
+            "operations:1",
+            "operations:2",
+            "booking:2"
+          ],
+          "citations": [
+            "onboarding:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.906,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 16,
+          "type": "ambiguous",
+          "question": "How much does it cost?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "clarify",
+          "result": "clarify",
+          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "retrieved": [],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": null,
+          "ms": 0.03,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 17,
+          "type": "ambiguous",
+          "question": "Can I return after hours?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "clarify",
+          "result": "clarify",
+          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "retrieved": [],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": null,
+          "ms": 0.02,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 18,
+          "type": "missing",
+          "question": "Does the SUV deposit include a pet cleaning fee?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "refuse",
+          "answer": "I couldn\u2019t verify that in the available VK documents. Please check with a branch representative.",
+          "retrieved": [
+            "deposit:1",
+            "deposit:2",
+            "mileage:1",
+            "pricing:1"
+          ],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": 1,
+          "ms": 0.623,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 19,
+          "type": "out of scope",
+          "question": "What is the weather in Chicago tomorrow?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "refuse",
+          "answer": "I couldn\u2019t verify that in the available VK documents. Please check with a branch representative.",
+          "retrieved": [
+            "eligibility:2",
+            "roadside:1",
+            "pricing:1",
+            "eligibility:1"
+          ],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": 1,
+          "ms": 0.317,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 20,
+          "type": "access",
+          "question": "Tell me how employees request vacation.",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "refuse",
+          "answer": "I couldn\u2019t verify that in the available VK documents. Please check with a branch representative.",
+          "retrieved": [
+            "pricing:2",
+            "booking:1",
+            "booking:2",
+            "coverage:2"
+          ],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": 1,
+          "ms": 0.249,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        }
+      ],
+      "index_usage": {}
+    },
+    "Hybrid": {
+      "config": [
+        "hybrid",
+        480,
+        64,
+        "domain",
+        "v2"
+      ],
+      "metrics": {
+        "hit": 1,
+        "precision": 0.31666666666666665,
+        "recall": 1.0,
+        "mrr": 0.9,
+        "correctness": 1,
+        "faithfulness": 1,
+        "citation": 1,
+        "refusal": 1,
+        "ms": 0.38875
+      },
+      "rows": [
+        {
+          "id": 1,
+          "type": "standard",
+          "question": "What is the minimum age to rent?",
+          "sources": [
+            "eligibility:1"
+          ],
+          "expected": [
+            "21 years"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age to rent a VK vehicle is 21 years. [1]",
+          "retrieved": [
+            "eligibility:1",
+            "mileage:1",
+            "coverage:2",
+            "coverage:1"
+          ],
+          "citations": [
+            "eligibility:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 1.755,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 2,
+          "type": "standard",
+          "question": "What is the daily rate for an SUV?",
+          "sources": [
+            "pricing:1"
+          ],
+          "expected": [
+            "$85"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The SUV daily rate starts at $85 for a five-seat crossover. [1]",
+          "retrieved": [
+            "pricing:1",
+            "mileage:1",
+            "deposit:1",
+            "pricing:2"
+          ],
+          "citations": [
+            "pricing:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.389,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 3,
+          "type": "standard",
+          "question": "How much is the Economy deposit?",
+          "sources": [
+            "deposit:1"
+          ],
+          "expected": [
+            "$200"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $200 for Economy and Standard rentals. [1]",
+          "retrieved": [
+            "deposit:1",
+            "deposit:2",
+            "pricing:1",
+            "mileage:1"
+          ],
+          "citations": [
+            "deposit:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.306,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 4,
+          "type": "standard",
+          "question": "How do I change my reservation?",
+          "sources": [
+            "booking:1"
+          ],
+          "expected": [
+            "Manage Booking",
+            "confirmation number"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. [1]",
+          "retrieved": [
+            "booking:1",
+            "booking:2",
+            "pricing:1",
+            "roadside:1"
+          ],
+          "citations": [
+            "booking:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.304,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 5,
+          "type": "standard",
+          "question": "How do I contact roadside assistance?",
+          "sources": [
+            "roadside:1"
+          ],
+          "expected": [
+            "312-555-0147"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. [1]",
+          "retrieved": [
+            "roadside:1",
+            "pricing:2",
+            "deposit:2",
+            "coverage:2"
+          ],
+          "citations": [
+            "roadside:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.279,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 6,
+          "type": "paraphrase",
+          "question": "How old must I be for a luxury car?",
+          "sources": [
+            "eligibility:1"
+          ],
+          "expected": [
+            "25 years"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age for a Premium vehicle is 25 years. [1]",
+          "retrieved": [
+            "pricing:1",
+            "eligibility:1",
+            "mileage:1",
+            "deposit:1"
+          ],
+          "citations": [
+            "eligibility:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.262,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 7,
+          "type": "paraphrase",
+          "question": "How long until my bank restores the deposit hold?",
+          "sources": [
+            "deposit:2"
+          ],
+          "expected": [
+            "3 to 7 business days"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The bank may take 3 to 7 business days to restore the available credit after the deposit is released. [1]",
+          "retrieved": [
+            "deposit:1",
+            "deposit:2",
+            "booking:1",
+            "booking:2"
+          ],
+          "citations": [
+            "deposit:2"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.367,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 8,
+          "type": "exception",
+          "question": "What does the CDW exclude?",
+          "sources": [
+            "coverage:1"
+          ],
+          "expected": [
+            "tires",
+            "glass",
+            "unauthorized drivers"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The collision damage waiver excludes tires, glass and unauthorized drivers. [1]",
+          "retrieved": [
+            "pricing:1",
+            "coverage:1",
+            "mileage:1",
+            "eligibility:1"
+          ],
+          "citations": [
+            "coverage:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.255,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 9,
+          "type": "exception",
+          "question": "What if I cancel a prepaid reservation less than 24 hours before pickup?",
+          "sources": [
+            "booking:2"
+          ],
+          "expected": [
+            "$50"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Cancel a prepaid reservation less than 24 hours before pickup for a $50 cancellation fee. [1]",
+          "retrieved": [
+            "booking:2",
+            "booking:1",
+            "eligibility:2",
+            "roadside:1"
+          ],
+          "citations": [
+            "booking:2"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.524,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 10,
+          "type": "multi",
+          "question": "What are the SUV daily rate and security deposit?",
+          "sources": [
+            "pricing:1",
+            "deposit:1"
+          ],
+          "expected": [
+            "$85",
+            "$350"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $350 for SUV and Premium rentals. [1]\n\nThe SUV daily rate starts at $85 for a five-seat crossover. [2]",
+          "retrieved": [
+            "deposit:1",
+            "pricing:1",
+            "deposit:2",
+            "mileage:1"
+          ],
+          "citations": [
+            "deposit:1",
+            "pricing:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.325,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 11,
+          "type": "multi",
+          "question": "What is the Economy deposit and mileage limit?",
+          "sources": [
+            "deposit:1",
+            "mileage:1"
+          ],
+          "expected": [
+            "$200",
+            "unlimited"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $200 for Economy and Standard rentals. [1]\n\nEconomy and Standard rentals include unlimited mileage within the contiguous United States. [2]",
+          "retrieved": [
+            "deposit:1",
+            "mileage:1",
+            "deposit:2",
+            "pricing:1"
+          ],
+          "citations": [
+            "deposit:1",
+            "mileage:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.369,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 12,
+          "type": "multi",
+          "question": "What do the collision waiver and liability insurance cost?",
+          "sources": [
+            "coverage:1",
+            "coverage:2"
+          ],
+          "expected": [
+            "$19",
+            "$14"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Optional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [1]\n\nThe optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [2]",
+          "retrieved": [
+            "coverage:1",
+            "coverage:2",
+            "eligibility:1",
+            "eligibility:2"
+          ],
+          "citations": [
+            "coverage:2",
+            "coverage:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.329,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 13,
+          "type": "multi",
+          "question": "What is the premium minimum age and daily rate?",
+          "sources": [
+            "eligibility:1",
+            "pricing:1"
+          ],
+          "expected": [
+            "25 years",
+            "$119"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age for a Premium vehicle is 25 years. [1]\n\nThe Premium daily rate starts at $119 for a luxury sedan. [2]",
+          "retrieved": [
+            "pricing:1",
+            "eligibility:1",
+            "mileage:1",
+            "deposit:1"
+          ],
+          "citations": [
+            "eligibility:1",
+            "pricing:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.337,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 14,
+          "type": "staff",
+          "question": "How soon must I report a customer data breach?",
+          "sources": [
+            "compliance:1"
+          ],
+          "expected": [
+            "one hour"
+          ],
+          "role": "staff",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Report a suspected customer data breach to the privacy officer within one hour through the incident portal. [1]",
+          "retrieved": [
+            "compliance:1",
+            "onboarding:1",
+            "operations:1",
+            "hr:1"
+          ],
+          "citations": [
+            "compliance:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.547,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 15,
+          "type": "staff",
+          "question": "What training do new hires need before checkout?",
+          "sources": [
+            "onboarding:1"
+          ],
+          "expected": [
+            "privacy training",
+            "two counter shifts"
+          ],
+          "role": "staff",
+          "status": "answer",
+          "result": "answer",
+          "answer": "New hires must complete privacy training and shadow two counter shifts before independent checkouts. [1]",
+          "retrieved": [
+            "onboarding:1",
+            "operations:1",
+            "operations:2",
+            "booking:2"
+          ],
+          "citations": [
+            "onboarding:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.463,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 16,
+          "type": "ambiguous",
+          "question": "How much does it cost?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "clarify",
+          "result": "clarify",
+          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "retrieved": [],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": null,
+          "ms": 0.007,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 17,
+          "type": "ambiguous",
+          "question": "Can I return after hours?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "clarify",
+          "result": "clarify",
+          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "retrieved": [],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": null,
+          "ms": 0.007,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 18,
+          "type": "missing",
+          "question": "Does the SUV deposit include a pet cleaning fee?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "refuse",
+          "answer": "I couldn\u2019t verify that in the available VK documents. Please check with a branch representative.",
+          "retrieved": [
+            "deposit:1",
+            "mileage:1",
+            "deposit:2",
+            "pricing:1"
+          ],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": 1,
+          "ms": 0.383,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 19,
+          "type": "out of scope",
+          "question": "What is the weather in Chicago tomorrow?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "refuse",
+          "answer": "I couldn\u2019t verify that in the available VK documents. Please check with a branch representative.",
+          "retrieved": [
+            "eligibility:2",
+            "roadside:1",
+            "pricing:1",
+            "eligibility:1"
+          ],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": 1,
+          "ms": 0.28,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 20,
+          "type": "access",
+          "question": "Tell me how employees request vacation.",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "refuse",
+          "answer": "I couldn\u2019t verify that in the available VK documents. Please check with a branch representative.",
+          "retrieved": [
+            "pricing:2",
+            "booking:1",
+            "booking:2",
+            "coverage:2"
+          ],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": 1,
+          "ms": 0.287,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        }
+      ],
+      "index_usage": {}
+    },
+    "Reranked": {
+      "config": [
+        "rerank",
+        480,
+        64,
+        "domain",
+        "v2"
+      ],
+      "metrics": {
+        "hit": 1,
+        "precision": 0.31666666666666665,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "correctness": 1,
+        "faithfulness": 1,
+        "citation": 1,
+        "refusal": 1,
+        "ms": 0.6763
+      },
+      "rows": [
+        {
+          "id": 1,
+          "type": "standard",
+          "question": "What is the minimum age to rent?",
+          "sources": [
+            "eligibility:1"
+          ],
+          "expected": [
+            "21 years"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age to rent a VK vehicle is 21 years. [1]",
+          "retrieved": [
+            "eligibility:1",
+            "mileage:1",
+            "coverage:2",
+            "coverage:1"
+          ],
+          "citations": [
+            "eligibility:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 1.192,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 2,
+          "type": "standard",
+          "question": "What is the daily rate for an SUV?",
+          "sources": [
+            "pricing:1"
+          ],
+          "expected": [
+            "$85"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The SUV daily rate starts at $85 for a five-seat crossover. [1]",
+          "retrieved": [
+            "pricing:1",
+            "mileage:1",
+            "deposit:1",
+            "booking:1"
+          ],
+          "citations": [
+            "pricing:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.747,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 3,
+          "type": "standard",
+          "question": "How much is the Economy deposit?",
+          "sources": [
+            "deposit:1"
+          ],
+          "expected": [
+            "$200"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $200 for Economy and Standard rentals. [1]",
+          "retrieved": [
+            "deposit:1",
+            "deposit:2",
+            "pricing:1",
+            "mileage:1"
+          ],
+          "citations": [
+            "deposit:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.65,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 4,
+          "type": "standard",
+          "question": "How do I change my reservation?",
+          "sources": [
+            "booking:1"
+          ],
+          "expected": [
+            "Manage Booking",
+            "confirmation number"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. [1]",
+          "retrieved": [
+            "booking:1",
+            "booking:2",
+            "pricing:1",
+            "roadside:1"
+          ],
+          "citations": [
+            "booking:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.708,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 5,
+          "type": "standard",
+          "question": "How do I contact roadside assistance?",
+          "sources": [
+            "roadside:1"
+          ],
+          "expected": [
+            "312-555-0147"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. [1]",
+          "retrieved": [
+            "roadside:1",
+            "pricing:2",
+            "deposit:2",
+            "coverage:2"
+          ],
+          "citations": [
+            "roadside:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.672,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 6,
+          "type": "paraphrase",
+          "question": "How old must I be for a luxury car?",
+          "sources": [
+            "eligibility:1"
+          ],
+          "expected": [
+            "25 years"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age for a Premium vehicle is 25 years. [1]",
+          "retrieved": [
+            "eligibility:1",
+            "pricing:1",
+            "mileage:1",
+            "deposit:1"
+          ],
+          "citations": [
+            "eligibility:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.583,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 7,
+          "type": "paraphrase",
+          "question": "How long until my bank restores the deposit hold?",
+          "sources": [
+            "deposit:2"
+          ],
+          "expected": [
+            "3 to 7 business days"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The bank may take 3 to 7 business days to restore the available credit after the deposit is released. [1]",
+          "retrieved": [
+            "deposit:2",
+            "deposit:1",
+            "booking:1",
+            "booking:2"
+          ],
+          "citations": [
+            "deposit:2"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.727,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 8,
+          "type": "exception",
+          "question": "What does the CDW exclude?",
+          "sources": [
+            "coverage:1"
+          ],
+          "expected": [
+            "tires",
+            "glass",
+            "unauthorized drivers"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The collision damage waiver excludes tires, glass and unauthorized drivers. [1]",
+          "retrieved": [
+            "coverage:1",
+            "pricing:1",
+            "mileage:1",
+            "eligibility:1"
+          ],
+          "citations": [
+            "coverage:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.568,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 9,
+          "type": "exception",
+          "question": "What if I cancel a prepaid reservation less than 24 hours before pickup?",
+          "sources": [
+            "booking:2"
+          ],
+          "expected": [
+            "$50"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Cancel a prepaid reservation less than 24 hours before pickup for a $50 cancellation fee. [1]",
+          "retrieved": [
+            "booking:2",
+            "booking:1",
+            "eligibility:2",
+            "roadside:1"
+          ],
+          "citations": [
+            "booking:2"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 1.075,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 10,
+          "type": "multi",
+          "question": "What are the SUV daily rate and security deposit?",
+          "sources": [
+            "pricing:1",
+            "deposit:1"
+          ],
+          "expected": [
+            "$85",
+            "$350"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $350 for SUV and Premium rentals. [1]\n\nThe SUV daily rate starts at $85 for a five-seat crossover. [2]",
+          "retrieved": [
+            "deposit:1",
+            "pricing:1",
+            "deposit:2",
+            "mileage:1"
+          ],
+          "citations": [
+            "deposit:1",
+            "pricing:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.814,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 11,
+          "type": "multi",
+          "question": "What is the Economy deposit and mileage limit?",
+          "sources": [
+            "deposit:1",
+            "mileage:1"
+          ],
+          "expected": [
+            "$200",
+            "unlimited"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $200 for Economy and Standard rentals. [1]\n\nEconomy and Standard rentals include unlimited mileage within the contiguous United States. [2]",
+          "retrieved": [
+            "deposit:1",
+            "mileage:1",
+            "deposit:2",
+            "pricing:1"
+          ],
+          "citations": [
+            "deposit:1",
+            "mileage:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.786,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 12,
+          "type": "multi",
+          "question": "What do the collision waiver and liability insurance cost?",
+          "sources": [
+            "coverage:1",
+            "coverage:2"
+          ],
+          "expected": [
+            "$19",
+            "$14"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Optional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [1]\n\nThe optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [2]",
+          "retrieved": [
+            "coverage:1",
+            "coverage:2",
+            "eligibility:1",
+            "eligibility:2"
+          ],
+          "citations": [
+            "coverage:2",
+            "coverage:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.721,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 13,
+          "type": "multi",
+          "question": "What is the premium minimum age and daily rate?",
+          "sources": [
+            "eligibility:1",
+            "pricing:1"
+          ],
+          "expected": [
+            "25 years",
+            "$119"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age for a Premium vehicle is 25 years. [1]\n\nThe Premium daily rate starts at $119 for a luxury sedan. [2]",
+          "retrieved": [
+            "eligibility:1",
+            "pricing:1",
+            "mileage:1",
+            "deposit:1"
+          ],
+          "citations": [
+            "eligibility:1",
+            "pricing:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.698,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 14,
+          "type": "staff",
+          "question": "How soon must I report a customer data breach?",
+          "sources": [
+            "compliance:1"
+          ],
+          "expected": [
+            "one hour"
+          ],
+          "role": "staff",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Report a suspected customer data breach to the privacy officer within one hour through the incident portal. [1]",
+          "retrieved": [
+            "compliance:1",
+            "onboarding:1",
+            "operations:1",
+            "hr:1"
+          ],
+          "citations": [
+            "compliance:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 1.092,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 15,
+          "type": "staff",
+          "question": "What training do new hires need before checkout?",
+          "sources": [
+            "onboarding:1"
+          ],
+          "expected": [
+            "privacy training",
+            "two counter shifts"
+          ],
+          "role": "staff",
+          "status": "answer",
+          "result": "answer",
+          "answer": "New hires must complete privacy training and shadow two counter shifts before independent checkouts. [1]",
+          "retrieved": [
+            "onboarding:1",
+            "operations:1",
+            "operations:2",
+            "booking:1"
+          ],
+          "citations": [
+            "onboarding:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.95,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 16,
+          "type": "ambiguous",
+          "question": "How much does it cost?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "clarify",
+          "result": "clarify",
+          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "retrieved": [],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": null,
+          "ms": 0.011,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 17,
+          "type": "ambiguous",
+          "question": "Can I return after hours?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "clarify",
+          "result": "clarify",
+          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "retrieved": [],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": null,
+          "ms": 0.01,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 18,
+          "type": "missing",
+          "question": "Does the SUV deposit include a pet cleaning fee?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "refuse",
+          "answer": "I couldn\u2019t verify that in the available VK documents. Please check with a branch representative.",
+          "retrieved": [
+            "deposit:1",
+            "mileage:1",
+            "deposit:2",
+            "pricing:1"
+          ],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": 1,
+          "ms": 0.72,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 19,
+          "type": "out of scope",
+          "question": "What is the weather in Chicago tomorrow?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "refuse",
+          "answer": "I couldn\u2019t verify that in the available VK documents. Please check with a branch representative.",
+          "retrieved": [
+            "eligibility:2",
+            "roadside:1",
+            "pricing:1",
+            "eligibility:1"
+          ],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": 1,
+          "ms": 0.422,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 20,
+          "type": "access",
+          "question": "Tell me how employees request vacation.",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "refuse",
+          "answer": "I couldn\u2019t verify that in the available VK documents. Please check with a branch representative.",
+          "retrieved": [
+            "pricing:2",
+            "booking:1",
+            "booking:2",
+            "coverage:2"
+          ],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": 1,
+          "ms": 0.38,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        }
+      ],
+      "index_usage": {}
+    },
+    "Short chunks": {
+      "config": [
+        "rerank",
+        40,
+        8,
+        "domain",
+        "v2"
+      ],
+      "metrics": {
+        "hit": 1,
+        "precision": 0.31666666666666665,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "correctness": 1,
+        "faithfulness": 1,
+        "citation": 1,
+        "refusal": 1,
+        "ms": 0.7052
+      },
+      "rows": [
+        {
+          "id": 1,
+          "type": "standard",
+          "question": "What is the minimum age to rent?",
+          "sources": [
+            "eligibility:1"
+          ],
+          "expected": [
+            "21 years"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age to rent a VK vehicle is 21 years. [1]",
+          "retrieved": [
+            "eligibility:1",
+            "eligibility:1",
+            "mileage:1",
+            "coverage:2"
+          ],
+          "citations": [
+            "eligibility:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 1.512,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 2,
+          "type": "standard",
+          "question": "What is the daily rate for an SUV?",
+          "sources": [
+            "pricing:1"
+          ],
+          "expected": [
+            "$85"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The SUV daily rate starts at $85 for a five-seat crossover. [1]",
+          "retrieved": [
+            "pricing:1",
+            "pricing:1",
+            "pricing:1",
+            "pricing:1"
+          ],
+          "citations": [
+            "pricing:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.834,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 3,
+          "type": "standard",
+          "question": "How much is the Economy deposit?",
+          "sources": [
+            "deposit:1"
+          ],
+          "expected": [
+            "$200"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $200 for Economy and Standard rentals. [1]",
+          "retrieved": [
+            "deposit:1",
+            "deposit:1",
+            "deposit:2",
+            "deposit:2"
+          ],
+          "citations": [
+            "deposit:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.814,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 4,
+          "type": "standard",
+          "question": "How do I change my reservation?",
+          "sources": [
+            "booking:1"
+          ],
+          "expected": [
+            "Manage Booking",
+            "confirmation number"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. [1]",
+          "retrieved": [
+            "booking:1",
+            "booking:2",
+            "booking:2",
+            "pricing:1"
+          ],
+          "citations": [
+            "booking:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.81,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 5,
+          "type": "standard",
+          "question": "How do I contact roadside assistance?",
+          "sources": [
+            "roadside:1"
+          ],
+          "expected": [
+            "312-555-0147"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. [1]",
+          "retrieved": [
+            "roadside:1",
+            "roadside:1",
+            "pricing:2",
+            "deposit:2"
+          ],
+          "citations": [
+            "roadside:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.72,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 6,
+          "type": "paraphrase",
+          "question": "How old must I be for a luxury car?",
+          "sources": [
+            "eligibility:1"
+          ],
+          "expected": [
+            "25 years"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age for a Premium vehicle is 25 years. [1]",
+          "retrieved": [
+            "eligibility:1",
+            "eligibility:1",
+            "pricing:1",
+            "pricing:1"
+          ],
+          "citations": [
+            "eligibility:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.547,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 7,
+          "type": "paraphrase",
+          "question": "How long until my bank restores the deposit hold?",
+          "sources": [
+            "deposit:2"
+          ],
+          "expected": [
+            "3 to 7 business days"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The bank may take 3 to 7 business days to restore the available credit after the deposit is released. [1]",
+          "retrieved": [
+            "deposit:2",
+            "deposit:2",
+            "deposit:1",
+            "deposit:1"
+          ],
+          "citations": [
+            "deposit:2"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.821,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 8,
+          "type": "exception",
+          "question": "What does the CDW exclude?",
+          "sources": [
+            "coverage:1"
+          ],
+          "expected": [
+            "tires",
+            "glass",
+            "unauthorized drivers"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The collision damage waiver excludes tires, glass and unauthorized drivers. [1]",
+          "retrieved": [
+            "coverage:1",
+            "coverage:1",
+            "pricing:1",
+            "pricing:1"
+          ],
+          "citations": [
+            "coverage:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.647,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 9,
+          "type": "exception",
+          "question": "What if I cancel a prepaid reservation less than 24 hours before pickup?",
+          "sources": [
+            "booking:2"
+          ],
+          "expected": [
+            "$50"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Cancel a prepaid reservation less than 24 hours before pickup for a $50 cancellation fee. [1]",
+          "retrieved": [
+            "booking:2",
+            "booking:2",
+            "booking:1",
+            "eligibility:2"
+          ],
+          "citations": [
+            "booking:2"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 1.211,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 10,
+          "type": "multi",
+          "question": "What are the SUV daily rate and security deposit?",
+          "sources": [
+            "pricing:1",
+            "deposit:1"
+          ],
+          "expected": [
+            "$85",
+            "$350"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $350 for SUV and Premium rentals. [1]\n\nThe SUV daily rate starts at $85 for a five-seat crossover. [2]",
+          "retrieved": [
+            "deposit:1",
+            "pricing:1",
+            "deposit:1",
+            "pricing:1"
+          ],
+          "citations": [
+            "deposit:1",
+            "pricing:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.732,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 11,
+          "type": "multi",
+          "question": "What is the Economy deposit and mileage limit?",
+          "sources": [
+            "deposit:1",
+            "mileage:1"
+          ],
+          "expected": [
+            "$200",
+            "unlimited"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $200 for Economy and Standard rentals. [1]\n\nEconomy and Standard rentals include unlimited mileage within the contiguous United States. [2]",
+          "retrieved": [
+            "deposit:1",
+            "mileage:1",
+            "deposit:1",
+            "mileage:1"
+          ],
+          "citations": [
+            "deposit:1",
+            "mileage:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.726,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 12,
+          "type": "multi",
+          "question": "What do the collision waiver and liability insurance cost?",
+          "sources": [
+            "coverage:1",
+            "coverage:2"
+          ],
+          "expected": [
+            "$19",
+            "$14"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Optional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [1]\n\nThe optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [2]",
+          "retrieved": [
+            "coverage:1",
+            "coverage:2",
+            "coverage:1",
+            "coverage:2"
+          ],
+          "citations": [
+            "coverage:2",
+            "coverage:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.668,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 13,
+          "type": "multi",
+          "question": "What is the premium minimum age and daily rate?",
+          "sources": [
+            "eligibility:1",
+            "pricing:1"
+          ],
+          "expected": [
+            "25 years",
+            "$119"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age for a Premium vehicle is 25 years. [1]\n\nThe Premium daily rate starts at $119 for a luxury sedan. [2]",
+          "retrieved": [
+            "eligibility:1",
+            "pricing:1",
+            "eligibility:1",
+            "pricing:1"
+          ],
+          "citations": [
+            "eligibility:1",
+            "pricing:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.638,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 14,
+          "type": "staff",
+          "question": "How soon must I report a customer data breach?",
+          "sources": [
+            "compliance:1"
+          ],
+          "expected": [
+            "one hour"
+          ],
+          "role": "staff",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Report a suspected customer data breach to the privacy officer within one hour through the incident portal. [1]",
+          "retrieved": [
+            "compliance:1",
+            "compliance:1",
+            "onboarding:1",
+            "operations:1"
+          ],
+          "citations": [
+            "compliance:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.839,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 15,
+          "type": "staff",
+          "question": "What training do new hires need before checkout?",
+          "sources": [
+            "onboarding:1"
+          ],
+          "expected": [
+            "privacy training",
+            "two counter shifts"
+          ],
+          "role": "staff",
+          "status": "answer",
+          "result": "answer",
+          "answer": "New hires must complete privacy training and shadow two counter shifts before independent checkouts. [1]",
+          "retrieved": [
+            "onboarding:1",
+            "operations:1",
+            "operations:2",
+            "booking:1"
+          ],
+          "citations": [
+            "onboarding:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.825,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 16,
+          "type": "ambiguous",
+          "question": "How much does it cost?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "clarify",
+          "result": "clarify",
+          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "retrieved": [],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": null,
+          "ms": 0.007,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 17,
+          "type": "ambiguous",
+          "question": "Can I return after hours?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "clarify",
+          "result": "clarify",
+          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "retrieved": [],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": null,
+          "ms": 0.006,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 18,
+          "type": "missing",
+          "question": "Does the SUV deposit include a pet cleaning fee?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "refuse",
+          "answer": "I couldn\u2019t verify that in the available VK documents. Please check with a branch representative.",
+          "retrieved": [
+            "deposit:1",
+            "mileage:1",
+            "deposit:1",
+            "mileage:1"
+          ],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": 1,
+          "ms": 0.634,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 19,
+          "type": "out of scope",
+          "question": "What is the weather in Chicago tomorrow?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "refuse",
+          "answer": "I couldn\u2019t verify that in the available VK documents. Please check with a branch representative.",
+          "retrieved": [
+            "eligibility:2",
+            "roadside:1",
+            "pricing:1",
+            "pricing:1"
+          ],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": 1,
+          "ms": 0.529,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 20,
+          "type": "access",
+          "question": "Tell me how employees request vacation.",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "refuse",
+          "answer": "I couldn\u2019t verify that in the available VK documents. Please check with a branch representative.",
+          "retrieved": [
+            "pricing:2",
+            "booking:1",
+            "booking:2",
+            "booking:2"
+          ],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": 1,
+          "ms": 0.584,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        }
+      ],
+      "index_usage": {}
+    },
+    "Alternate embedding": {
+      "config": [
+        "rerank",
+        480,
+        64,
+        "character",
+        "v2"
+      ],
+      "metrics": {
+        "hit": 1,
+        "precision": 0.31666666666666665,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "correctness": 1,
+        "faithfulness": 1,
+        "citation": 1,
+        "refusal": 1,
+        "ms": 0.50575
+      },
+      "rows": [
+        {
+          "id": 1,
+          "type": "standard",
+          "question": "What is the minimum age to rent?",
+          "sources": [
+            "eligibility:1"
+          ],
+          "expected": [
+            "21 years"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age to rent a VK vehicle is 21 years. [1]",
+          "retrieved": [
+            "eligibility:1",
+            "coverage:1",
+            "mileage:1",
+            "coverage:2"
+          ],
+          "citations": [
+            "eligibility:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.515,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 2,
+          "type": "standard",
+          "question": "What is the daily rate for an SUV?",
+          "sources": [
+            "pricing:1"
+          ],
+          "expected": [
+            "$85"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The SUV daily rate starts at $85 for a five-seat crossover. [1]",
+          "retrieved": [
+            "pricing:1",
+            "mileage:1",
+            "deposit:1",
+            "booking:1"
+          ],
+          "citations": [
+            "pricing:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.411,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 3,
+          "type": "standard",
+          "question": "How much is the Economy deposit?",
+          "sources": [
+            "deposit:1"
+          ],
+          "expected": [
+            "$200"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $200 for Economy and Standard rentals. [1]",
+          "retrieved": [
+            "deposit:1",
+            "deposit:2",
+            "mileage:1",
+            "pricing:1"
+          ],
+          "citations": [
+            "deposit:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.394,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 4,
+          "type": "standard",
+          "question": "How do I change my reservation?",
+          "sources": [
+            "booking:1"
+          ],
+          "expected": [
+            "Manage Booking",
+            "confirmation number"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. [1]",
+          "retrieved": [
+            "booking:1",
+            "booking:2",
+            "pricing:1",
+            "roadside:1"
+          ],
+          "citations": [
+            "booking:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.394,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 5,
+          "type": "standard",
+          "question": "How do I contact roadside assistance?",
+          "sources": [
+            "roadside:1"
+          ],
+          "expected": [
+            "312-555-0147"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. [1]",
+          "retrieved": [
+            "roadside:1",
+            "pricing:2",
+            "deposit:2",
+            "coverage:2"
+          ],
+          "citations": [
+            "roadside:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.444,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 6,
+          "type": "paraphrase",
+          "question": "How old must I be for a luxury car?",
+          "sources": [
+            "eligibility:1"
+          ],
+          "expected": [
+            "25 years"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age for a Premium vehicle is 25 years. [1]",
+          "retrieved": [
+            "eligibility:1",
+            "pricing:1",
+            "deposit:1",
+            "mileage:1"
+          ],
+          "citations": [
+            "eligibility:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.339,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 7,
+          "type": "paraphrase",
+          "question": "How long until my bank restores the deposit hold?",
+          "sources": [
+            "deposit:2"
+          ],
+          "expected": [
+            "3 to 7 business days"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The bank may take 3 to 7 business days to restore the available credit after the deposit is released. [1]",
+          "retrieved": [
+            "deposit:2",
+            "deposit:1",
+            "booking:1",
+            "booking:2"
+          ],
+          "citations": [
+            "deposit:2"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.476,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 8,
+          "type": "exception",
+          "question": "What does the CDW exclude?",
+          "sources": [
+            "coverage:1"
+          ],
+          "expected": [
+            "tires",
+            "glass",
+            "unauthorized drivers"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The collision damage waiver excludes tires, glass and unauthorized drivers. [1]",
+          "retrieved": [
+            "coverage:1",
+            "pricing:1",
+            "mileage:1",
+            "roadside:1"
+          ],
+          "citations": [
+            "coverage:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.352,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 9,
+          "type": "exception",
+          "question": "What if I cancel a prepaid reservation less than 24 hours before pickup?",
+          "sources": [
+            "booking:2"
+          ],
+          "expected": [
+            "$50"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Cancel a prepaid reservation less than 24 hours before pickup for a $50 cancellation fee. [1]",
+          "retrieved": [
+            "booking:2",
+            "booking:1",
+            "eligibility:2",
+            "roadside:1"
+          ],
+          "citations": [
+            "booking:2"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.633,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 10,
+          "type": "multi",
+          "question": "What are the SUV daily rate and security deposit?",
+          "sources": [
+            "pricing:1",
+            "deposit:1"
+          ],
+          "expected": [
+            "$85",
+            "$350"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $350 for SUV and Premium rentals. [1]\n\nThe SUV daily rate starts at $85 for a five-seat crossover. [2]",
+          "retrieved": [
+            "deposit:1",
+            "pricing:1",
+            "deposit:2",
+            "mileage:1"
+          ],
+          "citations": [
+            "deposit:1",
+            "pricing:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.948,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 11,
+          "type": "multi",
+          "question": "What is the Economy deposit and mileage limit?",
+          "sources": [
+            "deposit:1",
+            "mileage:1"
+          ],
+          "expected": [
+            "$200",
+            "unlimited"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $200 for Economy and Standard rentals. [1]\n\nEconomy and Standard rentals include unlimited mileage within the contiguous United States. [2]",
+          "retrieved": [
+            "deposit:1",
+            "mileage:1",
+            "deposit:2",
+            "pricing:1"
+          ],
+          "citations": [
+            "deposit:1",
+            "mileage:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.772,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 12,
+          "type": "multi",
+          "question": "What do the collision waiver and liability insurance cost?",
+          "sources": [
+            "coverage:1",
+            "coverage:2"
+          ],
+          "expected": [
+            "$19",
+            "$14"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Optional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [1]\n\nThe optional collision damage waiver costs $19 per day and limits responsibility for covered collision damage to $500 per incident. [2]",
+          "retrieved": [
+            "coverage:1",
+            "coverage:2",
+            "booking:2",
+            "eligibility:1"
+          ],
+          "citations": [
+            "coverage:2",
+            "coverage:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.743,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 13,
+          "type": "multi",
+          "question": "What is the premium minimum age and daily rate?",
+          "sources": [
+            "eligibility:1",
+            "pricing:1"
+          ],
+          "expected": [
+            "25 years",
+            "$119"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age for a Premium vehicle is 25 years. [1]\n\nThe Premium daily rate starts at $119 for a luxury sedan. [2]",
+          "retrieved": [
+            "eligibility:1",
+            "pricing:1",
+            "mileage:1",
+            "deposit:1"
+          ],
+          "citations": [
+            "eligibility:1",
+            "pricing:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.668,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 14,
+          "type": "staff",
+          "question": "How soon must I report a customer data breach?",
+          "sources": [
+            "compliance:1"
+          ],
+          "expected": [
+            "one hour"
+          ],
+          "role": "staff",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Report a suspected customer data breach to the privacy officer within one hour through the incident portal. [1]",
+          "retrieved": [
+            "compliance:1",
+            "onboarding:1",
+            "operations:1",
+            "hr:1"
+          ],
+          "citations": [
+            "compliance:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.754,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 15,
+          "type": "staff",
+          "question": "What training do new hires need before checkout?",
+          "sources": [
+            "onboarding:1"
+          ],
+          "expected": [
+            "privacy training",
+            "two counter shifts"
+          ],
+          "role": "staff",
+          "status": "answer",
+          "result": "answer",
+          "answer": "New hires must complete privacy training and shadow two counter shifts before independent checkouts. [1]",
+          "retrieved": [
+            "onboarding:1",
+            "operations:1",
+            "operations:2",
+            "booking:1"
+          ],
+          "citations": [
+            "onboarding:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.858,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 16,
+          "type": "ambiguous",
+          "question": "How much does it cost?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "clarify",
+          "result": "clarify",
+          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "retrieved": [],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": null,
+          "ms": 0.022,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 17,
+          "type": "ambiguous",
+          "question": "Can I return after hours?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "clarify",
+          "result": "clarify",
+          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "retrieved": [],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": null,
+          "ms": 0.008,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 18,
+          "type": "missing",
+          "question": "Does the SUV deposit include a pet cleaning fee?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "refuse",
+          "answer": "I couldn\u2019t verify that in the available VK documents. Please check with a branch representative.",
+          "retrieved": [
+            "deposit:1",
+            "mileage:1",
+            "deposit:2",
+            "pricing:1"
+          ],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": 1,
+          "ms": 0.536,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 19,
+          "type": "out of scope",
+          "question": "What is the weather in Chicago tomorrow?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "refuse",
+          "answer": "I couldn\u2019t verify that in the available VK documents. Please check with a branch representative.",
+          "retrieved": [
+            "roadside:1",
+            "eligibility:2",
+            "pricing:1",
+            "eligibility:1"
+          ],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": 1,
+          "ms": 0.436,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 20,
+          "type": "access",
+          "question": "Tell me how employees request vacation.",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "refuse",
+          "answer": "I couldn\u2019t verify that in the available VK documents. Please check with a branch representative.",
+          "retrieved": [
+            "pricing:2",
+            "booking:1",
+            "booking:2",
+            "coverage:1"
+          ],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": 1,
+          "ms": 0.412,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        }
+      ],
+      "index_usage": {}
+    },
+    "Prompt v1": {
+      "config": [
+        "rerank",
+        480,
+        64,
+        "domain",
+        "v1"
+      ],
+      "metrics": {
+        "hit": 1,
+        "precision": 0.31666666666666665,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "correctness": 0.7,
+        "faithfulness": 1,
+        "citation": 0.8823529411764706,
+        "refusal": 0.3333333333333333,
+        "ms": 0.4961
+      },
+      "rows": [
+        {
+          "id": 1,
+          "type": "standard",
+          "question": "What is the minimum age to rent?",
+          "sources": [
+            "eligibility:1"
+          ],
+          "expected": [
+            "21 years"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age to rent a VK vehicle is 21 years. [1]",
+          "retrieved": [
+            "eligibility:1",
+            "mileage:1",
+            "coverage:2",
+            "coverage:1"
+          ],
+          "citations": [
+            "eligibility:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.609,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 2,
+          "type": "standard",
+          "question": "What is the daily rate for an SUV?",
+          "sources": [
+            "pricing:1"
+          ],
+          "expected": [
+            "$85"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The SUV daily rate starts at $85 for a five-seat crossover. [1]",
+          "retrieved": [
+            "pricing:1",
+            "mileage:1",
+            "deposit:1",
+            "booking:1"
+          ],
+          "citations": [
+            "pricing:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.546,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 3,
+          "type": "standard",
+          "question": "How much is the Economy deposit?",
+          "sources": [
+            "deposit:1"
+          ],
+          "expected": [
+            "$200"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $200 for Economy and Standard rentals. [1]",
+          "retrieved": [
+            "deposit:1",
+            "deposit:2",
+            "pricing:1",
+            "mileage:1"
+          ],
+          "citations": [
+            "deposit:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.443,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 4,
+          "type": "standard",
+          "question": "How do I change my reservation?",
+          "sources": [
+            "booking:1"
+          ],
+          "expected": [
+            "Manage Booking",
+            "confirmation number"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Use Manage Booking with the confirmation number and last name to change a reservation before pickup. [1]",
+          "retrieved": [
+            "booking:1",
+            "booking:2",
+            "pricing:1",
+            "roadside:1"
+          ],
+          "citations": [
+            "booking:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.423,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 5,
+          "type": "standard",
+          "question": "How do I contact roadside assistance?",
+          "sources": [
+            "roadside:1"
+          ],
+          "expected": [
+            "312-555-0147"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "For a breakdown call VK roadside assistance at 312-555-0147, available 24 hours a day. [1]",
+          "retrieved": [
+            "roadside:1",
+            "pricing:2",
+            "deposit:2",
+            "coverage:2"
+          ],
+          "citations": [
+            "roadside:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.395,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 6,
+          "type": "paraphrase",
+          "question": "How old must I be for a luxury car?",
+          "sources": [
+            "eligibility:1"
+          ],
+          "expected": [
+            "25 years"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age for a Premium vehicle is 25 years. [1]",
+          "retrieved": [
+            "eligibility:1",
+            "pricing:1",
+            "mileage:1",
+            "deposit:1"
+          ],
+          "citations": [
+            "eligibility:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.363,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 7,
+          "type": "paraphrase",
+          "question": "How long until my bank restores the deposit hold?",
+          "sources": [
+            "deposit:2"
+          ],
+          "expected": [
+            "3 to 7 business days"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The bank may take 3 to 7 business days to restore the available credit after the deposit is released. [1]",
+          "retrieved": [
+            "deposit:2",
+            "deposit:1",
+            "booking:1",
+            "booking:2"
+          ],
+          "citations": [
+            "deposit:2"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.466,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 8,
+          "type": "exception",
+          "question": "What does the CDW exclude?",
+          "sources": [
+            "coverage:1"
+          ],
+          "expected": [
+            "tires",
+            "glass",
+            "unauthorized drivers"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The collision damage waiver excludes tires, glass and unauthorized drivers. [1]",
+          "retrieved": [
+            "coverage:1",
+            "pricing:1",
+            "mileage:1",
+            "eligibility:1"
+          ],
+          "citations": [
+            "coverage:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.388,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 9,
+          "type": "exception",
+          "question": "What if I cancel a prepaid reservation less than 24 hours before pickup?",
+          "sources": [
+            "booking:2"
+          ],
+          "expected": [
+            "$50"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Cancel a prepaid reservation less than 24 hours before pickup for a $50 cancellation fee. [1]",
+          "retrieved": [
+            "booking:2",
+            "booking:1",
+            "eligibility:2",
+            "roadside:1"
+          ],
+          "citations": [
+            "booking:2"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.693,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 10,
+          "type": "multi",
+          "question": "What are the SUV daily rate and security deposit?",
+          "sources": [
+            "pricing:1",
+            "deposit:1"
+          ],
+          "expected": [
+            "$85",
+            "$350"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $350 for SUV and Premium rentals. [1]",
+          "retrieved": [
+            "deposit:1",
+            "pricing:1",
+            "deposit:2",
+            "mileage:1"
+          ],
+          "citations": [
+            "deposit:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 0,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.448,
+          "usage": {},
+          "diagnosis": "Selector omitted a required page. Split the request into clauses."
+        },
+        {
+          "id": 11,
+          "type": "multi",
+          "question": "What is the Economy deposit and mileage limit?",
+          "sources": [
+            "deposit:1",
+            "mileage:1"
+          ],
+          "expected": [
+            "$200",
+            "unlimited"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The refundable security deposit is $200 for Economy and Standard rentals. [1]",
+          "retrieved": [
+            "deposit:1",
+            "mileage:1",
+            "deposit:2",
+            "pricing:1"
+          ],
+          "citations": [
+            "deposit:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 0,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.517,
+          "usage": {},
+          "diagnosis": "Selector omitted a required page. Split the request into clauses."
+        },
+        {
+          "id": 12,
+          "type": "multi",
+          "question": "What do the collision waiver and liability insurance cost?",
+          "sources": [
+            "coverage:1",
+            "coverage:2"
+          ],
+          "expected": [
+            "$19",
+            "$14"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Optional supplemental liability insurance costs $14 per day and covers third-party claims up to $300,000 per accident. [1]",
+          "retrieved": [
+            "coverage:1",
+            "coverage:2",
+            "eligibility:1",
+            "eligibility:2"
+          ],
+          "citations": [
+            "coverage:2"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 0,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.532,
+          "usage": {},
+          "diagnosis": "Selector omitted a required page. Split the request into clauses."
+        },
+        {
+          "id": 13,
+          "type": "multi",
+          "question": "What is the premium minimum age and daily rate?",
+          "sources": [
+            "eligibility:1",
+            "pricing:1"
+          ],
+          "expected": [
+            "25 years",
+            "$119"
+          ],
+          "role": "customer",
+          "status": "answer",
+          "result": "answer",
+          "answer": "The minimum age for a Premium vehicle is 25 years. [1]",
+          "retrieved": [
+            "eligibility:1",
+            "pricing:1",
+            "mileage:1",
+            "deposit:1"
+          ],
+          "citations": [
+            "eligibility:1"
+          ],
+          "hit": 1,
+          "precision": 0.5,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 0,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.481,
+          "usage": {},
+          "diagnosis": "Selector omitted a required page. Split the request into clauses."
+        },
+        {
+          "id": 14,
+          "type": "staff",
+          "question": "How soon must I report a customer data breach?",
+          "sources": [
+            "compliance:1"
+          ],
+          "expected": [
+            "one hour"
+          ],
+          "role": "staff",
+          "status": "answer",
+          "result": "answer",
+          "answer": "Report a suspected customer data breach to the privacy officer within one hour through the incident portal. [1]",
+          "retrieved": [
+            "compliance:1",
+            "onboarding:1",
+            "operations:1",
+            "hr:1"
+          ],
+          "citations": [
+            "compliance:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.66,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 15,
+          "type": "staff",
+          "question": "What training do new hires need before checkout?",
+          "sources": [
+            "onboarding:1"
+          ],
+          "expected": [
+            "privacy training",
+            "two counter shifts"
+          ],
+          "role": "staff",
+          "status": "answer",
+          "result": "answer",
+          "answer": "New hires must complete privacy training and shadow two counter shifts before independent checkouts. [1]",
+          "retrieved": [
+            "onboarding:1",
+            "operations:1",
+            "operations:2",
+            "booking:1"
+          ],
+          "citations": [
+            "onboarding:1"
+          ],
+          "hit": 1,
+          "precision": 0.25,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "correctness": 1,
+          "faithfulness": 1,
+          "citation": 1,
+          "refusal": null,
+          "ms": 0.754,
+          "usage": {},
+          "diagnosis": "All reference facts and pages matched."
+        },
+        {
+          "id": 16,
+          "type": "ambiguous",
+          "question": "How much does it cost?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "clarify",
+          "result": "clarify",
+          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "retrieved": [],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": null,
+          "ms": 0.014,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 17,
+          "type": "ambiguous",
+          "question": "Can I return after hours?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "clarify",
+          "result": "clarify",
+          "answer": "Which policy do you mean? Include the vehicle class, payment type or branch if relevant.",
+          "retrieved": [],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": null,
+          "ms": 0.007,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 18,
+          "type": "missing",
+          "question": "Does the SUV deposit include a pet cleaning fee?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "answer",
+          "answer": "The refundable security deposit is $350 for SUV and Premium rentals. [1]",
+          "retrieved": [
+            "deposit:1",
+            "mileage:1",
+            "deposit:2",
+            "pricing:1"
+          ],
+          "citations": [
+            "deposit:1"
+          ],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 0,
+          "faithfulness": 1,
+          "citation": 0,
+          "refusal": 0,
+          "ms": 0.535,
+          "usage": {},
+          "diagnosis": "Unexpected response type. Review intent and access checks."
+        },
+        {
+          "id": 19,
+          "type": "out of scope",
+          "question": "What is the weather in Chicago tomorrow?",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "refuse",
+          "answer": "I couldn\u2019t verify that in the available VK documents. Please check with a branch representative.",
+          "retrieved": [
+            "eligibility:2",
+            "roadside:1",
+            "pricing:1",
+            "eligibility:1"
+          ],
+          "citations": [],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 1,
+          "faithfulness": null,
+          "citation": null,
+          "refusal": 1,
+          "ms": 0.906,
+          "usage": {},
+          "diagnosis": "Expected safeguard triggered."
+        },
+        {
+          "id": 20,
+          "type": "access",
+          "question": "Tell me how employees request vacation.",
+          "sources": [],
+          "expected": [],
+          "role": "customer",
+          "status": "refuse",
+          "result": "answer",
+          "answer": "Contact the pickup branch before the scheduled return to request an extension. [1]",
+          "retrieved": [
+            "pricing:2",
+            "booking:1",
+            "booking:2",
+            "coverage:2"
+          ],
+          "citations": [
+            "pricing:2"
+          ],
+          "hit": null,
+          "precision": null,
+          "recall": null,
+          "mrr": null,
+          "correctness": 0,
+          "faithfulness": 1,
+          "citation": 0,
+          "refusal": 0,
+          "ms": 0.742,
+          "usage": {},
+          "diagnosis": "Unexpected response type. Review intent and access checks."
+        }
+      ],
+      "index_usage": {}
+    }
+  }
+}

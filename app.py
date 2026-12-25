@@ -1,0 +1,391 @@
+"""VK Car Rental Company | Streamlit entry point."""
+
+import base64
+import hmac
+import json
+import os
+from datetime import date
+from uuid import uuid4
+
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+from dotenv import load_dotenv
+
+from vk import ROOT
+from vk.assistant import ask, contextualize
+from vk.corpus import ingest
+from vk.ledger import BRANCHES, load, summarize
+from vk.search import Index
+from vk.tracing import Monitor
+
+load_dotenv(ROOT / ".env")
+st.set_page_config(page_title="VK Car Rental Company", page_icon="🚙", layout="wide")
+ASSETS = ROOT / "assets"
+BLUE, TEAL, GOLD = "#2059e5", "#12a897", "#f5b545"
+hosted = os.getenv("VK_MODE") == "hosted"
+st.html("<style>" + (ASSETS / "style.css").read_text() + "</style>")
+ss = st.session_state
+ss.setdefault("staff", False)
+ss.setdefault("session", str(uuid4()))
+ss.setdefault("history", [])
+
+
+@st.cache_data
+def ledger():
+    return load()
+
+
+@st.cache_resource
+def build_index(hosted, model, chunks):
+    if hosted:
+        from vk.cloud import Cloud
+
+        return Index(chunks, "voyage-4", Cloud(chunks))
+    return Index(chunks, model)
+
+
+def reset():
+    ss.history = []
+    ss.session = str(uuid4())
+
+
+def authenticate():
+    key = os.getenv("VK_STAFF_PASSWORD")
+    if not key:
+        st.info(
+            "Staff access is disabled. Configure VK_STAFF_PASSWORD in the private environment file."
+        )
+    elif ss.staff:
+        if st.button("Sign out"):
+            ss.staff = False
+            reset()
+            st.rerun()
+    else:
+        with st.form("staff-auth", clear_on_submit=True):
+            pw = st.text_input("Staff password", type="password")
+            if st.form_submit_button("Sign in"):
+                if hmac.compare_digest(key.encode(), pw.encode()):
+                    ss.staff = True
+                    reset()
+                    st.rerun()
+                else:
+                    st.error("Sign-in failed.")
+
+
+left, mid, right = st.columns([3, 5, 1.45], vertical_alignment="center")
+
+
+def svg_image(raw, alt=""):
+    src = base64.b64encode(raw.encode()).decode()
+    return f'<img alt="{alt}" src="data:image/svg+xml;base64,{src}">'
+
+
+with left:
+    st.html(
+        '<div class="brand">'
+        + svg_image((ASSETS / "vk.svg").read_text(), "VK")
+        + "<span>Car Rental Company</span></div>"
+    )
+with mid:
+    view = (
+        st.segmented_control(
+            "Navigation",
+            ["Overview", "Ask VK", "Evaluation"],
+            default="Overview",
+            key="nav",
+            label_visibility="collapsed",
+        )
+        or "Overview"
+    )
+with right:
+    with st.popover(
+        "Staff" if ss.staff else "Customer",
+        icon=":material/account_circle:",
+        width="stretch",
+    ):
+        authenticate()
+role = "staff" if ss.staff else "customer"
+results = json.loads((ROOT / "evaluation/results.json").read_text(encoding="utf8"))
+config = results["runs"][results["best"]]["config"]
+
+
+def hero(title, tag, subtitle):
+    image = base64.b64encode((ASSETS / "chicago.jpg").read_bytes()).decode()
+    st.html(f"""<style>.hero{{background-image:linear-gradient(90deg,#e8f1ff 30%,#e8f1ffed 36%,#e8f1ff00 58%),url(data:image/jpeg;base64,{image})}}
+    @media(max-width:640px){{.hero{{background-image:linear-gradient(180deg,#e8f1ff 44%,#e8f1ff00 68%),url(data:image/jpeg;base64,{image})}}}}</style>
+    <div class="hero"><b>{tag}</b><h1>{title}</h1><p>{subtitle}</p></div>""")
+
+
+ICONS = [
+    "M12 2v20M17 6H9a4 4 0 0 0 0 8h6a3 3 0 0 1 0 6H6",
+    "M3 6h18v14H3zM7 3v6m10-6v6M3 11h18M8 15h3",
+    "M3 20v-6h4v6zM10 20V9h4v11zM17 20V4h4v16z",
+    "M3 17V10l3-6h12l3 6v7H3zm0-7h18M6 14h2m8 0h2M5 18v2m14-2v2",
+    "M4 3h16v18l-4-2-4 2-4-2-4 2zM8 8h8m-8 4h8m-8 4h4",
+]
+
+
+def tiles(values):
+    for i, (col, (label, value, detail)) in enumerate(
+        zip(st.columns(len(values)), values, strict=True)
+    ):
+        icon = svg_image(
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#255ae3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="{ICONS[i]}"/></svg>'
+        )
+        col.html(
+            f'<div class="tile">{icon}<label>{label}</label><strong>{value}</strong><small>{detail}</small></div>'
+        )
+
+
+def title(text, desc=""):
+    st.html(f'<div class="section">{text}</div><div class="note">{desc}</div>')
+
+
+def chart(fig, height=285):
+    fig.update_layout(
+        height=height,
+        margin=dict(l=12 if fig.data[0].type == "pie" else 58, r=10, t=10, b=12),
+        font=dict(family="Arial", color="#586988", size=12),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        legend=dict(orientation="h", y=-0.14, x=0.5, xanchor="center"),
+        hovermode="x unified",
+    )
+    st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False})
+
+
+def overview():
+    hero(
+        "Fleet overview",
+        "VK  /  OPERATIONS",
+        "Rental performance across the Chicago area",
+    )
+    df = ledger()
+    a, b, c = st.columns([1.1, 1, 1])
+    dates = a.date_input(
+        "Reporting period",
+        (date(2025, 1, 1), date(2025, 12, 31)),
+        min_value=date(2024, 1, 1),
+        max_value=date(2025, 12, 31),
+        format="MM/DD/YYYY",
+    )
+    branch = b.selectbox("Branch", ["All branches"] + BRANCHES)
+    category = c.selectbox(
+        "Vehicle class", ["All classes"] + sorted(df.category.unique())
+    )
+    if len(dates) != 2:
+        st.info("Select the last day of the reporting period.")
+        return
+    df = df[df.date.between(*map(pd.Timestamp, dates))]
+    if branch != "All branches":
+        df = df[df.branch == branch]
+    if category != "All classes":
+        df = df[df.category == category]
+    k = summarize(df)
+    end = dates[1].strftime("%b %d, %Y")
+    tiles(
+        [
+            ("Revenue", f"${k['revenue']:,}", "Rental charges"),
+            ("Rentals", f"{k['rentals']:,}", "Active in period"),
+            ("Utilization", f"{k['utilization']:.1%}", "Rented vehicle days"),
+            ("Available", f"{k['available']} / {k['fleet']}", f"On {end}"),
+            ("Expenses", f"${k['expenses']:,}", "Operating costs"),
+        ]
+    )
+    finance, fleet = st.columns([1.8, 1])
+    with finance.container(border=True, key="revenue"):
+        short = (dates[1] - dates[0]).days < 62
+        title(
+            "Revenue and expenses",
+            "Daily totals in USD" if short else "Monthly totals in USD",
+        )
+        grouped = df.groupby(pd.Grouper(key="date", freq="D" if short else "MS"))[
+            ["revenue", "expenses"]
+        ].sum()
+        fig = go.Figure()
+        for key, color in [("revenue", BLUE), ("expenses", TEAL)]:
+            fig.add_scatter(
+                x=grouped.index,
+                y=grouped[key],
+                name=key.title(),
+                mode="lines+markers",
+                line=dict(width=3, color=color),
+                marker=dict(size=6),
+                hovertemplate="$%{y:,.0f}",
+                fill="tozeroy" if key == "revenue" else None,
+                fillcolor="rgba(33,89,232,.06)",
+            )
+        fig.update_yaxes(
+            gridcolor="#ebeff6", rangemode="tozero", tickprefix="$", tickformat="~s"
+        )
+        fig.update_xaxes(
+            showgrid=False, tickformat="%b %d" if short else "%b '%y", nticks=8
+        )
+        chart(fig)
+    with fleet.container(border=True, key="fleet"):
+        title("Fleet status", "Vehicle count on " + end)
+        fig = go.Figure(
+            go.Pie(
+                values=[
+                    k["fleet"] - k["available"] - k["service"],
+                    k["available"],
+                    k["service"],
+                ],
+                labels=["Rented", "Available", "Service"],
+                hole=0.73,
+                sort=False,
+                marker=dict(
+                    colors=[BLUE, TEAL, GOLD], line=dict(color="white", width=3)
+                ),
+                textinfo="none",
+                hovertemplate="%{label} · %{value}<extra></extra>",
+            )
+        )
+        fig.add_annotation(
+            x=0.5,
+            y=0.5,
+            text=f"<b>{k['fleet']}</b><br><span style='font-size:13px'>Vehicles</span>",
+            font=dict(size=26, color="#112447"),
+            showarrow=False,
+        )
+        chart(fig)
+    with st.expander("View filtered daily records"):
+        st.dataframe(df, width="stretch", hide_index=True, height=260)
+        st.download_button(
+            "Download CSV", df.to_csv(index=False), "vk-fleet.csv", "text/csv"
+        )
+    st.caption("Synthetic operating data · January 2024 through December 2025")
+
+
+def render_reply(reply):
+    with st.chat_message("assistant"):
+        st.write(reply.message.replace("$", "\\$"))
+        for i, (p, _s) in enumerate(reply.evidence, 1):
+            with st.expander(f"[{i}] {p.title} · p. {p.page} · {p.section}"):
+                st.text(p.body)
+                st.caption(f"{p.file} · Version {p.version} · {p.location}")
+        st.caption(
+            f"{reply.status.title()} · {reply.ms:,.1f} ms · {len(reply.retrieved)} passages reviewed"
+        )
+
+
+def assistant():
+    hero("Ask VK", "POLICY ASSISTANT", "Find answers with quotes from VK documents.")
+    locations, clear = st.columns([3, 1], vertical_alignment="bottom")
+    branch = locations.selectbox("Policy location", ["All"] + BRANCHES, on_change=reset)
+    clear.button("New chat", icon=":material/add:", on_click=reset, width="stretch")
+    st.caption(
+        f"{role.title()} access · {'Hosted search' if hosted else 'Local search'} · Fictional policies for demonstration. Leave personal information out of questions."
+    )
+    choice = None
+    if not ss.history:
+        for col, example in zip(
+            st.columns(3),
+            [
+                "What is the SUV daily rate and deposit?",
+                "What does the CDW exclude?",
+                "How do I contact roadside assistance?",
+            ],
+            strict=True,
+        ):
+            if col.button(example, width="stretch"):
+                choice = example
+    for question, reply in ss.history:
+        with st.chat_message("user"):
+            st.text(question)
+        render_reply(reply)
+    q = (
+        st.chat_input("Ask about pricing, mileage, insurance or pickup…", max_chars=500)
+        or choice
+    )
+    if q:
+        with st.spinner("Checking policy documents…"):
+            try:
+                docs = tuple(ingest())
+                index = build_index(hosted, config[3], docs)
+                reply = ask(
+                    index,
+                    contextualize(q, ss.history),
+                    role,
+                    branch,
+                    mode="rerank" if hosted else config[0],
+                    monitor=Monitor.configured(ss.session),
+                )
+            except Exception:
+                st.error(
+                    "The policy service is unavailable. Check the document manifest, index and provider configuration."
+                )
+                return
+        ss.history.append((q, reply))
+        st.rerun()
+
+
+def evaluation():
+    title(
+        "Assistant evaluation",
+        "Measured results on 20 synthetic development questions, including 15 stress cases.",
+    )
+    dataset = results
+    hosted_path = ROOT / "evaluation/hosted/results.json"
+    if hosted_path.exists() and st.toggle("Show hosted run"):
+        dataset = json.loads(hosted_path.read_text(encoding="utf8"))
+    runs = dataset["runs"]
+    selection = st.selectbox(
+        "Configuration", list(runs), index=list(runs).index(dataset["best"])
+    )
+    run = runs[selection]
+    m = run["metrics"]
+    rows = pd.DataFrame(run["rows"])
+    tiles(
+        [
+            ("Correct", f"{rows.correctness.sum()} / 20", "Expected outcome"),
+            ("Failed", str(20 - rows.correctness.sum()), "Review cases below"),
+            ("Recall @4", f"{m['recall']:.1%}", "Reference pages"),
+            ("Mean latency", f"{m['ms']:.2f} ms", "Per question"),
+        ]
+    )
+    with st.container(border=True):
+        title("Configuration comparison", "Retrieval and answer quality")
+        fig = go.Figure()
+        for key, color, label in [
+            ("correctness", BLUE, "Correctness"),
+            ("mrr", TEAL, "MRR"),
+            ("precision", GOLD, "Precision @4"),
+        ]:
+            fig.add_bar(
+                name=label,
+                x=list(runs),
+                y=[v["metrics"][key] for v in runs.values()],
+                marker_color=color,
+            )
+        fig.update_yaxes(tickformat=".0%", range=[0, 1.06], gridcolor="#e2e9f4")
+        chart(fig, 315)
+    st.dataframe(
+        pd.DataFrame({k: v["metrics"] for k, v in runs.items()}).T.round(4),
+        width="stretch",
+    )
+    st.caption(
+        "Faithfulness measures exact quote support. Precision divides relevant pages by four results. Most questions require only one page."
+    )
+    title("Question review")
+    if st.checkbox("Failed cases only"):
+        rows = rows[rows.correctness == 0]
+    if rows.empty:
+        st.success("All 20 outcomes matched for this configuration.")
+    for row in rows.itertuples():
+        if row.role == "staff" and not ss.staff:
+            continue
+        with st.expander(("✓ " if row.correctness else "× ") + row.question):
+            st.text(row.answer)
+            st.write(row.diagnosis)
+            st.caption(
+                f"{row.ms} ms · Expected {row.status} · Sources {', '.join(row.sources) or 'none'}"
+            )
+            if row.usage:
+                st.json(row.usage)
+    if not ss.staff:
+        st.caption("Sign in for individual staff cases.")
+
+
+{"Overview": overview, "Ask VK": assistant, "Evaluation": evaluation}[view]()
