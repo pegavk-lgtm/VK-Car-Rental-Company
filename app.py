@@ -30,7 +30,7 @@ from vk.tracing import Monitor
 load_dotenv(ROOT / ".env")
 st.set_page_config(page_title="VK Car Rental Company", page_icon="🚙", layout="wide")
 ASSETS = ROOT / "assets"
-BLUE, TEAL, GOLD = "#2059e5", "#12a897", "#f5b545"
+EVERGREEN, CRANBERRY, GOLD = "#096247", "#BC2745", "#BF8420"
 hosted = os.getenv("VK_MODE") == "hosted"
 st.html("<style>" + (ASSETS / "style.css").read_text() + "</style>")
 ss = st.session_state
@@ -87,7 +87,7 @@ def authenticate():
                     st.error("Sign-in failed.")
 
 
-left, mid, right = st.columns([3, 5, 1.45], vertical_alignment="center")
+left, mid, right = st.columns([3.15, 4.35, 1.95], vertical_alignment="center")
 
 
 def svg_image(raw, alt=""):
@@ -125,9 +125,8 @@ config = results["runs"][results["best"]]["config"]
 
 
 def hero(title, tag, subtitle):
-    image = base64.b64encode((ASSETS / "chicago.jpg").read_bytes()).decode()
-    st.html(f"""<style>.hero{{background-image:linear-gradient(90deg,#e8f1ff 30%,#e8f1ffed 36%,#e8f1ff00 58%),url(data:image/jpeg;base64,{image})}}
-    @media(max-width:640px){{.hero{{background-image:linear-gradient(180deg,#e8f1ff 44%,#e8f1ff00 68%),url(data:image/jpeg;base64,{image})}}}}</style>
+    image = base64.b64encode((ASSETS / "holiday.svg").read_bytes()).decode()
+    st.html(f"""<style>.hero{{background-image:url(data:image/svg+xml;base64,{image})}}</style>
     <div class="hero"><b>{tag}</b><h1>{title}</h1><p>{subtitle}</p></div>""")
 
 
@@ -140,12 +139,20 @@ ICONS = [
 ]
 
 
-def tiles(values):
+QUALITY_ICONS = [
+    "M9 12l2 2 5-5M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
+    "M9 9l6 6m0-6-6 6M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
+    "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 12h.1",
+    "M10 2h4m-2 0v3m7 1 2-2M12 9v5l3 1M21 14a9 9 0 1 1-18 0 9 9 0 0 1 18 0",
+]
+
+
+def tiles(values, icons=ICONS):
     for i, (col, (label, value, detail)) in enumerate(
         zip(st.columns(len(values)), values, strict=True)
     ):
         icon = svg_image(
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#255ae3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="{ICONS[i]}"/></svg>'
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{CRANBERRY}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="{icons[i]}"/></svg>'
         )
         col.html(
             f'<div class="tile">{icon}<label>{label}</label><strong>{value}</strong><small>{detail}</small></div>'
@@ -160,7 +167,7 @@ def chart(fig, height=285):
     fig.update_layout(
         height=height,
         margin=dict(l=12 if fig.data[0].type == "pie" else 58, r=10, t=10, b=12),
-        font=dict(family="Arial", color="#586988", size=12),
+        font=dict(family="Arial", color="#445D52", size=12),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         legend=dict(orientation="h", y=-0.14, x=0.5, xanchor="center"),
@@ -172,7 +179,7 @@ def chart(fig, height=285):
 def overview():
     hero(
         "Fleet overview",
-        "VK  /  OPERATIONS",
+        "VK  /  HOLIDAY EDITION",
         "Rental performance across the Chicago area",
     )
     df = ledger(
@@ -223,20 +230,22 @@ def overview():
             ["revenue", "expenses"]
         ].sum()
         fig = go.Figure()
-        for key, color in [("revenue", BLUE), ("expenses", TEAL)]:
+        for key, color in [("revenue", EVERGREEN), ("expenses", CRANBERRY)]:
             fig.add_scatter(
                 x=grouped.index,
                 y=grouped[key],
                 name=key.title(),
                 mode="lines+markers",
-                line=dict(width=3, color=color),
-                marker=dict(size=6),
+                line=dict(
+                    width=3, color=color, dash="solid" if key == "revenue" else "dash"
+                ),
+                marker=dict(size=7, symbol="circle" if key == "revenue" else "diamond"),
                 hovertemplate="$%{y:,.0f}",
                 fill="tozeroy" if key == "revenue" else None,
-                fillcolor="rgba(33,89,232,.06)",
+                fillcolor="rgba(9,98,71,.08)",
             )
         fig.update_yaxes(
-            gridcolor="#ebeff6", rangemode="tozero", tickprefix="$", tickformat="~s"
+            gridcolor="#E8E6DD", rangemode="tozero", tickprefix="$", tickformat="~s"
         )
         fig.update_xaxes(
             showgrid=False, tickformat="%b %d" if short else "%b '%y", nticks=8
@@ -255,7 +264,8 @@ def overview():
                 hole=0.73,
                 sort=False,
                 marker=dict(
-                    colors=[BLUE, TEAL, GOLD], line=dict(color="white", width=3)
+                    colors=[EVERGREEN, GOLD, CRANBERRY],
+                    line=dict(color="white", width=3),
                 ),
                 textinfo="none",
                 hovertemplate="%{label} · %{value}<extra></extra>",
@@ -265,7 +275,7 @@ def overview():
             x=0.5,
             y=0.5,
             text=f"<b>{k['fleet']}</b><br><span style='font-size:13px'>Vehicles</span>",
-            font=dict(size=26, color="#112447"),
+            font=dict(size=26, color="#123E30"),
             showarrow=False,
         )
         chart(fig)
@@ -311,7 +321,7 @@ def overview():
 
 def render_reply(reply):
     with st.chat_message("assistant", avatar=":material/auto_awesome:"):
-        st.markdown(":blue[**Ask VK**]")
+        st.markdown(":green[**Ask VK**]")
         st.write(reply.message.replace("$", "\\$"))
         for i, (p, _s) in enumerate(reply.evidence, 1):
             ref = f"FAQ {p.page}" if p.kind == "faq" else f"p. {p.page}"
@@ -414,10 +424,10 @@ def faq_browser(items, branch):
         sections.append((name, TOPIC_ICONS.get(name, "help"), rows))
     grid = st.grid(columns="auto", min_column_width=380)
     for name, icon, rows in sections:
-        card = grid.card(f":blue[:material/{icon}:]  {name}", elevated=True)
+        card = grid.card(f":red[:material/{icon}:]  {name}", elevated=True)
         if name in topics:
             card.header_extras.button(
-                f":blue[View all {len(rows)}]",
+                f":green[View all {len(rows)}]",
                 key=f"more_{name}",
                 on_click=change_topic,
                 args=(name,),
@@ -606,8 +616,8 @@ def assistant():
     if not ss.history:
         left, right = st.columns([1.24, 1], vertical_alignment="center", gap="medium")
         with left:
-            st.badge("Ask VK", icon=":material/auto_awesome:", color="blue")
-            st.title("How can we :blue[help?]", anchor=False)
+            st.badge("Ask VK", icon=":material/auto_awesome:", color="green")
+            st.title("How can we :red[help?]", anchor=False)
             typed = question_box()
             with st.container(horizontal=True, vertical_alignment="center"):
                 branch = choose_branch()
@@ -665,9 +675,9 @@ def assistant():
 
 
 def evaluation():
-    title(
-        "Assistant evaluation",
-        "Measured results on 20 synthetic development questions, including 15 stress cases.",
+    st.subheader("Assistant evaluation", icon=":material/ac_unit:", anchor=False)
+    st.caption(
+        "Measured results on 20 synthetic development questions, including 15 stress cases."
     )
     dataset = results
     hosted_path = ROOT / "evaluation/hosted/results.json"
@@ -686,14 +696,15 @@ def evaluation():
             ("Failed", str(20 - rows.correctness.sum()), "Review cases below"),
             ("Recall @4", f"{m['recall']:.1%}", "Reference pages"),
             ("Mean latency", f"{m['ms']:.2f} ms", "Per question"),
-        ]
+        ],
+        icons=QUALITY_ICONS,
     )
-    with st.container(border=True):
+    with st.container(border=True, key="comparison"):
         title("Configuration comparison", "Retrieval and answer quality")
         fig = go.Figure()
         for key, color, label in [
-            ("correctness", BLUE, "Correctness"),
-            ("mrr", TEAL, "MRR"),
+            ("correctness", EVERGREEN, "Correctness"),
+            ("mrr", CRANBERRY, "MRR"),
             ("precision", GOLD, "Precision @4"),
         ]:
             fig.add_bar(
@@ -701,8 +712,9 @@ def evaluation():
                 x=list(runs),
                 y=[v["metrics"][key] for v in runs.values()],
                 marker_color=color,
+                marker_pattern_shape="/" if key == "mrr" else "",
             )
-        fig.update_yaxes(tickformat=".0%", range=[0, 1.06], gridcolor="#e2e9f4")
+        fig.update_yaxes(tickformat=".0%", range=[0, 1.06], gridcolor="#E8E6DD")
         chart(fig, 315)
     st.dataframe(
         pd.DataFrame({k: v["metrics"] for k, v in runs.items()}).T.round(4),
