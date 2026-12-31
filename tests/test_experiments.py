@@ -46,7 +46,7 @@ def test_apply_restore_and_session_isolation():
     a.segmented_control(key="nav").set_value("Ask VK").run()
     a.chat_input[0].set_value(QUESTION).run()
     old = a.session_state["history"][-1][1]
-    assert old.configuration == "Prompt v1" and len(old.evidence) == 1
+    assert old.configuration == "Prompt v1" and len(old.evidence) == 2
     assert old.ms > 0 and old.route == "Local search"
     a.segmented_control(key="nav").set_value("Evaluation").run()
     assert a.selectbox(key="evaluation_local").value == "Prompt v1"
@@ -78,7 +78,7 @@ def test_comparison_and_breakdown():
     assert not a.exception
     _, _, role, hosted, q, _, replies = a.session_state["comparison_result"]
     assert role == "customer" and not hosted and q == QUESTION
-    assert [len(r.evidence) for r in replies] == [2, 1]
+    assert [len(r.evidence) for r in replies] == [2, 2]
     assert not a.session_state["history"] and not a.session_state["manual_config"]
     picker = next(
         s for s in a.selectbox if s.label == "Question for retrieval breakdown"
@@ -89,6 +89,31 @@ def test_comparison_and_breakdown():
     assert breakdown["Expected page"].tolist() == ["Yes", "Yes", "No", "No"]
     a.selectbox(key="metric_guide").select("mrr").run()
     assert any("first result" in m.value for m in a.markdown)
+
+
+@pytest.mark.parametrize("name", DATASET["runs"])
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What is the Standard daily rate, and how much is the Standard security deposit?",
+        "How much is the Standard security deposit, and what is the Standard daily rate?",
+    ],
+)
+def test_rate_and_deposit_citations_in_either_order(name, question):
+    config = strategy(DATASET, name, False)
+    reply = answer(
+        config, question, "customer", "All", "test", tuple(ingest()), comparison=True
+    )
+    expected = {("pricing", 1): "$59", ("deposit", 1): "$200"}
+    assert reply.route == "Local search"
+    assert expected.keys() <= {(p.id, p.page) for p in reply.retrieved}
+    assert reply.status == "answer"
+    assert len(reply.evidence) == len(expected)
+    assert {(p.id, p.page) for p, _ in reply.evidence} == expected.keys()
+    for i, (page, quote) in enumerate(reply.evidence, 1):
+        assert page in reply.retrieved and quote in page.body
+        assert "Standard" in quote and expected[page.id, page.page] in quote
+        assert f"{quote} [{i}]" in reply.message
 
 
 def test_scores_and_configurations():
