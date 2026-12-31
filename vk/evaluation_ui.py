@@ -41,7 +41,7 @@ CONFIGURATION_GUIDE = {
     ),
     "Prompt v1": (
         "Basic Answer Generation",
-        "Uses an earlier approach that picks one sentence and can miss part of a question about both rates and deposits.",
+        "Selects supporting quotes for each part of a question, such as the daily rate and the refundable deposit.",
     ),
 }
 
@@ -72,7 +72,7 @@ def configuration_picker(runs, best, hosted_run):
     if hosted_run and selected == "Alternate embedding":
         description = "Uses Voyage 4 Lite to compare the meaning of questions and policy passages, with the same reranking step."
     elif hosted_run and selected == "Prompt v1":
-        description = "Uses simpler instructions to select sentences, which can miss details in a question with several parts."
+        description = "Uses a shorter instruction to select the quotes needed for every part of the question."
     st.markdown(
         description,
         help="SUV means sport utility vehicle. FAQ means frequently asked question. Prompt v1 uses the first version of the answer instructions.",

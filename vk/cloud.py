@@ -17,7 +17,7 @@ from vk.tracing import step
 
 usage = ContextVar("usage", default=None)
 PROMPTS = {
-    "v1": "Select only sentences answering the question.",
+    "v1": "Select the sentences needed to answer every part of the question.",
     "v2": "Verify every clause, including dates, fees, vehicle classes and exceptions. Reject contradictions, gaps and unsupported assumptions. Return an empty list if any candidate is irrelevant or the set is insufficient.",
 }
 

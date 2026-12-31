@@ -134,6 +134,13 @@ def test_access():
     assert not idx.search("checkout", "customer", "All", "rerank", "manual")
 
 
+@pytest.mark.parametrize("missing", ["deposit", "pricing"])
+def test_prompt_v1_rejects_incomplete_rate_and_deposit(missing):
+    docs = [p for p in ingest(DATA / "policies") if p.id != missing]
+    reply = ask(Index(docs), "Standard daily rate and security deposit?", prompt="v1")
+    assert reply.status == "refuse" and not reply.evidence
+
+
 def test_conflict():
     original = next(
         p for p in ingest(DATA / "policies") if p.id == "deposit" and p.page == 1

@@ -189,7 +189,7 @@ class Reply:
     settings: str = ""
 
 
-def choose(query, passages, strict=True):
+def choose(query, passages):
     words = set(terms(query)) - GENERIC
     classes = words & CLASSES
     focus = words - CONTEXT
@@ -233,8 +233,6 @@ def choose(query, passages, strict=True):
         and "no-show" not in query
     ):
         return "clarify", []
-    if not strict:
-        return "answer", [(options[0][1], options[0][2])]
     # A contradictory numeric rule with the same wording cannot be resolved by rank.
     seen = {}
     for score, p, s, _tokens in options:
@@ -393,7 +391,7 @@ def respond(index, q, role, location, mode, prompt, kind):
                 ]
             )
     with step("verify-evidence", "guardrail", input={"passages": len(docs)}) as span:
-        status, selected = choose(q, docs, prompt == "v2")
+        status, selected = choose(q, docs)
         if span:
             span.update(output={"decision": status, "quotes": len(selected)})
     if status == "clarify":

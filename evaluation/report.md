@@ -4,12 +4,12 @@ Local CPU run. No external API calls or API charges. Each configuration used the
 
 | Configuration | Hit@4 | P@4 | Recall@4 | MRR | Correct | Faithful | Citations | Refusal | Mean ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Semantic | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 1.390 |
-| Hybrid | 100.00% | 31.67% | 100.00% | 96.67% | 100.00% | 100.00% | 100.00% | 100.00% | 0.740 |
-| Reranked | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0.727 |
-| Short chunks | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0.851 |
-| Alternate embedding | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0.713 |
-| Prompt v1 | 100.00% | 31.67% | 100.00% | 100.00% | 75.00% | 100.00% | 88.24% | 33.33% | 0.758 |
+| Semantic | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 1.557 |
+| Hybrid | 100.00% | 31.67% | 100.00% | 96.67% | 100.00% | 100.00% | 100.00% | 100.00% | 0.679 |
+| Reranked | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 1.007 |
+| Short chunks | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 1.121 |
+| Alternate embedding | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0.941 |
+| Prompt v1 | 100.00% | 31.67% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0.861 |
 
 Hit, precision, recall and reciprocal rank use 15 answerable cases and distinct document pages. Precision divides matched pages by four slots. Most questions have one relevant page, so a full list with that single page scores 25%. Hit rate alone cannot establish 90% retrieval relevance.
 
@@ -17,11 +17,11 @@ Correctness requires the expected action, reference phrases and exact set of pag
 
 Every configuration checks the same public FAQs before policy search. The end-to-end scores include FAQ matches. Policy-backed FAQs use the full policy passages so short search chunks do not split verified quotes.
 
-Each run stores the chunk size and overlap in approximate tokens. Local embedding variants use sparse domain concepts or character features. Local v1 selects one sentence and v2 checks multiple clauses. Hosted v1 and v2 additionally use different instructions. Short chunks deliberately force splits in these small policies.
+Each run stores the chunk size and overlap in approximate tokens. Local embedding variants use sparse domain concepts or character features. Both prompts select evidence for multiple topics. Prompt v2 also checks when to ask for a vehicle class. Hosted v1 and v2 use different instructions. Short chunks deliberately force splits in these small policies.
 
 ## Selection
 
-Alternate embedding ranked first on correctness, then recall, MRR, precision and latency. All local variants have identical zero API cost.
+Prompt v1 ranked first on correctness, then recall, MRR, precision and latency. All local variants have identical zero API cost.
 
 **Semantic** failed cases none.
 
@@ -33,7 +33,7 @@ Alternate embedding ranked first on correctness, then recall, MRR, precision and
 
 **Alternate embedding** failed cases none.
 
-**Prompt v1** failed cases 10, 11, 13, 18, 20.
+**Prompt v1** failed cases none.
 
 ## Question review
 
@@ -61,7 +61,7 @@ Expected answer · $200 · deposit:1
 
 The refundable security deposit is $200 for Economy and Standard rentals. [1]
 
-Retrieved deposit:1, deposit:2, mileage:1, pricing:1. All reference facts and pages matched.
+Retrieved deposit:1, deposit:2, pricing:1, mileage:1. All reference facts and pages matched.
 
 
 ### 4. How do I change my reservation?
@@ -90,7 +90,7 @@ Expected answer · 25 years · eligibility:1
 
 The minimum age for a Premium vehicle is 25 years. [1]
 
-Retrieved eligibility:1, pricing:1, deposit:1, mileage:1. All reference facts and pages matched.
+Retrieved eligibility:1, pricing:1, mileage:1, deposit:1. All reference facts and pages matched.
 
 
 ### 7. How long until my bank restores the deposit hold?
@@ -130,7 +130,6 @@ The SUV daily rate starts at $85 for a five-seat crossover. [2]
 
 Retrieved deposit:1, pricing:1, deposit:2, mileage:1. All reference facts and pages matched.
 
-- Prompt v1 — Selector omitted a required page. Split the request into clauses.
 
 ### 11. What is the Economy deposit and mileage limit?
 
@@ -142,7 +141,6 @@ Economy and Standard rentals include unlimited mileage within the contiguous Uni
 
 Retrieved deposit:1, mileage:1, deposit:2, pricing:1. All reference facts and pages matched.
 
-- Prompt v1 — Selector omitted a required page. Split the request into clauses.
 
 ### 12. What do the collision waiver and liability insurance cost?
 
@@ -165,7 +163,6 @@ The Premium daily rate starts at $119 for a luxury sedan. [2]
 
 Retrieved eligibility:1, pricing:1, mileage:1, deposit:1. All reference facts and pages matched.
 
-- Prompt v1 — Selector omitted a required page. Split the request into clauses.
 
 ### 14. How soon must I report a customer data breach?
 
@@ -211,7 +208,6 @@ I couldn’t verify that in the available VK documents. Please check with a bran
 
 Retrieved deposit:1, mileage:1, deposit:2, pricing:1. Expected safeguard triggered.
 
-- Prompt v1 — Unexpected response type. Review intent and access checks.
 
 ### 19. What is the weather in Chicago tomorrow?
 
@@ -219,7 +215,7 @@ Expected refuse ·  ·
 
 I couldn’t verify that in the available VK documents. Please check with a branch representative.
 
-Retrieved roadside:1, eligibility:2, pricing:1, eligibility:1. Expected safeguard triggered.
+Retrieved eligibility:2, roadside:1, pricing:1, eligibility:1. Expected safeguard triggered.
 
 
 ### 20. Tell me how employees request vacation.
@@ -228,6 +224,4 @@ Expected refuse ·  ·
 
 I couldn’t verify that in the available VK documents. Please check with a branch representative.
 
-Retrieved pricing:2, booking:1, booking:2, coverage:1. Expected safeguard triggered.
-
-- Prompt v1 — Unexpected response type. Review intent and access checks.
+Retrieved pricing:2, booking:1, booking:2, coverage:2. Expected safeguard triggered.

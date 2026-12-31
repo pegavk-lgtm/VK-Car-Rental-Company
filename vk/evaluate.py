@@ -127,7 +127,7 @@ def report(runs, folder, hosted):
         "",
         "Every configuration checks the same public FAQs before policy search. The end-to-end scores include FAQ matches. Policy-backed FAQs use the full policy passages so short search chunks do not split verified quotes.",
         "",
-        "Each run stores the chunk size and overlap in approximate tokens. Local embedding variants use sparse domain concepts or character features. Local v1 selects one sentence and v2 checks multiple clauses. Hosted v1 and v2 additionally use different instructions. Short chunks deliberately force splits in these small policies.",
+        "Each run stores the chunk size and overlap in approximate tokens. Local embedding variants use sparse domain concepts or character features. Both prompts select evidence for multiple topics. Prompt v2 also checks when to ask for a vehicle class. Hosted v1 and v2 use different instructions. Short chunks deliberately force splits in these small policies.",
         "",
         "## Selection",
         "",
