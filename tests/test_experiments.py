@@ -36,20 +36,21 @@ def test_overview_reporting_period():
 
 def test_apply_restore_and_session_isolation():
     a = evaluation()
-    a.selectbox(key="evaluation_local").select("Prompt v1").run()
+    manual = "Prompt v1" if DATASET["best"] != "Prompt v1" else "Reranked"
+    a.selectbox(key="evaluation_local").select(manual).run()
     assert a.session_state["manual_config"] is None
     a.button(key="apply_vk").click().run()
-    assert not a.exception and a.session_state["manual_config"] == "Prompt v1"
+    assert not a.exception and a.session_state["manual_config"] == manual
     assert a.segmented_control(key="ask_mode").value == "Manual"
     b = evaluation()
     assert b.session_state["manual_config"] is None
     a.segmented_control(key="nav").set_value("Ask VK").run()
     a.chat_input[0].set_value(QUESTION).run()
     old = a.session_state["history"][-1][1]
-    assert old.configuration == "Prompt v1" and len(old.evidence) == 2
+    assert old.configuration == manual and len(old.evidence) == 2
     assert old.ms > 0 and old.route == "Local search"
     a.segmented_control(key="nav").set_value("Evaluation").run()
-    assert a.selectbox(key="evaluation_local").value == "Prompt v1"
+    assert a.selectbox(key="evaluation_local").value == manual
     a.button(key="restore_vk").click().run()
     assert not a.exception
     assert a.segmented_control(key="ask_mode").value == "Automatic"
@@ -58,7 +59,7 @@ def test_apply_restore_and_session_isolation():
     a.chat_input[0].set_value(QUESTION).run()
     latest = a.session_state["history"][-1][1]
     assert latest.configuration == DATASET["best"] and len(latest.evidence) == 2
-    assert a.session_state["history"][0][1].configuration == "Prompt v1"
+    assert a.session_state["history"][0][1].configuration == manual
 
 
 def test_mode_switch():
@@ -78,6 +79,7 @@ def test_comparison_and_breakdown():
     assert not a.exception
     _, _, role, hosted, q, _, replies = a.session_state["comparison_result"]
     assert role == "customer" and not hosted and q == QUESTION
+    assert "Prompt v1" in {r.configuration for r in replies}
     assert [len(r.evidence) for r in replies] == [2, 2]
     assert not a.session_state["history"] and not a.session_state["manual_config"]
     picker = next(
@@ -87,6 +89,7 @@ def test_comparison_and_breakdown():
     assert all("new hires" not in s and "data breach" not in s for s in picker.options)
     breakdown = next(t.value for t in a.dataframe if "Rank" in t.value.columns)
     assert breakdown["Expected page"].tolist() == ["Yes", "Yes", "No", "No"]
+    assert breakdown["Cited"].tolist() == breakdown["Expected page"].tolist()
     a.selectbox(key="metric_guide").select("mrr").run()
     assert any("first result" in m.value for m in a.markdown)
 

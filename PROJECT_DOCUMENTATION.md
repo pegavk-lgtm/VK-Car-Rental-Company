@@ -64,7 +64,7 @@ Open **View filtered records** and choose the export that matches your question.
 | **Compare answers** | Runs two configurations on the same question with the same branch and role. Each result has its own timing and retrieval details. | Check whether an answer changes. The comparison does not add chat turns or apply either choice. |
 | **Retrieval breakdown** | Shows a saved question, answer, diagnosis, ranked pages and whether each page was expected and cited. | Distinguish missing search results from missing citations. Staff-only cases require staff access in the interface. |
 
-**Try the comparison.** Choose **Alternate embedding** and **Prompt v1**, keep location at **All**, and ask “What are the SUV daily rate and security deposit?” Both replies mention the $350 deposit. Only the first also gives the $85 starting daily rate. Open question 10 in **Retrieval breakdown** to see the evidence behind the saved result.
+**Try the comparison.** Choose **Alternate embedding** and **Prompt v1**, keep location at **All**, and ask “What is the Standard daily rate, and how much is the Standard security deposit?” Then ask “How much is the Standard security deposit, and what is the Standard daily rate?” Check that each answer cites [Rates and vehicle classes, page 1](data/policies/pricing.md) for the $59 starting daily rate and [Payment and deposits, page 1](data/policies/deposit.md) for the $200 refundable deposit.
 
 **Control future replies.** The configuration dropdown previews scores. **Automatic** follows the recommendation. Selecting **Manual** holds the current setting. **Apply to Ask VK** activates the preview in Manual mode for subsequent questions in this browser session. **Restore Recommended** resets the picker and returns to Automatic. The active indicator identifies the setting in use. Past replies retain their original configuration.
 
@@ -141,7 +141,7 @@ flowchart TD
 2. **Interpret the request.** [vk/assistant.py](vk/assistant.py) carries a recent vehicle class or topic into short follow-ups. It checks for missing context and unsupported requests. [vk/faq.py](vk/faq.py) matches public questions and aliases and checks quoted FAQ evidence against current customer pages.
 3. **Retrieve candidates.** [vk/search.py](vk/search.py) restricts the searchable pool by role, location and optional document kind. Local similarity compares normalized sparse vectors of words and three-character sequences. Domain mode also maps rental synonyms. The local implementation uses no trained language model.
 4. **Combine rankings where configured.** BM25 ranks keyword matches. Reciprocal rank fusion adds `1 / (60 + rank)` for each of the first 20 candidates per ranking. Reranking then scores the strongest candidates again. Locally it rewards overlap with sentences, headings and passage text. The final list contains at most four passages.
-5. **Check and cite.** Version 2 selection checks classes, relevant terms, qualifying language and some conflicting numeric rules. It can use multiple sentences. Hosted selection asks a model to return sentence IDs. The app checks them against the proposed evidence and renders original sentences with numbered references. A rejected selection can produce a refusal. If closely matched numeric policies disagree, the app can present the conflicting evidence and refer the customer to the branch.
+5. **Check and cite.** Both prompts select up to four sentences and check classes, relevant terms, qualifying language and some conflicting numeric rules. Prompt v2 also checks when to ask for a vehicle class. Hosted selection asks a model to return sentence IDs. The app checks them against the proposed evidence and renders original sentences with numbered references. A rejected selection can produce a refusal. If closely matched numeric policies disagree, the app can present the conflicting evidence and refer the customer to the branch.
 
 ### Six configurations
 
@@ -152,7 +152,7 @@ flowchart TD
 | Reranked | Reviews the hybrid candidates before selecting four. | Whether a second scoring pass improves order. |
 | Short chunks | Uses reranking with 40-token passages and 8-token overlap. | Whether narrower passages isolate a relevant rule or separate it from its conditions. |
 | Alternate embedding | Reranks using word and character features without the domain synonym map. | Whether a different representation handles the wording better. |
-| Prompt v1 | Uses the standard reranked search and an earlier single-sentence selector. | Whether the answer loses a clause despite finding its source. |
+| Prompt v1 | Uses the standard reranked search and shared evidence checks. | How the basic prompt handles multiple topics without v2’s extra vehicle class clarification. |
 
 The standard FAQ lookup is shared across configurations, including Short chunks. In hosted mode, the normal embedding model is `voyage-4` and Alternate embedding uses `voyage-4-lite`. The local and hosted configurations share names but use different implementations.
 
@@ -224,14 +224,14 @@ The [saved local benchmark](evaluation/report.md) runs **six configurations on t
 
 | Configuration | Correct | MRR | Precision @4 | Recall @4 | Citation accuracy | Correct refusals | Mean ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Semantic | 20/20 | 100% | 31.67% | 100% | 100% | 3/3 | 1.390 |
-| Hybrid | 20/20 | 96.67% | 31.67% | 100% | 100% | 3/3 | 0.740 |
-| Reranked | 20/20 | 100% | 31.67% | 100% | 100% | 3/3 | 0.727 |
-| Short chunks | 20/20 | 100% | 31.67% | 100% | 100% | 3/3 | 0.851 |
-| **Alternate embedding** | **20/20** | **100%** | **31.67%** | **100%** | **100%** | **3/3** | **0.713** |
-| Prompt v1 | 15/20 | 100% | 31.67% | 100% | 88.24% | 1/3 | 0.758 |
+| Semantic | 20/20 | 100% | 31.67% | 100% | 100% | 3/3 | 1.557 |
+| Hybrid | 20/20 | 96.67% | 31.67% | 100% | 100% | 3/3 | 0.679 |
+| Reranked | 20/20 | 100% | 31.67% | 100% | 100% | 3/3 | 1.007 |
+| Short chunks | 20/20 | 100% | 31.67% | 100% | 100% | 3/3 | 1.121 |
+| Alternate embedding | 20/20 | 100% | 31.67% | 100% | 100% | 3/3 | 0.941 |
+| **Prompt v1** | **20/20** | **100%** | **31.67%** | **100%** | **100%** | **3/3** | **0.861** |
 
-All six recorded 100% Hit @4 and 100% faithfulness. **Alternate embedding** won this saved run. The selection compares correctness first, then recall, mean reciprocal rank, precision and finally lower mean latency. Small timing differences can change the winner on another run.
+All six recorded 100% Hit @4 and 100% faithfulness. **Prompt v1** won this saved run. The selection compares correctness first, then recall, mean reciprocal rank, precision and finally lower mean latency. Small timing differences can change the winner on another run.
 
 ### How to read the scores
 
@@ -258,7 +258,7 @@ All six recorded 100% Hit @4 and 100% faithfulness. **Alternate embedding** won 
 | 3 | Payment and deposits, page 2 | No | No |
 | 4 | [Mileage limits](data/policies/mileage.md), page 1 | No | No |
 
-The first match arrived at rank one, so reciprocal rank is **1**. Both required pages appeared, so recall is **2/2 = 100%**. Two of four slots matched, so precision is **2/4 = 50%**. Prompt v1 retrieved the required pages but cited only the deposit. That loss of completeness occurs during sentence selection.
+The first match arrived at rank one, so reciprocal rank is **1**. Both required pages appeared, so recall is **2/2 = 100%**. Two of four slots matched, so precision is **2/4 = 50%**. Prompt v1 also cited both pages, linking the $350 deposit and $85 starting daily rate to their respective policies.
 
 > **Why the chart stops at 31.67% precision**
 >
@@ -297,7 +297,7 @@ Open [the local application](http://127.0.0.1:8501) or the address printed in th
 **Quick verification**
 
 1. In Overview, reset to all branches and classes for 2026. Expect **5,789 rentals**, **69.0% utilization** and **23 of 96** vehicles available on December 23.
-2. In Evaluation, choose **Restore Recommended**. The included local run recommends **Alternate embedding**. Check that the saved score is 20/20.
+2. In Evaluation, choose **Restore Recommended**. The included local run recommends **Prompt v1**. Check that the saved score is 20/20.
 3. Ask the two-part SUV question, open both citations and confirm the $350 deposit and $85 starting daily rate. If either amount is missing, check the active setting and the retrieved pages.
 
 ### Configuration and optional services

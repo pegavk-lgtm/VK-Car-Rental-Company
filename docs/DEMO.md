@@ -28,7 +28,7 @@ Ask “Can I return after hours?” with All selected. Then select O'Hare and as
 
 **65–80 seconds**
 
-Open Evaluation and switch to Prompt v1. Inspect the failed cases. “This earlier approach sometimes missed the second source. We measure those omissions separately from whether a sentence is copied faithfully.”
+Open Evaluation, select Prompt v1 and inspect question 10 in Retrieval breakdown. “Search found both policies. The Cited column shows that the answer used both pages for the SUV rate and deposit.”
 
 **80–90 seconds**
 

@@ -1,5 +1,6 @@
 import json
 from dataclasses import replace
+from unittest.mock import Mock
 
 import pandas as pd
 import pytest
@@ -204,6 +205,29 @@ def test_hosted_contract(monkeypatch):
     assert "$350" in r.message and r.usage["output_tokens"] == 4
     monkeypatch.setattr(cloud, "select", lambda *args: [99])
     assert ask(idx, "SUV deposit").status == "refuse"
+
+
+def test_hosted_prompt_v1_requires_both_quote_ids():
+    docs = ingest(DATA / "policies")
+    cloud = Mock(spec=Cloud)
+    cloud.account.side_effect = lambda run: run()
+    cloud.query.return_value = [
+        p for p in docs if p.id in {"deposit", "pricing"} and p.page == 1
+    ]
+    cloud.rerank.return_value = cloud.query.return_value
+    idx = Index(docs, cloud=cloud)
+    question = "What is the Standard security deposit and daily rate?"
+    cloud.select.return_value = [0]
+    partial = ask(idx, question, prompt="v1")
+    assert partial.status == "refuse" and not partial.evidence
+    cloud.select.return_value = [1, 0]
+    complete = ask(idx, question, prompt="v1")
+    assert complete.status == "answer"
+    assert "$59" in complete.message and "$200" in complete.message
+    assert {(p.id, p.page) for p, _ in complete.evidence} == {
+        ("deposit", 1),
+        ("pricing", 1),
+    }
 
 
 def test_followup():
